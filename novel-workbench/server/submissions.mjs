@@ -2,7 +2,8 @@ import { createHash, randomUUID } from "node:crypto";
 import {
   copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync,
 } from "node:fs";
-import { basename, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   countCjkChars, countVisibleChars, isBackupChapterFile, parseChapterFileName, resolveInsideBook,
 } from "./book-files.mjs";
@@ -46,6 +47,29 @@ function readBookJson(bookPath, relPath) {
   } catch {
     return null;
   }
+}
+
+function submissionDataPaths() {
+  // 全局投稿台账的位置从 workbench 配置派生，禁止把某台机器的
+  // `F:\小说` 写进产品代码。CORE_TOOLS_DIR 形如
+  // `<NOVEL>/platforms/_core/tools`，data 与 NOVEL 根都可由它确定。
+  //
+  // **配置必须按模块位置定位，不能按 cwd**（2026-12-01 修）：
+  // 原实现是 `resolve("config.json")`，相对**进程 cwd**。从仓库根
+  // 而不是 `novel-workbench/` 跑测试时它找不到配置 → 返回 null →
+  // `one_editor` 那一项**静默跳过**，0.12 从「应当阻断」变成「不阻断」。
+  // 同一份代码，只因为从哪个目录启动，投稿预检就少查一道闸门——
+  // 这正是本项目反复吃的「静默跳过」亏：查不到 ≠ 没问题。
+  // 现在以本文件所在目录为锚点，从哪个 cwd 启动都指向同一份配置。
+  const configPath = process.env.WORKBENCH_CONFIG
+    || resolve(dirname(fileURLToPath(import.meta.url)), "..", "config.json");
+  const cfg = readJson(configPath, {}) || {};
+  const core = cfg.CORE_TOOLS_DIR;
+  if (!core) return { outcomes: null, novelRoot: null };
+  return {
+    outcomes: join(resolve(core, "../data"), "submission-outcomes.json"),
+    novelRoot: resolve(core, "../.."),
+  };
 }
 
 function checkBodyIntegrity(db, book) {
@@ -212,6 +236,59 @@ function checkBodyIntegrity(db, book) {
   };
 }
 
+function countEndgameBlockers(bookPath) {
+  const doc = readBookJson(bookPath, "_pipeline/endgame_findings.json");
+  const items = Array.isArray(doc?.items) ? doc.items : [];
+  return items.filter((item) => item && item.blocking === true);
+}
+
+function checkDuplicateAcrossOutcomes(db, book) {
+  const state = readBookJson(book.path, "_pipeline/state.json");
+  const norm = (s) => String(s || "").replace(/[《》\s·：:，,。！？!\-—_]/g, "").toLowerCase();
+  const titleNorm = norm(state?.book || book.title);
+  if (!titleNorm) return { ok: true, detail: "未设置书名" };
+
+  // 1) 数据库中其他书的已投/待回复记录
+  const dbRows = db.prepare(`
+    SELECT b.id, b.path, b.title, s.status, s.channel
+    FROM submissions s
+    JOIN books b ON b.id = s.book_id
+    WHERE b.id != ? AND s.status IN ('已投稿', '待回复', '已读', '已签约', '已拒稿', '退稿')
+  `).all(book.id);
+  for (const r of dbRows) {
+    if (resolve(r.path) !== resolve(book.path) && norm(r.title) === titleNorm) {
+      return {
+        ok: false,
+        detail: `库内另有一本同名书《${r.title}》已有投稿状态（${r.channel}/${r.status}），每部小说只有一次送审评估机会`,
+      };
+    }
+  }
+
+  // 2) 全局 submission-outcomes.json 台账比对（仅当书籍不在 outcomes 自有目录内）
+  const { outcomes: outcomesPath, novelRoot } = submissionDataPaths();
+  if (!outcomesPath) {
+    return { ok: true, detail: "未配置全局投稿台账路径，已完成库内重投检查" };
+  }
+  const outcomes = readJson(outcomesPath, null);
+  for (const row of outcomes?.outcomes || []) {
+    if (!row?.work || row.result === "signed_corpus") continue;
+    if (norm(row.work) === titleNorm) {
+      const paths = Array.isArray(row.sample_paths) ? row.sample_paths : [];
+      const selfOwned = paths.some((p) => {
+        const prefix = String(p).replace(/\\/g, "/").split("/正文")[0];
+        return prefix && novelRoot && resolve(novelRoot, prefix) === resolve(book.path);
+      });
+      if (!selfOwned) {
+        return {
+          ok: false,
+          detail: `全局台账显示《${row.work}》已有 ${row.platform}/${row.result} 记录（${row.date}），严禁同一部小说换目录重复送审`,
+        };
+      }
+    }
+  }
+  return { ok: true, detail: "未发现跨目录重投冲突" };
+}
+
 export function preflightSubmission(db, book) {
   const checks = [];
   const integrity = checkBodyIntegrity(db, book);
@@ -253,14 +330,18 @@ export function preflightSubmission(db, book) {
     detail: dirty ? `${dirty} 章待定稿` : "全部已定稿",
     fix: dirty ? "去稿纸把改过的章「重新定稿」" : null,
   });
-  const blocking = db.prepare(
+  const dbBlocking = db.prepare(
     "SELECT COUNT(*) AS n FROM findings WHERE book_id = ? AND active = 1 AND blocking = 1",
   ).get(book.id).n;
+  const endgameBlockers = countEndgameBlockers(book.path);
+  const blocking = dbBlocking + endgameBlockers.length;
   checks.push({
     id: "findings", label: "没有阻塞问题",
     ok: blocking === 0,
-    detail: blocking ? `${blocking} 条` : "0 条",
-    fix: blocking ? "去「审」处理阻断项后重新定稿" : null,
+    detail: blocking
+      ? `${blocking} 条（库内 ${dbBlocking} · 终审/N18/N19 阻塞 ${endgameBlockers.length}）`
+      : "0 条",
+    fix: blocking ? "去「审」处理阻断项或跑 N20f 定点修补后重新打包" : null,
   });
   const { volumes, catalogs } = scanOutlines(book.path);
   const missingTypes = [];
@@ -278,13 +359,15 @@ export function preflightSubmission(db, book) {
   const last = db.prepare(
     "SELECT status FROM submissions WHERE book_id = ? ORDER BY COALESCE(submitted_at, created_at) DESC LIMIT 1",
   ).get(book.id);
+  const dupGuard = checkDuplicateAcrossOutcomes(db, book);
   checks.push({
     id: "one_editor",
-    label: "没有正在评估的其他编辑",
-    ok: !last || !["已投稿", "待回复", "已读"].includes(last.status),
-    detail: last ? `最近状态：${last.status}` : "尚未投稿",
-    fix: last && !["已投稿", "待回复", "已读"].includes(last.status) ? null
-      : "同一本书同时只投一位编辑；等上一位出结果或明确拒绝后再投",
+    label: "没有正在评估的其他编辑或重复送审",
+    ok: (!last || !["已投稿", "待回复", "已读"].includes(last.status)) && dupGuard.ok,
+    detail: !dupGuard.ok ? dupGuard.detail : (last ? `最近状态：${last.status}` : "尚未投稿"),
+    fix: (last && ["已投稿", "待回复", "已读"].includes(last.status)) || !dupGuard.ok
+      ? "同一本书同时只投一位编辑，且每份小说仅可送审一次；请勿换目录重复投稿"
+      : null,
   });
   return {
     ready: checks.every((check) => check.ok),
@@ -330,6 +413,20 @@ export function packageSubmission(db, book, { channel = "七猫", confirmations 
     ...catalogs.map((name) => `大纲/${name}`),
   ];
   const files = ["投稿包/全文.md", "投稿包/体检报告.md", "投稿包/投稿邮件.md", ...outlineFiles];
+  // 自动附带已生成的 Word .docx 与开书申报单（如 N21 已产出）
+  try {
+    const packDir = join(book.path, "投稿包");
+    if (existsSync(join(packDir, "开书申报单.md"))) {
+      files.push("投稿包/开书申报单.md");
+    }
+    for (const fn of readdirSync(packDir)) {
+      if (fn.endsWith(".docx") && !fn.startsWith("~$")) {
+        files.push(`投稿包/${fn}`);
+      }
+    }
+  } catch {
+    // 忽略目录可选扩展文件探测异常
+  }
   const missingFiles = files.filter((rel) => {
     try {
       resolveInsideBook(book.path, rel);

@@ -37,18 +37,13 @@
 import re
 import sys
 from pathlib import Path
+from _testkit import make_check
+FAILS, check = make_check()
 
 SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 CONTRACT = SCRIPTS.parent / "references" / "writing-contract.md"
 sys.path.insert(0, str(SCRIPTS))
 
-FAILS: list[str] = []
-
-
-def check(name: str, ok: bool, detail: str = "") -> None:
-    print(f"  {'PASS' if ok else 'FAIL'} [{name}]" + ("" if ok else f" —— {detail}"))
-    if not ok:
-        FAILS.append(name)
 
 
 def main() -> int:

@@ -41,17 +41,12 @@ import shutil
 import sys
 import tempfile
 from pathlib import Path
+from _testkit import make_check
+FAILS, check = make_check()
 
 SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
-FAILS: list[str] = []
-
-
-def check(name: str, ok: bool, detail: str = "") -> None:
-    print(f"  {'PASS' if ok else 'FAIL'} [{name}]" + ("" if ok else f" —— {detail}"))
-    if not ok:
-        FAILS.append(name)
 
 
 def write(path: Path, text: str) -> None:

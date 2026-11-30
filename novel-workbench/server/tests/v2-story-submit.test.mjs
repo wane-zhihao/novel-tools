@@ -263,3 +263,77 @@ test("0.10 package 必须带 4 条人工确认，非全 true 拒绝并落盘审�
     rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   }
 });
+
+test("0.11 endgame_findings 含 blocking=true 时阻断 preflightSubmission 与 packageSubmission", () => {
+  const root = mkdtempSync(join(tmpdir(), "wb-submit-endgame-"));
+  const bookPath = makeBook(root);
+  const db = openDatabase({ dataDir: join(root, "data") });
+  try {
+    writeFileSync(join(bookPath, "_pipeline", "endgame_findings.json"), JSON.stringify({
+      schema_version: 1,
+      items: [{ source: "N19", tool: "prose-quality", severity: "blocking", blocking: true, message: "文笔AI套话超标" }],
+    }), "utf8");
+    const book = insertBookRows(db, bookPath, `无重名书_${Date.now()}`);
+    const preflight = preflightSubmission(db, book);
+    assert.equal(preflight.ready, false);
+    const findingsCheck = preflight.checks.find((c) => c.id === "findings");
+    assert.equal(findingsCheck.ok, false);
+    assert.match(findingsCheck.detail, /终审\/N18\/N19 阻塞 1/);
+    assert.throws(
+      () => packageSubmission(db, book, { confirmations: [true, true, true, true] }),
+      (error) => error.code === "preflight_failed",
+    );
+  } finally {
+    db.close();
+    rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  }
+});
+
+test("0.12 全局拒稿台账与同库同名重复送审阻断 one_editor 预检", () => {
+  const root = mkdtempSync(join(tmpdir(), "wb-submit-dup-"));
+  const bookPath = makeBook(root);
+  const db = openDatabase({ dataDir: join(root, "data") });
+  try {
+    // 1. 撞车 submission-outcomes.json 已拒稿书名「顶职」
+    const dupLedgerBook = insertBookRows(db, bookPath, "顶职");
+    const pre1 = preflightSubmission(db, dupLedgerBook);
+    assert.equal(pre1.ready, false);
+    assert.equal(pre1.checks.find((c) => c.id === "one_editor").ok, false);
+
+    // 2. 撞车同库其他已投稿作品
+    const siblingPath = makeBook(join(root, "sib"));
+    const uniqTitle = `同库重投测试_${Date.now()}`;
+    const sibBook = insertBookRows(db, siblingPath, uniqTitle);
+    db.prepare(`
+      INSERT INTO submissions (book_id, channel, status, created_at)
+      VALUES (?, '七猫', '已投稿', ?)
+    `).run(sibBook.id, new Date().toISOString());
+
+    const freshPath = makeBook(join(root, "fresh"));
+    const freshBook = insertBookRows(db, freshPath, uniqTitle);
+    const pre2 = preflightSubmission(db, freshBook);
+    assert.equal(pre2.checks.find((c) => c.id === "one_editor").ok, false);
+  } finally {
+    db.close();
+    rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  }
+});
+
+test("0.13 packageSubmission 自动收集投稿包中的开书申报单与 docx 到 MANIFEST", () => {
+  const root = mkdtempSync(join(tmpdir(), "wb-submit-ext-"));
+  const bookPath = makeBook(root);
+  const db = openDatabase({ dataDir: join(root, "data") });
+  try {
+    writeFileSync(join(bookPath, "投稿包", "开书申报单.md"), "# 七猫开书申报单\n", "utf8");
+    writeFileSync(join(bookPath, "投稿包", "七猫投稿包_测试.docx"), "PK\x03\x04mock", "utf8");
+    const book = insertBookRows(db, bookPath, `扩展打包测试_${Date.now()}`);
+    const packaged = packageSubmission(db, book, { channel: "七猫", confirmations: [true, true, true, true] });
+    const manifest = JSON.parse(readFileSync(join(bookPath, packaged.path, "MANIFEST.json"), "utf8"));
+    const names = manifest.files.map((f) => f.name);
+    assert.ok(names.includes("开书申报单.md"), JSON.stringify(names));
+    assert.ok(names.includes("七猫投稿包_测试.docx"), JSON.stringify(names));
+  } finally {
+    db.close();
+    rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  }
+});

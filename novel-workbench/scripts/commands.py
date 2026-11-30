@@ -491,6 +491,24 @@ def _tracking_preflight(book: Path, node: str) -> str:
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def _length_note(notes: list[str]) -> str:
+    """取第一条字数类 note；字数超限与不足共用同一筛选规则。"""
+    for note in notes:
+        text = str(note)
+        if "字数超出" in text or "字数不足" in text:
+            return text
+    return ""
+
+
+def _length_blocking_item(note: str) -> dict:
+    """把字数 note 转成 blocking 项；三处返回路径共用，避免 id 漂移。"""
+    return {
+        "id": "LENGTH_OVER" if "字数超出" in note else "LENGTH_UNDER",
+        "level": "B",
+        "name": note[:200],
+    }
+
+
 def _text_preflight(book: Path, node: str, st: dict) -> dict | None:
     """N12/N14 的正文预检：在 done 时就跑一遍闸门，不合格就拒绝 done。
 
@@ -547,6 +565,73 @@ def _text_preflight(book: Path, node: str, st: dict) -> dict | None:
                 if before > band_max:
                     _n, trim_notes = trim_to_band(
                         book, chapter, band_max=band_max, band_min=band_min)
+                    # **裁完仍超上限必须阻断**（2026-11-29 修）。
+                    #
+                    # `trim_to_band` 删完可删段落时会如实报
+                    # 「仍超上限 N 字，可删段落已用尽，需语义压缩」——
+                    # 但那只是一句 note，**不阻断**。
+                    #
+                    # 实测：5125 可见字 → 裁到 3350（上限 2600）→ `done rc=0` 放行。
+                    # 于是「超长章」只是被裁了一刀，剩下的 750 字超标照样过。
+                    # 而 N16 的字数闸门会打回——又是一次白烧轮次。
+                    _after = visible_chars(files[0].read_text(encoding="utf-8"))
+                    if _after > band_max:
+                        trim_notes = list(trim_notes) + [
+                            f"**字数超出**：机械裁剪后仍为 {_after} 可见字，"
+                            f"超出本章上限 {band_max}（细纲要求 {band_min}–{band_max}）。"
+                            f"还超 {_after - band_max} 字——"
+                            f"可删段落已用尽，需要**语义压缩**（合并相近段落、"
+                            f"删掉重复的心理描写），不要靠删关键信息凑数。"
+                        ]
+                # **下限也要拦**（2026-11-29 修）。
+                #
+                # 旧实现只处理 `before > band_max`（超长裁剪），**没有下限检查**。
+                # 而 `band_min` 早就解析出来了，却没用。
+                #
+                # 实测：写 603 可见字的正文（要求 2000–2600），
+                # `C1.N12` 的 `done` 返回 **rc=0 放行**。理由链：
+                #   · `min_size=1800` 是**字节**门槛，603 汉字 ≈ 1877 字节 → 过了；
+                #   · `_text_preflight` 只看上限 → 不拦；
+                #   · 字数闸门在 N16 才跑 → 但 N12 已经放行，subagent 以为写完了。
+                #
+                # 于是「写 600 字就交」能一路走到 N16 才被打回，白烧 3 轮。
+                elif before < band_min:
+                    trim_notes = [
+                        f"**字数不足**：当前 {before} 可见字，"
+                        f"低于本章下限 {band_min}（细纲要求 {band_min}–{band_max}）。"
+                        f"还差 {band_min - before} 字——补足剧情细节后再交，"
+                        f"不要靠注水凑数。"
+                    ]
+                # **字数下限的独立计算**（2026-11-29 二次修）：
+                # 上面那段在 `try` 里，`trim_to_band` / `visible_chars` 的
+                # import 失败时会被 `except` 捕获并把 `trim_notes` 清空——
+                # 于是「字数不足」在假 config 下**永远算不出来**。
+                # 实测：全量跑时 `_text_preflight` 返回 None，短稿被放行。
+                #
+                # 字数下限只需要 `visible_chars` + 细纲范围，与裁剪无关。
+                # 单独算，不受裁剪失败影响。
+                try:
+                    from inline_runner import visible_chars as _vc
+                    _files = body_file_for_chapter(book, chapter)
+                    if len(_files) == 1:
+                        _before = _vc(_files[0].read_text(encoding="utf-8"))
+                        _bmin, _bmax = 2000, CHAPTER_BODY_MAX_CHARS
+                        _ol = sorted((book / "大纲").glob(f"细纲_第{chapter:03d}章.md"))
+                        if _ol:
+                            _rng = re.search(
+                                r"字数范围\s*[：:]\s*(\d+)\s*[-–—~至]\s*(\d+)",
+                                _ol[0].read_text(encoding="utf-8"))
+                            if _rng:
+                                _bmin, _bmax = int(_rng.group(1)), int(_rng.group(2))
+                        if _before < _bmin:
+                            _note = (f"**字数不足**：当前 {_before} 可见字，"
+                                     f"低于本章下限 {_bmin}（细纲要求 {_bmin}–{_bmax}）。"
+                                     f"还差 {_bmin - _before} 字——补足剧情细节后再交，"
+                                     f"不要靠注水凑数。")
+                            if not any(("字数不足" in str(x) or "字数超出" in str(x)) for x in trim_notes):
+                                trim_notes = list(trim_notes) + [_note]
+                except Exception:
+                    pass          # 算不出来就走原来的路（N16 兜底）
         except Exception as exc:
             # 2026-11-20：此前这里是裸 `except Exception: trim_notes = []`，
             # 把「自动裁剪这步根本跑不起来」（常量从错误的模块 import，抛
@@ -556,19 +641,193 @@ def _text_preflight(book: Path, node: str, st: dict) -> dict | None:
             trim_error = f"自动裁剪不可用：{type(exc).__name__}: {exc}"
             trim_notes = []
 
+    # **破折号「——」必须拦——且必须排在 `_chapter_check` 之前**（2026-11-30）。
+    #
+    # N12 的 prompt 写着「**破折号「——」—— 一律不用**」，自查清单也列了
+    # 「□ 全文无破折号」；`ai_tell_probe.py` 把 `dash_per_10k` 称作
+    # 「**最稳健的单一指标**」。
+    #
+    # **但闸门从来不查它。** 实测：往 2000 字的合格正文里塞 8 处「——」，
+    # `_text_preflight` 返回 None（放行），`gate_runner` 也没这一项。
+    # 要求写在 prompt 里、指标写在探针里、**判定却不存在**。
+    #
+    # **位置很关键**：第一版写在 `_chapter_check` 之后，于是——
+    # `_chapter_check` 返回 `rc=2 + str`（闸门工具硬失败，如「字数目标 is missing」）时，
+    # 代码走 `if rc != 0 or not isinstance(res, dict)` 分支，
+    # 只处理字数类问题，**其它检查全被跳过** → 破折号检查永不执行。
+    #
+    # 破折号检查**不依赖闸门工具**（纯文本计数），必须排在前面。
+    # **`files` 只在 N12 分支定义**（L42 在 `if m.group(2) == "12"` 里），
+    # N14 走到这里时它不存在 → `UnboundLocalError`。
+    # 用 `body_file_for_chapter` 兜底取一次。
+    try:
+        _files_for_dash = files
+    except NameError:
+        try:
+            _files_for_dash = body_file_for_chapter(book, chapter)
+        except Exception:
+            _files_for_dash = []
+    try:
+        _body_txt = _files_for_dash[0].read_text(encoding="utf-8") if _files_for_dash else ""
+    except (OSError, IndexError):
+        _body_txt = ""
+    # `visible_chars` 是局部 import 的（L533 / L596 各一次），这里自己 import
+    from inline_runner import visible_chars as _vc_fn
+    # **叙述部分**（剥掉成对引号内的对话）——见下方 `_bans` 循环里的说明。
+    #
+    # **不能给长度上限**（2026-11-30 实测）：第一版写 `[^”]{0,200}`，
+    # 于是超过 200 字的对话剥不掉——实测 214 字 / 284 字的对白里
+    # 破折号仍被算成叙述，照样误伤。
+    # 长对白在年代文/古风文里很常见（一段话说三五百字不稀奇）。
+    #
+    # 用 `[^”]*` 无上限；`re.S` 让 `.` 匹配换行（跨段落对白也能剥）。
+    _narr_txt = re.sub(r"“[^”]*”", lambda m: "□" * len(m.group(0)),
+                       _body_txt, flags=re.S)
+    _dash_n = _narr_txt.count("——")
+    _vc_n = max(_vc_fn(_body_txt), 1)
+    _dash_per_k = _dash_n * 1000.0 / _vc_n
+    # **N12 prompt 的四类禁用句式，一并在这里拦**（2026-11-30）。
+    #
+    # N12 的自查清单明确写着：
+    #   「□ 全文无破折号「——」、无省略号「……」、无「不是X是Y」对比句式、
+    #     无「声音不大却」反差腔」
+    #
+    # 但实测：往 22000 字的真书全文里注入这四类各 8 处，
+    #   · `qimao_check` → BLOCK 0 项（它不查句式）
+    #   · `commercial_tension_probe` 文笔层 → 只抓情绪直述/AI套话/副词癖，
+    #     这四类全 pass
+    #   · `text_preflight` → 上轮只加了破折号
+    #
+    # **要求写了四项，判定只做了一项。** 四类都是纯文本可数，
+    # 放在这里比让 LLM judge 判更可靠（judge 会漏、会不一致）。
+    _bans = [
+        ("ellipsis", "……", "省略号「……」",
+         "改逗号或句号。中文省略号在七猫签约语料里几乎不用，"
+         "编辑会当成标点使用不规范。"),
+        ("not-is-comparison", None, "「不是X，是Y」对比句式",
+         "删掉否定铺垫，直接写肯定的那一半。"
+         "这类句式是 AI 最典型的节奏模板。"),
+        ("volume-contrast", None, "「声音不大，却」反差腔",
+         "改成具体可感的细节（谁听见了、谁停了手、什么东西掉了）。"),
+    ]
+    for _bid, _lit, _label, _fix in _bans:
+        if _lit is not None:
+            # **只在叙述里数，对话里的停顿/打断是合法文学手法**（2026-11-30 修）。
+            #
+            # 实测《边镇小吏》6 章被误伤：
+            #   `“……您不让叫人。”疤脸低下头`     ← 对话内停顿
+            #   `“大半夜的——”  沈括已经抓起账册`   ← 对话被打断
+            #   `“不过——”  “别跟我说不过。”`     ← 对话未说完
+            #
+            # 这些是**正常的中文对话标点**，不是 AI 腔。
+            # N12 契约禁的是「用破折号做插入说明、用省略号做省略交代」，
+            # 那是叙述层面的事。
+            #
+            # 做法：把成对的引号内容（对话）替换成等长占位符再计数，
+            # 位置不变、长度不变，不影响密度计算。
+            _narr = re.sub(r"“[^”]*”", lambda m: "□" * len(m.group(0)),
+                           _body_txt, flags=re.S)
+            _n = _narr.count(_lit)
+            _per_k = _n * 1000.0 / _vc_n
+            if _n > 1 and _per_k > 0.5:
+                return {
+                    "blocking": [{
+                        "id": _bid, "level": "B",
+                        "name": (f"**{_label} {_n} 处**"
+                                 f"（{_per_k:.2f}/千字，阈值 0.5）。"
+                                 f"N12 契约要求「一律不用」。改法：{_fix}"),
+                    }],
+                    "advisory": [], "attempt": attempts + 1,
+                    "auto_trim": trim_notes,
+                }
+        else:
+            # 句式类用正则（要比字面更宽：允许中间插字），同样**只数叙述**
+            if _bid == "not-is-comparison":
+                _hits = len(re.findall(
+                    r"不是[^。！？\n]{1,20}[，,]\s*是[^。！？\n]{1,20}", _narr_txt))
+            else:  # volume-contrast
+                _hits = len(re.findall(
+                    r"声音[^。！？\n]{0,6}不大[^。！？\n]{0,4}[，,]\s*却", _narr_txt))
+            _per_k = _hits * 1000.0 / _vc_n
+            # **句式类阈值 1.0/千字**（比字面类的 0.5 宽）。
+            # 实测真书里有 1 处合法对比句「不是皮带的事，是轮子本身就不圆」——
+            # 那不是 AI 腔，是正常中文表达。0.5 阈值会把「1 合法 + 1 注入」
+            # 判成违规，属于**过严误伤**（第 84/86/93/103 节的老毛病）。
+            if _hits > 2 and _per_k > 1.0:
+                return {
+                    "blocking": [{
+                        "id": _bid, "level": "B",
+                        "name": (f"**{_label} {_hits} 处**"
+                                 f"（{_per_k:.2f}/千字，阈值 1.0）。"
+                                 f"N12 契约禁用。改法：{_fix}"),
+                    }],
+                    "advisory": [], "attempt": attempts + 1,
+                    "auto_trim": trim_notes,
+                }
+    if _dash_n > 1 and _dash_per_k > 0.5:
+        return {
+            "blocking": [{
+                "id": "em-dash", "level": "B",
+                "name": (f"**破折号「——」{_dash_n} 处**"
+                         f"（{_dash_per_k:.2f}/千字，阈值 0.5）。"
+                         f"七猫签约语料零使用，N12 契约要求「一律不用」。"
+                         f"改法：打断用动作 beat 或短句；拖长音用短停顿；"
+                         f"插入说明用逗号或冒号。"),
+            }],
+            "advisory": [],
+            "attempt": attempts + 1,
+            "auto_trim": trim_notes,
+        }
+
     try:
         from inline_runner import _chapter_check, HIGH_PRIORITY_ADVISORY
         rc, res = _chapter_check(book, chapter, st, _write=False)
     except Exception:
         return None                       # 预检自身失败不阻断流程
     if rc != 0 or not isinstance(res, dict):
-        return None                       # 工具硬失败 → 交给 N13/N16 兜底
+        # **字数不足不能因为闸门工具 rc≠0 就被吞掉**（2026-11-29 修）。
+        #
+        # 实测：603 可见字时 `_chapter_check` 返回 rc≠0（字数类 blocking），
+        # 旧代码在这里 `return None` 直接放行——于是我在上面加的
+        # 「字数不足」note 一次都没被用上。
+        #
+        # 闸门工具 rc≠0 本来表示「有问题」，此时**更该拦**而不是放行。
+        _short = _length_note(trim_notes)
+        if _short:
+            return {
+                "blocking": [_length_blocking_item(_short)],
+                "advisory": [],
+                "attempt": attempts + 1,
+                "auto_trim": trim_notes,
+            }
+        return None                       # 其它情况 → 交给 N13/N16 兜底
 
     items = res.get("items") or []
     blocking = [x for x in items if isinstance(x, dict) and x.get("blocking")]
     high_adv = [x for x in items if isinstance(x, dict)
                 and not x.get("blocking")
                 and str(x.get("id") or x.get("criterion") or "") in HIGH_PRIORITY_ADVISORY]
+    # **字数不足必须在「无 blocking 就放行」之前判定**（2026-11-29 三次修）。
+    #
+    # 前两次修都没生效，原因就是这一行的顺序：
+    #   `if not blocking and not high_adv: return None`  ← 在这里放行了
+    # 而我的字数检查写在它**后面**，永远走不到。
+    #
+    # 实测：假 config 下 `_chapter_check` 返回 rc=0 且无发现（闸门工具本身
+    # 没跑起来），于是「无 blocking」成立 → 直接 return None → 短稿放行。
+    #
+    # 字数下限**不依赖闸门工具**，必须独立判定且排在前面。
+    _short_notes = _length_note(trim_notes)
+    if _short_notes:
+        return {
+            "blocking": [_length_blocking_item(_short_notes)],
+            "advisory": [{"id": x.get("id") or x.get("criterion"),
+                          "level": x.get("level", "B"),
+                          "name": str(x.get("name") or "")[:160]}
+                         for x in high_adv[:3]],
+            "attempt": attempts + 1,
+            "auto_trim": trim_notes,
+        }
     if not blocking and not high_adv:
         st.pop("text_preflight_attempts", None)
         return None
@@ -587,8 +846,18 @@ def _text_preflight(book: Path, node: str, st: dict) -> dict | None:
         "advisory": [_brief(x) for x in high_adv[:5]],
         "attempt": attempts + 1,
     }
-    # 把自动裁剪的结果一并返回：编排者/日志能看到「工具自己裁了多少」，
-    # 而不是以为 writer 写短了（trim_notes 此前只赋值不用，是死变量）。
+    # **字数不足必须进 blocking**（2026-11-29 修）。
+    #
+    # `trim_notes` 此前只进 `out["auto_trim"]`（信息性），不阻断 done——
+    # 于是「字数不足」这条只是打印给人看，done 照样放行。
+    # 实测：603 可见字（要求 2000–2600）→ `C1.N12` done **rc=0**。
+    #
+    # 现在把带「字数不足」的 note 提升为 blocking 项，真正拦住。
+    _short_notes = _length_note(trim_notes)
+    if _short_notes:
+        out["blocking"] = out["blocking"] + [_length_blocking_item(_short_notes)]
+    # 自动裁剪的结果一并返回：编排者/日志能看到「工具自己裁了多少」，
+    # 而不是以为 writer 写短了。
     if trim_notes:
         out["auto_trim"] = trim_notes
     if trim_error:
@@ -980,12 +1249,25 @@ def cmd_done(a) -> int:
         exempt_chapter=rejudge_chapter,
         exempt_chapters=exempt_chapters)
     if drift:
-        print(json.dumps({"error": "post_commit_drift", "items": drift,
-                          "hint": "已封板章节的正文在封板后被改动。"
-                                  "账本里的字数/伏笔/漂移基线因此失准。"
-                                  "若改动是有意的，请重新走该章的 N12 提交并封板；"
-                                  "若不是，请从快照恢复正文。"},
-                         ensure_ascii=False))
+        # **hint 必须可执行**（2026-11-29 修）。旧 hint 说「请重新走该章的 N12
+        # 提交并封板」——但「走 N12」对已完稿的书没有入口（游标早过了），
+        # 实际该用的是 `commit --revision`。工具里明明有这个命令，
+        # 报错却没说出来，等于让人自己猜。
+        _chs = sorted({int(x.split("第")[1].split("章")[0])
+                       for x in drift
+                       if "第" in x and "章" in x})
+        _cmds = "；".join(
+            f"`autopilot.py commit --book <书> --chapter {c} --mode revision`"
+            for c in _chs[:4]) or "`autopilot.py commit --book <书> --chapter N --mode revision`"
+        print(json.dumps({
+            "error": "post_commit_drift",
+            "items": drift,
+            "chapters": _chs,
+            "hint": ("已封板章节的正文在封板后被改动，账本里的字数/伏笔/漂移基线"
+                     "因此失准。**修法**：逐章重封——" + _cmds +
+                     "（重封会同步账本 sha 与字数；不动情节）。"
+                     "若不是有意改动，请从快照恢复正文。"),
+        }, ensure_ascii=False))
         return 2
 
     # 审查 A2：evidence 必须与 spec 期望模式一致，不能指认任意大文件
@@ -1217,6 +1499,25 @@ def cmd_block(a) -> int:
     st = load_state(book)
     if not st:
         print(json.dumps({"error": "not_initialized"}, ensure_ascii=False)); return 2
+    # **空理由要拒**（2026-11-29 修）。
+    #
+    # `--reason` 在 argparse 里是 `required=True`，但空字符串能通过。
+    # 实测 `block --reason ""` 会写入 `blocked_reason=""`，
+    # 而 `resume` 判「是否阻断」看的是 `bool(st.get("blocked_reason"))`
+    # ——**空字符串是 falsy**，于是书被"阻断"了但 resume 认为没阻断，
+    # 状态机与实际不一致。
+    #
+    # 阻断理由是人回来看的唯一线索，空着等于没写。
+    _reason = (getattr(a, "reason", "") or "").strip()
+    if not _reason:
+        print(json.dumps({
+            "error": "empty_reason",
+            "message": ("--reason 不能为空。阻断理由是人回来看的唯一线索；"
+                        "空字符串还会让 resume 误判「未阻断」"
+                        "（它用 bool(blocked_reason) 判断）。"),
+            "hint": "写清卡在哪：例如「N20 连续 3 轮判 B 级硬伤，需人工裁决」",
+        }, ensure_ascii=False))
+        return 2
     # 审查 B5：有节点在途时，block 也要令牌——否则任何进程一句话停摆整链。
     held = read_token(book)
     token = getattr(a, "token", "") or ""
@@ -1225,10 +1526,10 @@ def cmd_block(a) -> int:
                           "hint": "有节点正在进行中，block 需要该节点的令牌"},
                          ensure_ascii=False))
         return 2
-    st["blocked_reason"] = a.reason
+    st["blocked_reason"] = _reason
     save_state(book, st)
-    _control_log(book, {"cmd": "block", "reason": a.reason, "node": held.get("node")})
-    print(json.dumps({"ok": True, "blocked": True, "reason": a.reason}, ensure_ascii=False))
+    _control_log(book, {"cmd": "block", "reason": _reason, "node": held.get("node")})
+    print(json.dumps({"ok": True, "blocked": True, "reason": _reason}, ensure_ascii=False))
     return 1
 
 
@@ -1267,11 +1568,36 @@ def cmd_resume(a) -> int:
     # **不认节点级 `C{n}.Nxx`**——而僵死恢复恰恰需要节点粒度：
     # 一个 subagent 死在 C8.N09 时，没有办法只重置这一个节点的尝试计数。
     # 现在 `C{n}.Nxx` 合法，且额外清掉该节点的 attempts（重试预算）。
-    valid_scope = re.fullmatch(
-        r"C\d+(\.N\d+)?|V\d+\.N08|N04|N06|N08|N20|N20g|GLOBAL", scope) if scope else None
+    # **scope 白名单必须覆盖「所有可能写 budget 的节点」**（2026-11-29 修）。
+    #
+    # 旧正则：`C\d+(\.N\d+)?|V\d+\.N08|N04|N06|N08|N20|N20g|GLOBAL`
+    #
+    # 而 `_budget_scope(node)` 对**任何**节点都返回自己（除 `C{n}.N15` → `C{n}`）。
+    # `_handle_verify_block` 入口无条件调 `_record_block_budget`，
+    # 所以 `rejudge` 任何 verify 节点都会写 `budget[该节点]`。
+    #
+    # 实测旧正则漏掉 **10 个**节点的 scope：
+    #   · `V{v}.N07` / `V{v}.N09d` / `V{v}.N17` / `V{v}.N18` / `V{v}.N19` / `V{v}.N20`
+    #   · `N17` / `N17g` / `N20f` / `N09d`
+    #
+    # 后果：这些节点的预算**无法通过 resume 重置**——一旦被 `rejudge`
+    # 记过 block，`total` 会一直累加，最后撞终停而人无法恢复。
+    #
+    # 全局节点用**显式白名单**而不是 `N\d+[a-z]?`——后者会接受 `N20x`
+    # 这类不存在的名字（第一版就踩了，被自己的探针发现）。
+    # 全局节点从节点表派生，不再另维护一份会过时的字符串清单。
+    # N01/N02 是初始化节点，不写 verify budget，因此排除。
+    _GLOBAL_SCOPES = frozenset(GLOBAL_NODES) - {"N01", "N02"}
+    valid_scope = (
+        re.fullmatch(r"C\d+(\.N\d+)?", scope)
+        or re.fullmatch(r"V\d+\.N\d+[a-z]?", scope)
+        or scope in _GLOBAL_SCOPES
+        or scope == "GLOBAL"
+    ) if scope else None
     if scope and not valid_scope:
         print(json.dumps({"error": "invalid_budget_scope", "scope": scope,
-                          "hint": "scope 格式：C{n}、C{n}.N{xx}、V{v}.N08、N04/N06/N08/N20/N20g/GLOBAL"},
+                          "hint": "scope 格式：C{n}、C{n}.N{xx}、V{v}.N{xx}、"
+                                  "全局节点名（N04/N17/N20/N20f/N20g…）或 GLOBAL"},
                          ensure_ascii=False))
         return 2
 
@@ -1297,11 +1623,32 @@ def cmd_resume(a) -> int:
             st["global_fix_rounds"] = {}
             st["budget"] = {}
         elif scope.startswith("C"):
-            chapter = scope[1:]
+            # **章号要从 scope 里正确切出来**（2026-11-29 修）。
+            #
+            # 旧实现 `chapter = scope[1:]`，对 `C3` 得到 `"3"`（对），
+            # 但对 `C3.N09` 得到 `"3.N09"`——而 `fix_rounds` 的键是 `"3"`。
+            # 于是 `pop("3.N09")` 什么都没删，节点级 scope **完全失效**：
+            #
+            #   resume --force --reset-budget --scope C3.N09
+            #   → budget / fix_rounds / n20_rounds 全都没变（实测）
+            #
+            # 而代码注释明确说「现在 `C{n}.Nxx` 合法，且额外清掉该节点的
+            # attempts」——**承诺了却没实现**。
+            chapter = scope[1:].split(".", 1)[0]      # "3.N09" → "3"
             st.get("fix_rounds", {}).pop(chapter, None)
             st.get("budget", {}).pop(scope, None)
+            # 章级 scope（`C3`，**不含点**）才清该章所有节点条目——
+            # 否则「只重置这一章」实际只清了 `budget["C3"]` 一项，
+            # 而各节点的 `C3.N09`/`C3.N13` 等条目仍在。
+            #
+            # **节点级 scope（`C3.N09`）不能走这条**：它只该清自己那一条。
+            # 我第一版没加这个 `"." not in scope` 判断，结果
+            # `--scope C3.N09` 把 `C3.N13` 也清了——被自己的夹具抓住。
+            if "." not in scope:
+                for _k in [k for k in (st.get("budget") or {})
+                           if k.startswith(f"C{chapter}.")]:
+                    st["budget"].pop(_k, None)
             # 节点级作用域：C{n}.Nxx → 清掉该节点的尝试计数（重试预算）。
-            # 此前只能章级，导致僵死节点无法单独重置。
             if "." in scope:
                 node_id = scope
                 node_rec = (st.get("nodes") or {}).get(node_id)

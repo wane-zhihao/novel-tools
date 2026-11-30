@@ -136,10 +136,27 @@ def render_prompt(template: str, book: Path, st: dict | None = None) -> str:
     # 归一成 / 分隔，避免 "F:////小说////platforms/zongheng" 这类混合斜杠
     pdir = str(pdir).replace("\\", "/")
     bounds = _genre_bounds_text(st, plats, name)
+    # **目录文件与章数按 max_chapters 填**（2026-11-29 加）。
+    #
+    # 此前 N09d 的 prompt 硬编码「产出 目录_前12章.md / 生成 12 章」，
+    # 而 `_outline_ref` 也无卷计划时读「目录_前12章.md 第 n 行」。
+    # `--max-chapters 20` 时 C13.N09 让 writer 读第 13 行——**该文件只有 12 行**。
+    #
+    # 现在两处都按 max_chapters 算，且共用 `_outline_file_name` 的规则。
+    # `_outline_file_name` 在模块级导入；**不要在调用时捕获导入失败并回退
+    # 到「目录_前12章」**——那会把本次修掉的断链静默复活。
+    _outline_file = _outline_file_name(st)
+    try:
+        _mc = int((st or {}).get("max_chapters") or 12)
+    except (TypeError, ValueError):
+        _mc = 12
+    _outline_chapters = max(12, _mc)
     return (template
             .replace("{QIMAO}", pdir)
             .replace("{PLATFORM_DIR}", pdir)
             .replace("{PLATFORM}", label)
+            .replace("{OUTLINE_FILE}", _outline_file)
+            .replace("{OUTLINE_CHAPTERS}", str(_outline_chapters))
             .replace("{GENRE_BOUNDS}", bounds)
             .replace("{ONE_LINE}", _one_line_text(st))
             .replace("{STORY_LONG_WRITE}", CFG["STORY_LONG_WRITE"])
@@ -178,6 +195,29 @@ def _genre_bounds_text(st: dict, plats: dict, name: str) -> str:
     blk = ((doc.get("baselines") or {}).get(genre)) or {}
     if not blk:
         return "  （未取到题材基准，按 N13 闸门实测反馈调整）"
+    # **三个指标要从 `organization_metrics` 回退取**（2026-11-29 修）。
+    #
+    # `baselines.<genre>` 只有 `paragraphs_per_1000` / `sent_len_median` /
+    # `dialog_ratio` 三项；而 `causal_per_1000` / `narration_action_density` /
+    # `question_per_1000` 在 `organization_metrics.<genre>` 里
+    # （键名也不同：`action_density` vs `narration_action_density`）。
+    #
+    # 实测渲染结果只有 3 行，而 `references/writing-contract.md` 的
+    # 「零、目标值」表要求 **5 项**（含因果 1.0–6.0、动作 ≤41/54、问句 2.0–11.7）。
+    #
+    # **契约要求的指标没进 prompt**——writer 看不到，自然不会遵守。
+    # 第 94 节的教训在这里第二次应验：「契约里没写的约束，AI 一定不会遵守」，
+    # 而这次是「写了但没传到 prompt」。
+    _om = ((doc.get("organization_metrics") or {}).get(genre)) or {}
+    _OM_KEYS = {
+        "causal_per_1000": "causal_per_1000",
+        "narration_action_density": "action_density",
+        "question_per_1000": "question_per_1000",
+    }
+    merged = dict(blk)
+    for dst, src in _OM_KEYS.items():
+        if not isinstance(merged.get(dst), list) and isinstance(_om.get(src), list):
+            merged[dst] = _om[src]
     labels = [("visible_chars", "单章字数"),
               ("paragraphs_per_1000", "段/千字"),
               ("sent_len_median", "句长中位"),
@@ -187,7 +227,7 @@ def _genre_bounds_text(st: dict, plats: dict, name: str) -> str:
               ("question_per_1000", "问句/千字")]
     out = []
     for k, cn in labels:
-        v = blk.get(k)
+        v = merged.get(k)
         if isinstance(v, list) and len(v) == 2:
             out.append(f"  · {cn} **{v[0]}–{v[1]}**")
     if not out:
@@ -360,7 +400,7 @@ def release_next_lock(path: Path) -> None:
 
 from pipeline_spec import (          # noqa: E402
     GLOBAL_NODES, chapter_nodes, volume_nodes, next_cursor, first_cursor, milestones, vol_of, span, vol_size,
-    judgment_policy,
+    judgment_policy, _outline_file_name,
 )
 
 # ─── 内联脚本执行（PART 2 填充） ──────────────────────────────────────────────
@@ -370,7 +410,7 @@ from inline_runner import (          # noqa: E402
     snapshot_chapter, snapshot_body, extract_json,
     record_snapshot_manifest, restore_best_snapshot,
 )
-from pipeline_spec import body_files_in  # noqa: E402  (正文文件判定的单一事实源)
+from pipeline_spec import body_files, body_files_in  # noqa: E402  (正文文件判定的单一事实源)
 
 
 # ─── 子命令 ───────────────────────────────────────────────────────────────────
@@ -464,6 +504,7 @@ def cmd_init(a) -> int:
         return 2
     template_id = getattr(a, "template", "") or ""
     tmpl_data = None
+    _tmpl_warn = None          # 模板填充留痕（2026-11-30 加）
     if template_id:
         tmpl_paths = [
             Path(CFG.get("QIMAO_TEMPLATES_DIR") or r"F:\小说\platforms\qimao\templates") / f"{template_id}.json",
@@ -477,10 +518,33 @@ def cmd_init(a) -> int:
                 except Exception:
                     pass
         if tmpl_data:
+            # **模板填充必须留痕**（2026-11-30 修）。
+            #
+            # 旧实现静默把模板的 `one_line` / `recommended_titles[0]` 填进 state，
+            # 于是**两本不同的书会得到完全相同的书名与卖点**（实测）：
+            #
+            #   书1: book='重回七九：抢我顶职名额，反手掀翻全厂假账'
+            #   书2: book='重回七九：抢我顶职名额，反手掀翻全厂假账'
+            #
+            # 而 `book` 会一路进入：申报单标题、邮件主题、docx 文件名、
+            # 卷纲/细纲的引用……**整条链都在用一个作者没选过的书名**。
+            #
+            # 填是合理的（模板带卖点是它的价值），但**不提示就等于默认它被接受**。
+            _filled = []
             if not getattr(a, "one_line", None) and tmpl_data.get("one_line"):
                 a.one_line = tmpl_data["one_line"]
+                _filled.append("one_line（一句话卖点）")
             if not getattr(a, "title", None) and tmpl_data.get("recommended_titles"):
                 a.title = tmpl_data["recommended_titles"][0]
+                _filled.append(f"title（书名 → {a.title}）")
+            if _filled:
+                _tmpl_warn = (
+                    f"以下字段来自模板 `{template_id}` 的默认值，**不是你的选择**："
+                    f"{'；'.join(_filled)}。"
+                    f"它们是示例作品的设定，与你的书可能不符——"
+                    f"请在 N03 选题阶段按本书实际内容改写（`大纲/_商业策划方案.md` "
+                    f"里有模板的 4 个书名候选供参考）。"
+                    f"若不改，申报单标题 / 邮件主题 / docx 文件名都会沿用它。")
 
     for sub in ("正文", "大纲", "设定", "追踪", "投稿包", "_pipeline"):
         (book / sub).mkdir(parents=True, exist_ok=True)
@@ -506,6 +570,224 @@ def cmd_init(a) -> int:
                 if k != "title":
                     plan_content.append(f"- {k}: {v}")
         plan_file.write_text("\n".join(plan_content) + "\n", encoding="utf-8")
+
+    # **模板题材与命令行题材冲突时，以模板为准并警告**（2026-11-29 修）。
+    #
+    # 旧实现两处各用各的：
+    #   · 策划方案写 `tmpl_data.get('genre', a.genre)`（模板的）
+    #   · state.json 写 `a.genre`（命令行的）
+    # 于是 `--genre niandai --template xuanhuan_supreme_invincible` 会得到
+    # **策划方案说玄幻、state 说年代**——而 N03 的 prompt 读 state，
+    # 整条链按「与年代题材基准兼容性」去评一本玄幻书。
+    #
+    # 模板比命令行更具体（它自带 core_hooks / 节拍 / 书名候选），
+    # 所以冲突时**以模板为准**，并明确告警让人知道。
+    _tpl_genre = (tmpl_data or {}).get("genre") if tmpl_data else None
+    _genre_warn = None
+    if _tpl_genre and _tpl_genre != a.genre:
+        # **模板 genre 必须落在平台白名单内**（2026-11-29 二次修）。
+        #
+        # 第一版直接 `a.genre = _tpl_genre`，但七猫白名单只有
+        # `shuangwen` / `niandai`——而模板里有 `dushi` / `xuanhuan`。
+        # 实测 `--template xuanhuan_supreme_invincible` 会让 init
+        # 报 `unknown_genre` **直接失败**。
+        #
+        # 现在：模板 genre 在白名单内才跟随；不在则**映射到最接近的**，
+        # 并说明映射理由。模板的具体设定（core_hooks / 节拍 / 书名候选）
+        # 仍然全部生效——genre 只是给闸门选基准用的标签。
+        try:
+            from inline_runner import platform_cfg as _pcfg
+            _allowed = list((_pcfg({"platform": platform}).get("GENRES") or []))
+        except Exception:
+            _allowed = []
+        _GENRE_FALLBACK = {
+            # 模板题材 → 白名单题材。依据：爽文模板（打脸/逆袭/系统）
+            # 走 shuangwen 基准；年代/厂区/军婚走 niandai。
+            "dushi": "shuangwen",
+            "xuanhuan": "shuangwen",
+            "xuanyi": "shuangwen",
+            "yanqing": "shuangwen",
+            "niandai": "niandai",
+            "shuangwen": "shuangwen",
+        }
+        if not _allowed or _tpl_genre in _allowed:
+            _target_genre = _tpl_genre
+        else:
+            _target_genre = _GENRE_FALLBACK.get(_tpl_genre, _allowed[0])
+        _genre_warn = (f"题材冲突：命令行 --genre {a.genre!r} 与模板自带 "
+                       f"{_tpl_genre!r} 不一致。已按模板开书，"
+                       f"state.genre 设为 {_target_genre!r}"
+                       + (f"（模板题材 {_tpl_genre!r} 不在平台白名单 {_allowed}，"
+                          f"按最接近项映射；模板自带节拍与书名候选仍全部生效）"
+                          if _target_genre != _tpl_genre else "")
+                       + f"。若要按 {a.genre!r} 写，请不指定 --template。")
+        a.genre = _target_genre
+
+    # **字数与章数的配比必须能完成**（2026-11-29 修）。
+    #
+    # 旧实现完全不管这两个参数的关系。实测 6 种配比**全部 OK 且无警告**，
+    # 其中三种根本无法完成：
+    #
+    # | target/max | 每章需 | 问题 |
+    # |---|---|---|
+    # | 20000/12 | 1667 | **低于单章下限 2000** → 12 章必然不足 2 万 |
+    # | 40000/12 | 3333 | **超单章上限 2600** → 12 章最多 31200 |
+    # | 20000/24 | 833 | 严重不足 |
+    # | 20000/6  | 3333 | 超上限 |
+    #
+    # 后果：整本书**写到最后一章才发现凑不够字数**，白烧 12 章 × 多轮 LLM。
+    # 而 `n >= max_chapters` 就直接跳 N17（章数上限是硬约束），
+    # 字数不足只能等 N21 体检报「不可投」——那时已经烧完了。
+    #
+    # 这里在 init 就拦住：`max_chapters × 单章下限` 必须够 `target_words`，
+    # 且 `max_chapters × 单章上限` 不该大幅超出（说明章数设少了）。
+    try:
+        from pipeline_spec import (CHAPTER_BODY_MIN_WORDS as _MINW,
+                                   CHAPTER_BODY_MAX_CHARS as _MAXW)
+    except Exception:
+        _MINW, _MAXW = 2000, 2600
+    _tw, _mc = int(a.target_words), int(a.max_chapters)
+    _need_ch = -(-_tw // _MINW)          # 向上取整
+    # **`target_words <= 0` 要先拦**（2026-11-30 修）。
+    #
+    # 顺序问题：`infeasible_plan` 在 L673，`bad_target_words` 原本在 L743。
+    # 于是 `--target-words 0` 先撞上 `infeasible_plan`，报的是
+    # 「配比无法完成：N 章的可达区间是 …，目标 0 字不在此区间内」——
+    # 而真正的病因是**目标值本身非法**。
+    #
+    # **更具体的错误要先报。** 「0 不是正数」比「0 不在区间里」更直接。
+    if _tw <= 0:
+        print(json.dumps({
+            "error": "bad_target_words",
+            "target_words": _tw,
+            "message": (f"--target-words 必须为正（收到 {_tw}）。"
+                        f"它是**终止条件** `words_total >= target_words` 的右值，"
+                        f"取 0 或负数会让第 1 章就判定「已达字数」跳去打包。"),
+            "hint": "七猫内投最低 20000 字，建议 --target-words 20000~40000",
+        }, ensure_ascii=False))
+        return 2
+    # **判据必须是区间，不是单边**（2026-11-30 修）。
+    #
+    # 旧判据 `_mc * _MINW < _tw` 只问「章数够不够撑住下限」，
+    # 于是把**大量合法配比判成不可行**：
+    #
+    #   target  mc   下限和  上限和   真可行  旧判据
+    #    22878  10   20000   26000    True   **False**   ← 磁盘上真书
+    #    20940   9   18000   23400    True   **False**   ← 磁盘上真书
+    #    20500  10   20000   26000    True   **False**   ← 磁盘上真书
+    #    40000  18   36000   46800    True   **False**
+    #     6600   3    6000    7800    True   **False**
+    #
+    # 可达区间是 `[mc × 下限, mc × 上限]`——只要 target 落在里面就可行。
+    # 旧判据只检查了左端点，等于要求「target 必须 ≤ 下限和」，
+    # 那会否掉几乎所有「每章略多于下限」的正常配比。
+    #
+    # **注意**：这正是第 84 节记过的「过严校验误伤正常值」，同一个字段。
+    _lo, _hi = _mc * _MINW, _mc * _MAXW
+    if not (_lo <= _tw <= _hi):
+        print(json.dumps({
+            "error": "infeasible_plan",
+            "target_words": _tw, "max_chapters": _mc,
+            "per_chapter_min": _MINW, "per_chapter_max": _MAXW,
+            "reachable_range": [_lo, _hi],
+            "message": (f"配比无法完成：{_mc} 章的可达区间是 "
+                        f"{_lo}–{_hi} 字（每章 {_MINW}–{_MAXW}），"
+                        f"目标 {_tw} 字不在此区间内。"
+                        f"至少需要 {_need_ch} 章，"
+                        f"或把目标改到 {_lo}–{_hi} 之间。"
+                        f"（单章 {_MINW}–{_MAXW} 是闸门硬区间，写超/写短都会被 N12 打回）"),
+            "hint": (f"建议：--max-chapters {_need_ch + 2}（留 2 章冗余）"
+                     f" 或 --target-words {min(max(_tw, _lo), _hi)}"),
+        }, ensure_ascii=False))
+        return 2
+    # **上限那道判据不加**（2026-11-29 想清楚后删掉）：
+    #
+    # 我最初还写了「`mc × 单章上限 < target × 0.9` 就拒绝」，理由是
+    # 「章数太少写不到目标」。但那条会误伤合法配比：
+    #   · 40000/18：18 × 2600 = 46800 ≥ 40000，本来可行
+    #   · 22878/10：10 × 2600 = 26000 ≥ 22878，本来可行
+    #
+    # 而且「章数偏少」不导致**不可完成**——只要 `mc × 下限 ≥ target`，
+    # 每章写在区间内就能达标。真写不到时 N21 体检会报「不可投」，
+    # 那是**正确的结果**，不该在 init 就拒绝。
+    #
+    # 只拦「数学上不可能」的配比，不拦「偏紧但可行」的。
+
+    # **vol_size 必须是正整数或 0**（2026-11-29 修）。
+    #
+    # 旧实现把 `--vol-size` 原样存进 plan。实测 `--vol-size -1`：
+    #
+    #     vol_size(st) = -1
+    #     vol_of(st, 5) = -3          ← 负卷号
+    #     span(st, 1) = (1, -1)       ← 结束章 < 起始章
+    #
+    # `next` 在 N03 时还看不出问题（还没进卷级节点），但一到 `V{v}.N07`
+    # 就会用负卷号拼路径、算出空区间。**越晚发现越贵**。
+    #
+    # 同时提醒极端值：`vol_size=1` 会让 24 章的书产生 24 个卷，
+    # 每卷都要走 V{v}.N07/N08/N09d/N17/N18/N19/N20 一整套——
+    # 不是错误，但代价远超预期，值得警告。
+    _vs_raw = int(getattr(a, "vol_size", 0) or 0)
+    if _vs_raw < 0:
+        print(json.dumps({
+            "error": "bad_vol_size",
+            "vol_size": _vs_raw,
+            "message": (f"--vol-size 不能为负（收到 {_vs_raw}）。"
+                        f"0 表示不分卷，正整数表示每卷章数。"),
+            "hint": f"建议 --vol-size {max(6, int(a.max_chapters) // 2)}"
+                    f"（12 章书分 2 卷是常见配比）",
+        }, ensure_ascii=False))
+        return 2
+    _vol_warn = None
+    if _vs_raw > 0:
+        _nvol = -(-int(a.max_chapters) // _vs_raw)
+        if _nvol >= max(8, int(a.max_chapters) // 2):
+            _vol_warn = (f"卷数偏多：{a.max_chapters} 章 ÷ 每卷 {_vs_raw} 章 = "
+                         f"**{_nvol} 卷**，每卷都要走一遍卷纲/合成/扫描/终审，"
+                         f"LLM 轮次约为单卷的 {_nvol} 倍。"
+                         f"除非确实需要，建议 --vol-size 取 "
+                         f"{max(6, int(a.max_chapters) // 2)} 左右。")
+
+    # **target_words / vol_llm_cap 必须是正数**（2026-11-29 修）。
+    #
+    # 实测两个问题：
+    #   · `--vol-llm-cap -1` → 存进 plan。实测 `next` 返回 **node=None**
+    #     （预算为负时被当成"已耗尽"，静默不推进）。
+    #   · `--vol-llm-cap 0` → 被 `or 80` 兜住了，实际是 80，但不该靠兜底。
+    # （`--target-words <= 0` 的检查已上移到 `infeasible_plan` 之前，
+    #   那里报 `bad_target_words`——更具体的错误要先报。）
+    _cap_raw = int(getattr(a, "vol_llm_cap", 0) or 0)
+    if _cap_raw < 0:
+        print(json.dumps({
+            "error": "bad_vol_llm_cap",
+            "vol_llm_cap": _cap_raw,
+            "message": (f"--vol-llm-cap 不能为负（收到 {_cap_raw}）。"
+                        f"负数会让卷预算被当成「已耗尽」，next 静默返回空节点。"),
+            "hint": "默认 80（约够 22 章），一般不用改",
+        }, ensure_ascii=False))
+        return 2
+
+    # **platform 必须是已知平台**（2026-11-29 修）。
+    #
+    # 实测 `--platform nonexistent`：init rc=0 存进 state，
+    # 然后 `next` rc=1 **且不输出错误信息**——完全不知道为什么失败。
+    #
+    # **白名单不能从 CFG["PLATFORMS"] 取**：假 config 下它只有 `qimao`，
+    # 会误拒真环境下合法的 `zongheng`（第 84 节教训：过严的校验误伤正常值）。
+    # 用固定的已知平台名，与 `render_prompt` 里 `{"qimao": "七猫", "zongheng": "纵横"}`
+    # 的映射保持一致。
+    _KNOWN_PLATFORMS = ("qimao", "zongheng")
+    if platform not in _KNOWN_PLATFORMS:
+        print(json.dumps({
+            "error": "unknown_platform",
+            "platform": platform,
+            "allowed": list(_KNOWN_PLATFORMS),
+            "message": (f"未知平台 {platform!r}。"
+                        f"可用：{list(_KNOWN_PLATFORMS)}。"
+                        f"（空字符串会默认 qimao，但显式给错名字必须报错——"
+                        f"否则 next 会 rc=1 且不说明原因）"),
+        }, ensure_ascii=False))
+        return 2
 
     st = {
         "schema_version": 2,
@@ -541,8 +823,15 @@ def cmd_init(a) -> int:
     }
     save_state(book, st)
     write_workbench_manifest(book)
-    print(json.dumps({"ok": True, "book": st["book"], "cursor": st["cursor"],
-                      "nodes_total": len(GLOBAL_NODES)}, ensure_ascii=False))
+    _out = {"ok": True, "book": st["book"], "genre": st.get("genre"),
+            "cursor": st["cursor"], "nodes_total": len(GLOBAL_NODES)}
+    if _genre_warn:
+        _out["warning"] = _genre_warn
+    if _vol_warn:
+        _out["warning"] = ((_out.get("warning") or "") + " / " + _vol_warn).lstrip(" /")
+    if _tmpl_warn:
+        _out["warning"] = ((_out.get("warning") or "") + " / " + _tmpl_warn).lstrip(" /")
+    print(json.dumps(_out, ensure_ascii=False))
     return 0
 
 
@@ -612,8 +901,20 @@ def _heal_from_tracking(book: Path, st: dict, apply: bool = True) -> list[str]:
         last = int(tk.get("last_committed_chapter") or 0)
     except (TypeError, ValueError):
         last = 0
-    if last > int(st.get("chapters_committed") or 0):
-        notes.append(f"chapters_committed {st.get('chapters_committed')} → {last}")
+    # **超前也要修正**（2026-11-30 修）。
+    #
+    # 旧实现只处理 `last > chapters_committed`（账本领先）。但反向也可能发生：
+    # 手工改过 state、或某个分支提前写了 chapters_committed。
+    # 实测把 `chapters_committed` 设成 11（账本 9）→ 自愈返回**空 notes**，
+    # state 仍是 11。而 `chapters_committed` 参与：
+    #   · `n >= max_chapters` 的终止判定（会提前跳 N17）
+    #   · 卷内进度 / 里程碑
+    #   · `next_cursor` 的章号推进
+    #
+    # 账本是唯一事实源，**双向对齐**才叫对齐。
+    _prev_committed = int(st.get("chapters_committed") or 0)
+    if _prev_committed != last:
+        notes.append(f"chapters_committed {_prev_committed} → {last}")
         st["chapters_committed"] = last
         # **不要动 current_chapter**：它是游标派生的（C{n} 节点用 current_chapter+1），
         # 由 next_cursor 推进。这里改它会让 C1.N14 解析成 C2.N14 而失效。
@@ -629,9 +930,22 @@ def _heal_from_tracking(book: Path, st: dict, apply: bool = True) -> list[str]:
     m = re.match(r"C(\d+)\.", cur)
     if m and last >= 1 and st.get("recheck_chapter") is None:
         n = int(m.group(1))
-        if n <= last:
+        # **`n <= last` 不够**（2026-11-30 修）：最后一章封板后
+        # `current_chapter` 已等于 `last`，游标仍停在 `C{last+1}.N09`
+        # ——此时 `n = last+1 > last`，条件不成立，游标**永远不前进**。
+        #
+        # 实测：`max_chapters=9`、账本 9 章、游标 `C10.N09` →
+        # 自愈返回空 notes，游标停在 C10.N09。而 C10 不存在（只有 9 章），
+        # `cursor_spec` 会返回 None，`next` 直接报 done——
+        # **全书终审（N17→N21）被整段跳过**。
+        #
+        # 正确判据：只要「游标指向的章已经封板」就该前推，
+        # 即 `n <= last + 1`（`last+1` 是「下一章」，它还没开始写，
+        # 但如果已经达 max_chapters 就该转 N17）。
+        _at_end = last >= int(st.get("max_chapters") or 0)
+        if n <= last or (n == last + 1 and _at_end):
             st["current_chapter"] = last
-            if last >= int(st.get("max_chapters") or 0):
+            if _at_end:
                 st["cursor"] = ("N17" if not st.get("plan") else
                                  f"V{vol_of(st, last)}.N17")
             elif st.get("plan") and last % vol_size(st) == 0:
@@ -671,12 +985,28 @@ def cmd_tracking_fill(a) -> int:
     keys = ("words_total", "chapters_committed", "current_chapter", "cursor")
     before = {k: st.get(k) for k in keys}
     apply = bool(getattr(a, "apply", False))
-    notes = _heal_from_tracking(book, st, apply=apply)
+    if apply:
+        notes = _heal_from_tracking(book, st, apply=True)
+    else:
+        # **dry-run 必须幂等，且绝不写盘**（2026-11-28 修）。
+        # 旧实现 dry-run 对内存 st 算 notes 但不落盘，于是**每次**都算出同一批
+        # notes（state 永远"落后"），`changed` 恒为 true——调用方无法用 changed
+        # 判断"还需要不要修"。实测 `test_tracking_fill_dry_run_then_apply`
+        # 期望第二次 changed=False，实际恒 true。
+        # 修法：在**深拷贝**上用 apply=False 预演（_heal_from_tracking 在
+        # apply=False 时只算 notes 不落盘），再用算出的差异判断 changed。
+        # 注意**不能用 apply=True**：那会在内部 save_state，dry-run 就变成真写盘
+        # （我第一版就是这么错的，被 test 当场抓住）。
+        import copy as _copy
+        probe = _copy.deepcopy(st)
+        notes = _heal_from_tracking(book, probe, apply=False)
+        st = probe          # after 报"如果落盘会变成什么"，与 apply 的结论一致
     after = {k: st.get(k) for k in keys}
+    changed = any(before[k] != after[k] for k in keys)
     print(json.dumps({
         "ok": True,
         "applied": apply,
-        "changed": bool(notes),
+        "changed": changed,
         "notes": notes,
         "before": before,
         "after": after,
@@ -769,6 +1099,66 @@ def cmd_doctor(a) -> int:
                            "detail": f"prompt 要求 source={declared!r}，"
                                      f"但 policy 只允许 {srcs} → 该节点永远过不了 done"})
 
+    # **交付物新鲜度**（2026-11-30 加）。
+    #
+    # 实测《真龙出狱》的 `投稿包/体检报告.md` 是 11-23 生成的，写着「**可投**」；
+    # 而按当前检测器重新生成，判「**不可投**」（2 项 BLOCK：孤立引号 11 处、
+    # AI 副词 30.0/万字）。**旧报告是个危险的假阳性。**
+    #
+    # 而 `doctor` 当时报 `ok: true, issues: []`——它只查节点表配置，
+    # **完全没看交付物是否过期**。人看到 doctor 通过 + 报告「可投」就会去投。
+    #
+    # 这里补上：比对报告里记的「生成时间」与
+    #   ① 检测器代码 mtime（工具演进）
+    #   ② 正文各章 mtime（人工改稿）
+    # 任一晚于报告 → 报告过期，必须重跑 N21。
+    rep = book / "投稿包" / "体检报告.md"
+    if rep.is_file():
+        try:
+            _rep_txt = rep.read_text(encoding="utf-8", errors="replace")
+            _m = re.search(r"生成时间[：:]\s*(\d{4}-\d{2}-\d{2})", _rep_txt)
+            if _m:
+                from datetime import datetime as _dt
+                _rep_day = _dt.strptime(_m.group(1), "%Y-%m-%d").timestamp()
+                # ① 检测器
+                from inline_runner import (detector_fingerprint as _dfp,
+                                           _cfg as _icfg, _core_tools_dir)
+                _core = _core_tools_dir(_icfg())
+                _newer_det = []
+                for _name in _dfp():
+                    _p = _core / _name
+                    try:
+                        if _p.stat().st_mtime > _rep_day + 86400:
+                            _newer_det.append(_name)
+                    except OSError:
+                        continue
+                # ② 正文
+                _newer_body = []
+                for _f in body_files(book):
+                    try:
+                        if _f.stat().st_mtime > _rep_day + 86400:
+                            _newer_body.append(_f.name)
+                    except OSError:
+                        continue
+                if _newer_det or _newer_body:
+                    _why = []
+                    if _newer_det:
+                        _why.append(f"{len(_newer_det)} 个检测器改过"
+                                    f"（{'、'.join(_newer_det[:3])}）")
+                    if _newer_body:
+                        _why.append(f"{len(_newer_body)} 章正文改过")
+                    issues.append({
+                        "node": "N21",
+                        "kind": "stale_report",
+                        "detail": (f"投稿包/体检报告.md 生成于 {_m.group(1)}，"
+                                   f"但{'；'.join(_why)}——报告结论已过期。"
+                                   f"修法：`autopilot.py reopen --book <书> --node N18` "
+                                   f"再 `next` 重跑 N18→N21。"),
+                    })
+        except Exception as _exc:            # 自检本身失败不该让 doctor 崩
+            issues.append({"node": "N21", "kind": "stale_check_failed",
+                           "detail": f"{type(_exc).__name__}: {_exc}"[:200]})
+
     print(json.dumps({"book": st.get("book"), "checked": checked,
                       "skipped_no_source": skipped,
                       "ok": not issues, "issues": issues},
@@ -846,7 +1236,12 @@ def resolve_evidence(book: Path, patterns: list[str]) -> tuple[list[str], list[s
             continue
         hits = evidence_hits(book, pattern)
         if len(hits) == 1:
-            out.append(str(hits[0].relative_to(book)))
+            # **统一用 `/`**（2026-11-30 修）。`str(relative_to())` 在 Windows
+            # 上给反斜杠，而 evidence 模式、报错信息、体检报告里的路径全是 `/`。
+            # 实测 done_cmd 里会出现 `--evidence "正文\第010章_xxx.md"`——
+            # 能跑（`_evidence_matches_spec` 做了归一），但**同一个概念两种写法**
+            # 会在跨平台 / 日志比对 / 人工阅读时制造麻烦。
+            out.append(str(hits[0].relative_to(book)).replace("\\", "/"))
         elif not hits:
             errors.append(f"证据通配符无匹配：{pattern}")
         else:
@@ -866,7 +1261,8 @@ def _resolve_evidence(book: Path, patterns: list[str]) -> list[str]:
     for pattern in patterns:
         hits = evidence_hits(book, pattern) if "*" in pattern else []
         if len(hits) == 1:
-            out.append(str(hits[0].relative_to(book)))
+            # 同上：统一 `/` 分隔符
+            out.append(str(hits[0].relative_to(book)).replace("\\", "/"))
         else:
             out.append(pattern)
     return out
@@ -1150,6 +1546,105 @@ def cmd_rejudge(a) -> int:
         "subagent_role": spec["role"],
         "subagent_model": spec.get("model", "default"),
         "subagent_prompt": prompt,
+    }, ensure_ascii=False))
+    return 0
+
+
+def cmd_reopen(a) -> int:
+    """把游标拨回终审链的某个节点，让**已完稿的书**能重跑 N17→N21。
+
+    为什么需要它（2026-11-28 实测）：
+    三本书都已有投稿包（游标 `__done__`）。正文被改写之后（人工润色是常态，
+    《退婚神选》前 8 章就刚被改过），**没有任何合法路径**重跑
+    N17 合成 → N18 AI味 → N19 漂移/商业张力 → N20 终审 → N21 打包：
+      · `next_cursor` 只往前走；
+      · `_heal_from_tracking` 的自愈只在游标是 `C{n}.` 节点、且落后于账本时才拨回；
+      · `resume` 只清阻断态，不动游标。
+
+    于是「改完稿再体检」这件事**没有正规走法**——只能手改 state.json，
+    或者在临时副本上跑一遍（之前的沙箱演练就是这么做的，改不到原书）。
+
+    本命令补上这条路径：**只改游标与阻断态**，不动账本、不动正文、
+    不动任何裁决文件。改稿 → 逐章 `commit --revision` 重封 → `reopen` →
+    `next` 就能把整条终审链重跑一遍。
+    """
+    from pipeline_spec import GLOBAL_NODES
+
+    book = Path(a.book).resolve()
+    st = load_state(book)
+    if not st:
+        print(json.dumps({"error": "not_initialized"}, ensure_ascii=False)); return 2
+    if read_token(book).get("token"):
+        print(json.dumps({"error": "node_running",
+                          "hint": "流水线正卡在一个节点上，先完成或 resume 它再重开"},
+                         ensure_ascii=False))
+        return 2
+
+    node = str(a.node or "N17")
+    valid = {"N17", "N18", "N19", "N20", "N21"}
+    # **卷号也要校验**（2026-11-29 修）。
+    #
+    # 旧实现只判 `startswith("V") and endswith(".N17")`——于是
+    # `--node V0.N17` 和 `--node V99.N17` **都被接受**（rc=0），
+    # 而这本书可能根本没有第 0 卷或第 99 卷。游标被拨到一个不存在的
+    # 卷级节点，`next` 之后会走进空区间。
+    #
+    # 现在按实际卷数校验：`1 <= v <= ceil(max_chapters / vol_size)`。
+    _vol_err = None
+    if node.startswith("V") and node.endswith(".N17"):
+        try:
+            _v = int(node[1:].split(".", 1)[0])
+        except ValueError:
+            _v = None
+        if _v is None or _v < 1:
+            _vol_err = f"卷号必须 ≥ 1（收到 {node}）"
+        else:
+            try:
+                from pipeline_spec import vol_size as _vsz
+                _size = _vsz(st)
+                _nvol = -(-int(st.get("max_chapters") or 0) // _size) if _size > 0 else 1
+            except Exception:
+                _nvol = None
+            if _nvol is not None and _v > _nvol:
+                _vol_err = (f"第 {_v} 卷不存在——本书 {st.get('max_chapters')} 章、"
+                            f"每卷 {_size} 章，共 {_nvol} 卷")
+    if _vol_err:
+        print(json.dumps({"error": "invalid_reopen_node", "node": node,
+                          "message": _vol_err,
+                          "hint": "卷号范围见 state.json 的 max_chapters / plan.vol_size"},
+                         ensure_ascii=False))
+        return 2
+    if node not in valid and not (node.startswith("V") and node.endswith(".N17")):
+        print(json.dumps({"error": "invalid_reopen_node", "node": node,
+                          "hint": "可重开的节点：" + "、".join(sorted(valid))
+                                  + "（有卷计划时也可指定 V1.N17）"},
+                         ensure_ascii=False))
+        return 2
+    if node in GLOBAL_NODES and GLOBAL_NODES[node].get("kind") != "script" \
+            and node not in ("N20", "N21"):
+        print(json.dumps({"error": "invalid_reopen_node", "node": node},
+                         ensure_ascii=False))
+        return 2
+
+    before = st.get("cursor")
+    st["cursor"] = node
+    st["blocked_reason"] = None
+    save_state(book, st, f"重开终审链：{before} → {node}")
+    try:
+        from commands import _control_log
+        _control_log(book, {"action": "reopen", "from": before, "to": node})
+    except Exception:
+        pass
+    print(json.dumps({
+        "ok": True,
+        "reopened": node,
+        "from": before,
+        "cursor": node,
+        "note": ("下一步：调 `autopilot.py next`，它会连跑 N17 合成 / N18 AI味 / "
+                 "N19 漂移与商业张力，停在 N20（终审，需派 judge 写裁决）→ "
+                 "done → next 跑 N21 打包。若改正文过，**先逐章 "
+                 "`autopilot.py commit --book <书> --chapter N --mode revision` 重封**，"
+                 "否则账本 sha 与字数仍停在改写前。"),
     }, ensure_ascii=False))
     return 0
 
@@ -1500,6 +1995,13 @@ def main():
     rj.add_argument("--force", action="store_true",
                     help="目标节点已有在途令牌时也强制签发")
 
+    ro = sub.add_parser(
+        "reopen",
+        help="把游标拨回终审链（已完稿的书改正文后重跑 N17→N21 用）")
+    ro.add_argument("--book", required=True)
+    ro.add_argument("--node", default="N17",
+                    help="重开到哪个节点：N17/N18/N19/N20/N21 或 V1.N17（默认 N17）")
+
     a = ap.parse_args()
     os.environ.update(utf8_env())
 
@@ -1539,6 +2041,17 @@ def main():
             return 2
         try:
             return cmd_rejudge(a)
+        finally:
+            release_next_lock(lock)
+    if a.cmd == "reopen":
+        lock = acquire_next_lock(Path(a.book).resolve())
+        if lock is None:
+            print(json.dumps({"error": "driver_locked",
+                              "hint": "另一个驱动正在执行 next，稍后重试"},
+                             ensure_ascii=False))
+            return 2
+        try:
+            return cmd_reopen(a)
         finally:
             release_next_lock(lock)
     if a.cmd == "commit":

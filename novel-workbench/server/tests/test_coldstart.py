@@ -46,9 +46,13 @@ def main() -> int:
     try:
         book = tmp / "冷启动书"
         r = subprocess.run(
+            # **`24000/12` 而不是 `20000/12`**（2026-11-30 修）：
+            # `infeasible_plan` 按区间判（`mc×2000 ≤ target ≤ mc×2600`），
+            # 12 章的可达区间是 24000–31200——`20000` 被正确拒绝。
+            # 本夹具只测「骨架文件是否生成」，用任意合法配比即可。
             [PY, "-X", "utf8", AUT, "init", "--book", str(book),
              "--title", "冷启动书", "--genre", "niandai",
-             "--target-words", "20000", "--max-chapters", "12"],
+             "--target-words", "24000", "--max-chapters", "12"],
             capture_output=True, encoding="utf-8", env=ENV)
         ok = (r.returncode == 0)
         print(f"  {'PASS' if ok else 'FAIL'} [init 成功]")

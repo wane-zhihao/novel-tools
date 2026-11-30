@@ -36,13 +36,14 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from _testkit import make_check
+FAILS, check = make_check()
 
 SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 from inline_runner import _stale_gate_evidence          # noqa: E402
 
-FAILS: list[str] = []
 BODY_V1 = ("陆明把内兜按了一下，才开门。\n"
            "翠芬婶看他不说话，又添了一句。\n"
            "屋里没人说话，只有钟摆在墙上走。\n")
@@ -51,12 +52,6 @@ BODY_V2 = ("陆明把内兜按了一下，才开门。\n"
            "屋里没人说话，只有钟摆在墙上走。\n")
 QUOTE_V1 = "翠芬婶看他不说话，又添了一句。"
 QUOTE_V2 = "翠芬婶看他不说话，又添一句。"
-
-
-def check(name: str, ok: bool, detail: str = "") -> None:
-    print(f"  {'PASS' if ok else 'FAIL'} [{name}]" + ("" if ok else f" —— {detail}"))
-    if not ok:
-        FAILS.append(name)
 
 
 def write(path: Path, text: str) -> None:

@@ -15,16 +15,34 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 from datetime import datetime
 from pathlib import Path
 
 from autopilot import (acquire_next_lock, load_state, now, read_token,
                        release_next_lock, save_state, sha256_of)
-from inline_runner import (_cfg, _chapter_check, _mark_findings_resolved,
-                           _normalize_tracking, _stale_gate_evidence,
-                           extract_json, run_script)
+from inline_runner import (_cfg, _chapter_check, _core_tools_dir,
+                           _mark_findings_resolved, _normalize_tracking,
+                           _stale_gate_evidence, extract_json, run_script)
 from pipeline_spec import body_file_for_chapter, chapter_number_in_body, next_cursor
+
+
+def _token_age_seconds(tk: dict) -> float | None:
+    """令牌签发至今的秒数；解析不了返回 None（保守：调用方按「非陈旧」处理）。"""
+    raw = str((tk or {}).get("issued_at") or "").strip()
+    if not raw:
+        return None
+    for fmt in ("%Y-%m-%dT%H:%M:%S%z", "%Y-%m-%dT%H:%M:%S.%f%z",
+                "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d %H:%M:%S"):
+        try:
+            t = datetime.strptime(raw, fmt)
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=datetime.now().astimezone().tzinfo)
+            return (datetime.now().astimezone() - t).total_seconds()
+        except (TypeError, ValueError):
+            continue
+    return None
 
 
 class CommitError(Exception):
@@ -53,7 +71,8 @@ def _fact_check(book: Path):
     返回 (rc, payload)。rc: 0 过 / 1 有阻断 / 2 工具不可用。
     """
     cfg = _cfg()
-    tool = Path(cfg.get("FACT_GATE") or r"F:\小说\platforms\_core\tools\fact_gate.py")
+    tool = (Path(cfg["FACT_GATE"]) if cfg.get("FACT_GATE")
+            else _core_tools_dir(cfg) / "fact_gate.py")
     if not tool.is_file():
         return 2, {"error": f"fact_gate 不存在：{tool}"}
     args = [cfg["PYTHON"], str(tool), str(book / "正文"), "--json"]
@@ -171,7 +190,42 @@ def commit_chapter(book: Path, chapter: int, *, mode: str = "auto", verify: bool
         if not st:
             raise CommitError("not_initialized", "这本书还没初始化", 400)
         if not _lock_held and read_token(book).get("token"):
-            raise CommitError("chapter_busy", "流水线正卡在一个节点上，先恢复或停止", 409)
+            # **陈旧令牌必须自动清理，不能永久卡死**（2026-11-29 修）。
+            #
+            # 实测《逆袭从掌控系统开始》：令牌是 2026-11-21T10:22 签发的
+            # （节点 N20），到 11-29 已过期 8 天，`nodes` 里**没有任何 running 节点**——
+            # 就是个孤儿令牌。但它让 `commit --revision` 永远返回
+            # `chapter_busy`，于是**这本书无法修复**：N20 判 block 要求改正文，
+            # 改正文要先 commit 重封，而 commit 被这个令牌挡住。
+            # 死锁。
+            #
+            # `autopilot.next` 早就有 `node_stale` 判定（默认 1800 秒），
+            # 但 `commit_chapter` 完全没有——同一个「令牌是否还有效」的问题，
+            # 两处判法不一致。
+            #
+            # 现在：令牌超龄（或对应节点已不在 running）→ 视为陈旧，清掉并放行。
+            # 这不会误伤正在跑的流水线：正在跑的令牌是新的，且节点是 running。
+            _tk = read_token(book)
+            _age_s = _token_age_seconds(_tk)
+            _stale_after = int(os.environ.get("WB_NODE_STALE_SECONDS", "1800"))
+            _node = str(_tk.get("node") or "")
+            _node_running = ((st.get("nodes") or {}).get(_node) or {}).get("status") == "running"
+            _is_stale = (
+                (_age_s is not None and _age_s > _stale_after)
+                or (not _node_running and _age_s is not None and _age_s > 60)
+            )
+            if not _is_stale:
+                raise CommitError("chapter_busy", "流水线正卡在一个节点上，先恢复或停止", 409)
+            # 陈旧令牌：清掉，继续（下面会写 control_log 留痕）
+            try:
+                (book / "_pipeline" / ".step_token").unlink(missing_ok=True)
+            except OSError:
+                pass
+            _stale_cleared = {"token": _tk.get("token"), "node": _node,
+                              "issued_at": _tk.get("issued_at"),
+                              "age_seconds": _age_s, "node_running": _node_running}
+        else:
+            _stale_cleared = None
 
         tk = _read(book / "追踪" / "_tracking-state.json", {}) or {}
         last = int(tk.get("last_committed_chapter") or 0)
@@ -299,6 +353,8 @@ def commit_chapter(book: Path, chapter: int, *, mode: str = "auto", verify: bool
             "words": rec.get("actual"), "state_revision": state2.get("state_revision"),
             "committed_at": now(), "gate": gate,
             "stale_gate": stale_gate,
+            # 陈旧令牌被自动清理时如实报出（否则人不知道「为什么又能提交了」）
+            "stale_token_cleared": _stale_cleared,
             "book": _book_summary(book, state2), "warnings": warnings,
         }
     finally:

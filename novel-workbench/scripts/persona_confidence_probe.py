@@ -52,25 +52,59 @@ def extract_characters_from_state(tracking_state_path: str) -> dict:
         return {}
 
 
-def identify_protagonist(characters: dict, clean_text: str) -> str:
-    """识别主角名字：优先看 characters 中的 goal 是否具备主角特征，或正文中频次最高的角色名。"""
-    if not characters:
-        # 正则快速提取人名候选
-        matches = re.findall(r"(?:陈|李|林|张|王|叶|苏|周|姜|萧|陆)[\u4e00-\u9fff]{1,2}", clean_text)
-        from collections import Counter
-        c = Counter(matches)
-        return c.most_common(1)[0][0] if c else "主角"
-        
-    for name, info in characters.items():
-        ident = info.get("identity", "")
-        if "主角" in ident or "男主" in ident or "女主" in ident:
-            return name
-            
-    # 频率兜底
-    names = list(characters.keys())
-    counts = {name: clean_text.count(name) for name in names}
-    sorted_names = sorted(counts.items(), key=lambda x: x[1], reverse=True)
-    return sorted_names[0][0] if sorted_names else "主角"
+def _extract_protagonist_from_settings(settings_path: str) -> str:
+    """从 设定/角色.md 中提取标注为主角/男主/女主的角色名。"""
+    if not settings_path or not os.path.exists(settings_path):
+        return ""
+    try:
+        txt = Path(settings_path).read_text(encoding="utf-8", errors="replace")
+    except Exception:
+        return ""
+    lines = txt.splitlines()
+    for idx, line in enumerate(lines):
+        if any(tag in line for tag in ("主角", "男主", "女主")):
+            m = re.search(r"[#*：\s|]([\u4e00-\u9fff]{2,4})(?=[（(：:\s\*\|]|$)", line)
+            if m and m.group(1) not in {"主角", "男主", "女主", "角色", "设定", "姓名", "身份"}:
+                return m.group(1)
+            for j in range(max(0, idx - 2), idx):
+                m_prev = re.search(r"^\s*(?:#+|\*\*|-)\s*([\u4e00-\u9fff]{2,4})", lines[j])
+                if m_prev and m_prev.group(1) not in {"主角", "角色", "人物", "设定"}:
+                    return m_prev.group(1)
+    return ""
+
+
+def identify_protagonist(characters: dict, clean_text: str, settings_path: str = "") -> str:
+    """识别主角名字：优先 characters 中的主角标注，其次 设定/角色.md，再次全姓氏词频（避开动词粘连）。"""
+    if characters:
+        for name, info in characters.items():
+            ident = info.get("identity", "")
+            if "主角" in ident or "男主" in ident or "女主" in ident:
+                return name
+
+    from_settings = _extract_protagonist_from_settings(settings_path)
+    if from_settings and from_settings in clean_text:
+        return from_settings
+
+    if characters:
+        names = list(characters.keys())
+        counts = {name: clean_text.count(name) for name in names if clean_text.count(name) > 0}
+        if counts:
+            return sorted(counts.items(), key=lambda x: x[1], reverse=True)[0][0]
+
+    # 全姓氏泛化识别：优先 2 字人名并剥离后随常见动词（防止“陈砚冷笑”误截成“陈砚冷”）
+    surnames = (
+        "陈李张王刘杨黄赵吴周徐孙马朱胡郭何林高罗郑梁谢宋唐许韩冯邓曹彭曾肖田董袁潘于蒋蔡余杜叶程魏苏吕丁任沈姚卢姜崔钟谭陆汪范金石廖贾夏韦傅方白邹孟熊秦邱江尹薛闫段雷侯龙史陶黎贺顾毛郝龚邵万钱严覃武戴莫孔向汤"
+    )
+    matches = re.findall(
+        rf"(?<![\u4e00-\u9fff])([{surnames}][\u4e00-\u9fff]{{1,2}}?)(?=[说问笑冷目看着站在的了把被、，。！？：“\"「]|$)",
+        clean_text,
+    )
+    if not matches:
+        matches = re.findall(rf"(?<![\u4e00-\u9fff])([{surnames}][\u4e00-\u9fff])", clean_text)
+    stop = {"自己", "这里", "那里", "这么", "怎么", "什么", "之后", "之前", "只是", "只有", "不是", "不会", "不过", "方才", "方向", "高跟", "白衣", "黄金"}
+    from collections import Counter
+    c = Counter(m for m in matches if m not in stop)
+    return c.most_common(1)[0][0] if c else "主角"
 
 
 def check_protagonist_agency(protagonist_name: str, clean_text: str) -> dict:
@@ -156,12 +190,13 @@ def probe_chapter_persona_confidence(
     clean_text: str,
     tracking_state_path: str = "",
     protagonist_name: str = "",
-    secret_facts: list[str] | None = None
+    secret_facts: list[str] | None = None,
+    settings_path: str = "",
 ) -> dict:
     """全量审查单章人设置信度与因果逻辑。"""
     chars = extract_characters_from_state(tracking_state_path) if tracking_state_path else {}
     if not protagonist_name:
-        protagonist_name = identify_protagonist(chars, clean_text)
+        protagonist_name = identify_protagonist(chars, clean_text, settings_path=settings_path)
         
     agency_res = check_protagonist_agency(protagonist_name, clean_text)
     
@@ -197,6 +232,12 @@ def run_selftest() -> bool:
     assert res_good["agency"]["proactive_actions"] >= 3
     assert res_good["agency"]["score"] >= 0.8
 
+    # 未传入 protagonist_name 时，泛化姓氏+防粘连识别（如“沈括冷笑”不得误截成“沈括冷”）
+    non_top11 = "沈括冷笑一声，夺过账本撕碎！沈括目光如刀，果断锁门直奔县衙。"
+    res_auto = probe_chapter_persona_confidence(non_top11)
+    assert res_auto["protagonist"] == "沈括", f"期望识别沈括，实际: {res_auto['protagonist']}"
+    assert res_auto["ok"]
+
     # 软弱降智正文
     mock_text_bad = """陈砚委屈得直掉眼泪，面对大伯的威逼，只能唯唯诺诺，乖乖听话把名额让出。
 陈砚毫无反抗之力，只能任由大伯将协议拿走。"""
@@ -216,6 +257,7 @@ def main():
     parser = argparse.ArgumentParser(description="人设核心动机与行为因果置信度审查器")
     parser.add_argument("--text", help="正文文件路径")
     parser.add_argument("--state", help="追踪状态文件 _tracking-state.json 路径")
+    parser.add_argument("--settings", help="角色设定文件 设定/角色.md 路径")
     parser.add_argument("--protagonist", help="主角姓名（可选，默认自动识别）")
     parser.add_argument("--json", action="store_true", help="以 JSON 格式输出")
     parser.add_argument("--selftest", action="store_true", help="运行内部单元自检")
@@ -234,6 +276,7 @@ def main():
         clean_text=clean_text,
         tracking_state_path=args.state or "",
         protagonist_name=args.protagonist or "",
+        settings_path=args.settings or "",
     )
     
     if args.json:

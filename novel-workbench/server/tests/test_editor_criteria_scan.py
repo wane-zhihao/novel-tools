@@ -61,18 +61,35 @@ def test_scene_transitions_normal_and_over():
 def test_book_scan_integration():
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp)
-        ch1 = p / "第001章_开端.md"
-        ch2 = p / "第002章_发展.md"
+        settings_dir = p / "设定"
+        settings_dir.mkdir()
+        (settings_dir / "角色.md").write_text("### 陆明\n- 身份：主角\n", encoding="utf-8")
+        body_dir = p / "正文"
+        body_dir.mkdir()
+        ch1 = body_dir / "第001章_开端.md"
+        ch2 = body_dir / "第002章_发展.md"
         
         ch1.write_text("# 第001章 开端\n\n开局名额被抢走，陆明拍桌而起。\n", encoding="utf-8")
-        ch2.write_text("# 第002章 发展\n\n正常叙述。\n\n***\n\n下一幕。\n", encoding="utf-8")
+        ch2.write_text("# 第002章 发展\n\n正常叙述。\n\n***\n\n第二天清晨，陆明来到车间。\n", encoding="utf-8")
         
         rep = ecs.scan_book_editor_criteria([ch1, ch2])
         assert rep["opening_conflict"]["ok"] is True
         assert rep["scene_transitions"]["ok"] is True
-        assert len(rep["summary_lines"]) == 2
+        assert rep["scene_transitions"]["unmarked_breaks"] == []
+        assert rep["character_drift"]["ok"] is True
+        assert len(rep["summary_lines"]) == 3
         assert "前 200 字有冲突" in rep["summary_lines"][0]
         assert "单章场景切换" in rep["summary_lines"][1]
+        assert "人物建档与人名一致性" in rep["summary_lines"][2]
+
+        ch3 = body_dir / "第003章_脱轨.md"
+        ch3.write_text(
+            "# 第003章 脱轨\n\n***\n\n他直接冲出去。\n" + "赵无极出现。" * 4 + "陆明陆铭对话。",
+            encoding="utf-8",
+        )
+        rep_bad = ecs.scan_book_editor_criteria([ch1, ch2, ch3])
+        assert len(rep_bad["scene_transitions"]["unmarked_breaks"]) >= 1
+        assert any(x["name"] == "赵无极" for x in rep_bad["character_drift"]["unregistered_frequent"])
 
 
 if __name__ == "__main__":

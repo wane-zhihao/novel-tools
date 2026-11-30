@@ -24,7 +24,7 @@ test("空书用 mock 跑到 C1.N12 完成（通配证据可解析）", async (t)
       settings.autopilot, "init",
       "--title", "首章测试",
       "--genre", "niandai",
-      "--target-words", "20000",
+      "--target-words", "24000",
       "--max-chapters", "12",
       "--book", bookDir,
     ], {

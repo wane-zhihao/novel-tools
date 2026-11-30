@@ -56,7 +56,7 @@ def main() -> int:
         r = subprocess.run(
             [PY, "-X", "utf8", str(AUT), "init", "--book", str(book),
              "--title", "mock书", "--genre", "niandai",
-             "--target-words", "20000", "--max-chapters", "12"],
+             "--target-words", "24000", "--max-chapters", "12"],
             capture_output=True, encoding="utf-8", env=ENV)
         if r.returncode != 0:
             print(f"  FAIL [init 失败] {(r.stdout or r.stderr)[:200]}")

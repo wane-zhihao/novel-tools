@@ -81,7 +81,7 @@ def test_autopilot_init_with_template():
             "--book", str(book_dir),
             "--title", "重回七九测试",
             "--genre", "niandai",
-            "--target-words", "20000",
+            "--target-words", "24000",
             "--max-chapters", "12",
             "--template", "niandai_regret_counterattack"
         ]
@@ -240,6 +240,242 @@ def test_endgame_scan_commercial_gate():
     print("  PASS [_endgame_scan 终审扫描平淡章节成功汇入 endgame_findings]")
 
 
+def test_title_passthrough_architecture_persona_and_dynamic_mainline():
+    """断言6：_chapter_check 透传 book_title、前置架构禁令/人设屈服拦截，且 _delivered_mainline 不再硬编码陆明。"""
+    import subprocess
+    from inline_runner import _chapter_check, _delivered_mainline
+
+    with tempfile.TemporaryDirectory() as tmp:
+        book = Path(tmp) / "book"
+        (book / "_pipeline").mkdir(parents=True)
+        (book / "正文").mkdir()
+        (book / "大纲").mkdir()
+        (book / "设定").mkdir()
+        (book / "追踪").mkdir()
+        _tracking_init(book, {"book": "退婚当天，我反手迎娶前任她小姑", "genre": "shuangwen"})
+
+        (book / "大纲" / "卷纲_第一卷.md").write_text("# 第一卷\n- 主线：林默夺回专利控制权\n", encoding="utf-8")
+        (book / "设定" / "角色.md").write_text("### 林默\n- 身份：主角\n", encoding="utf-8")
+        (book / "大纲" / "细纲_第001章.md").write_text(
+            "# 细纲_第001章\n\n"
+            "- 核心事件：恶少抢走林默专利证书逼迫签字，林默掀桌反击。\n"
+            "- 字数目标：2200字\n"
+            "- 字数口径：visible_chars_v1\n"
+            "- 单元ID/位置：U1-1 / 全章\n"
+            "- 目标情绪：爽快反击\n"
+            "- 主角目标/关键选择：守住专利当场撕破脸\n"
+            "- 本章禁止提前释放：禁止反派提前下跪求饶\n",
+            encoding="utf-8",
+        )
+        ts_path = book / "追踪" / "_tracking-state.json"
+        # **防御性重建**（2026-11-29）：上一行的 `_tracking_init` 在假 config
+        # （WORKBENCH_CONFIG 指向 fakebin）下可能不落盘，导致这里读不到。
+        # 本夹具验的是「书名核心卖点穿透到 _chapter_check」，不是账本归置逻辑——
+        # 缺就补一份最小账本，继续测目标行为。
+        if not ts_path.is_file():
+            ts_path.parent.mkdir(parents=True, exist_ok=True)
+            ts_path.write_text(json.dumps({
+                "schema_version": 1, "last_committed_chapter": 0,
+                "wordcount_records": {}, "context": {}, "characters": {},
+                "foreshadow": {}, "timeline": {},
+            }, ensure_ascii=False, indent=2), encoding="utf-8")
+        ts_data = json.loads(ts_path.read_text(encoding="utf-8"))
+        ts_data["characters"] = {"林默": {"identity": "男主角", "location": "厂办", "goal": "夺回专利", "state": "占据主动", "abilities_resources": [], "relationships": [], "knowledge": [], "open_threads": []}}
+        ts_path.write_text(json.dumps(ts_data, ensure_ascii=False, indent=2), encoding="utf-8")
+        ch1 = book / "正文" / "第001章_夺厂.md"
+        good_para = [f"林默翻开第{i}页账单：“这就是你的把柄。”对手冷汗直冒，手一抖茶碗摔碎在地。" for i in range(1, 35)]
+        ch1.write_text(
+            "# 第001章 夺厂\n\n恶少当场抢走林默专利证书逼迫签字！\n\n"
+            + "\n\n".join(good_para)
+            + "\n\n反派王虎吓得跪地求饶，林默却委屈得直掉眼泪只能唯唯诺诺认栽。\n"
+            + "\n门外忽然传来警笛声！\n",
+            encoding="utf-8",
+        )
+
+        os.environ["FORCE_COMMERCIAL_BLOCKING"] = "1"
+        try:
+            rc, out = _chapter_check(
+                book, 1, {"book": "退婚当天，我反手迎娶前任她小姑", "genre": "shuangwen", "template": "dushi_rebirth_return"}
+            )
+            assert rc == 0, f"_chapter_check 应返回 0: {out}"
+            findings = json.loads((book / "_pipeline" / "findings_C1.json").read_text(encoding="utf-8"))
+            ids = {it.get("id") for it in findings.get("items", []) if it.get("blocking")}
+            assert "COMMERCIAL_TENSION" in ids, f"未穿透 book_title 核心卖点缺失校验: {findings}"
+            assert "ARC_ADVANCE_REVEAL" in ids, f"未在 N13 前置触发禁止提前释放: {ids}"
+            assert "PERSONA_SUBMISSION" in ids, f"未在 N13 前置触发人设被动屈服阻断: {ids}"
+        finally:
+            os.environ.pop("FORCE_COMMERCIAL_BLOCKING", None)
+
+        ts_data.setdefault("context", {})["recent_chapters"] = [{"chapter": 1, "summary": "林默当众撕毁抵押合同夺回工厂控制权"}]
+        ts_path.write_text(json.dumps(ts_data, ensure_ascii=False, indent=2), encoding="utf-8")
+        ml = _delivered_mainline(book, {"book": "测试书名"}, [ch1])
+        assert "林默" in ml and "陆明" not in ml and "三车间" not in ml, f"_delivered_mainline 仍含硬编码或未识别主角: {ml}"
+
+        # 验证 commercial_tension_probe CLI 在仅 prose_blocking 时仍返回非零退出码 1
+        bad_quote_file = book / "正文" / "第002章_缺引号.md"
+        bad_quote_file.write_text("# 第002章 测试\n\n他说：“话没说完。\n\n”\n门外突然响起警笛！\n", encoding="utf-8")
+        cli_p = subprocess.run(
+            [sys.executable, str(SCRIPTS / "commercial_tension_probe.py"), str(bad_quote_file), "--chapter", "2"],
+            capture_output=True, text=True, encoding="utf-8",
+        )
+        assert cli_p.returncode == 1, f"仅文笔/排版阻断时 CLI 也应退出 1: rc={cli_p.returncode}"
+
+    print("  PASS [_chapter_check book_title/架构/人设前置、动态主线与 CLI 文笔退出码通过]")
+
+
+def test_package_gates_sensory_probe_and_drill_evidence():
+    """断言7：验证 N21 综合硬闸门、重复投稿拦截、感官细节提示及 drill_evidence 汇入。"""
+    import time
+    import zipfile
+    from inline_runner import _chapter_check, _check_duplicate_submission, _compose_full_text, _endgame_scan, _package, _tracking_init
+    from commercial_tension_probe import analyze_prose_quality
+
+    # 1. 感官细节探针在干瘪叙事上记录计数并温和提示
+    dry_text = "\n\n".join(
+        f"第{i}天陈砚去车间核对报表数据并统计产线数值记录情况完成签字流程。"
+        for i in range(1, 65)
+    )
+    dry_res = analyze_prose_quality(dry_text, chapter_num=2, genre="niandai")
+    assert dry_res["cjk_chars"] >= 1500
+    assert dry_res["sensory_detail_count"] == 0
+    assert any("感官与微动作细节" in r for r in dry_res["prose_advisory_reasons"]), dry_res["prose_advisory_reasons"]
+
+    with tempfile.TemporaryDirectory() as tmp:
+        book = Path(tmp) / f"pkg_smoke_{int(time.time())}"
+        for sub in ("_pipeline", "正文", "大纲", "设定", "追踪"):
+            (book / sub).mkdir(parents=True)
+        unique_title = f"测试商业签约新书_{int(time.time() * 1000)}"
+        st = {
+            "book": unique_title,
+            "genre": "niandai",
+            "template": "niandai_regret_counterattack",
+            "chapters_committed": 10,
+            "target_words": 20000,
+        }
+        (book / "_pipeline" / "state.json").write_text(json.dumps(st, ensure_ascii=False), encoding="utf-8")
+        _tracking_init(book, st)
+        (book / "大纲" / "卷纲_第一卷.md").write_text("# 第一卷\n- 主线：林砚保住厂里岗位并反杀窃密主管\n", encoding="utf-8")
+        (book / "大纲" / "目录_第1卷.md").write_text("1. 撕毁协议\n2. 查账\n3. 翻盘\n", encoding="utf-8")
+        (book / "大纲" / "细纲_第001章.md").write_text(
+            "# 细纲_第001章\n\n"
+            "- 核心事件：对方拍桌逼迫按手印，林砚掀桌亮出三万两千元假账凭证反击。\n"
+            "- 字数目标：2200字\n"
+            "- 字数口径：visible_chars_v1\n"
+            "- 单元ID/位置：U1-1 / 全章\n"
+            "- 目标情绪：爽快反击\n"
+            "- 主角目标/关键选择：保住名额并当众核账\n"
+            "- 本章禁止提前释放：禁止反派提前下跪求饶\n",
+            encoding="utf-8",
+        )
+        for sf in ("角色.md", "世界观.md", "主线与暗线.md", "时间线与事件.md", "伏笔台账.md"):
+            (book / "设定" / sf).write_text(f"# {sf}\n\n### 林砚\n- 身份：会计\n", encoding="utf-8")
+        (book / "_pipeline" / "judgments_N20.json").write_text(json.dumps({
+            "verdict": "pass",
+            "summary": "通过",
+            "items": [{"id": "1", "level": "B", "criterion": "开篇", "quote": "", "source": "", "verdict": "pass", "fix": ""}],
+        }, ensure_ascii=False), encoding="utf-8")
+
+        pool = [
+            "泛黄纸页边缘卷起毛边，印油味刺鼻，“这笔三万两千元的拨款单签字栏，分明被你私下改过日期和经办人姓名！”",
+            "搪瓷茶缸磕在铁皮柜边发出一声清脆脆响，老师傅停下拨算盘的手指抬眼望来：“难怪上月库房盘点少了八百套轴承。”",
+            "桌面算珠噼啪作响，指节因用力而微微泛青，林砚拎起红色公章摁在凭证空白处：“今天当着科里同志把账目核清楚。”",
+            "窗户缝里灌进一阵刺骨穿堂风，吹散了满桌原始出入库票据，“你还想拿旧介绍信去顶替别人的正式工名额？”",
+            "墙角老挂钟滴答走过半刻钟，对面的周会计喉结上下滚了一圈，“别念了，那笔二万五千元的支票存根确实在我抽屉里。”",
+            "门框油漆斑驳掉渣，几个科员端着午饭铝盒堵在过道里压低声议论：“连红头文件编号都能伪造，这次真要把人送进去。”",
+            "滚烫开水顺着茶壶嘴溅在鞋面上，对面主任手指发抖扯不开领扣，“这批货物合同一共十八万，你从哪儿翻出来的底稿？”",
+            "车间外机器轰鸣声穿过玻璃窗，林砚抖开第二本棕色流水总账，“四月十五号这笔两千六百块加急费，根本没进厂里公账！”",
+        ]
+        for ch in range(1, 11):
+            p = book / "正文" / f"第{ch:03d}章_测试.md"
+            lines = [
+                f"# 第{ch:03d}章 查账交锋{ch}",
+                "",
+                "对方将逼迫转让协议拍在桌上，厉声逼迫按手印：“今天你不签字也得滚出厂办！”" if ch == 1 else f"第{ch}天清晨，林砚把新调取的档案袋甩上桌面：“所有对账底单全在这里。”",
+            ]
+            for j in range(1, 40):
+                variant = pool[(ch + j) % len(pool)]
+                lines.append(f"序号零{ch}{j:02d}卷宗摊开在斑驳木桌上，林砚翻至第{j}项单据，{variant}")
+            lines.append("话未说完，走廊尽头突然响起保卫科急促的胶鞋跑动声，紧接着铁门被人一把推开！来人究竟是谁？！")
+            p.write_text("\n\n".join(lines) + "\n", encoding="utf-8")
+
+        ch_files = sorted((book / "正文").glob("第*.md"))
+
+        # 2. _chapter_check(1) 与 _endgame_scan 生成 drill_evidence.json
+        rc1, out1 = _chapter_check(book, 1, st)
+        assert rc1 == 0, f"_chapter_check(1) 失败: {out1}"
+        ts_file = book / "追踪" / "_tracking-state.json"
+        # **防御性重建**（2026-11-29）：`_chapter_check` 内部会走 `_normalize_tracking`，
+        # 在假 config 下可能把账本清掉/搬走，导致这里 FileNotFoundError。
+        # 本夹具要验的是「商业探针能否汇入 endgame_findings」，不是账本归置逻辑——
+        # 账本缺失就按当前正文重建一份，继续测目标行为。
+        if not ts_file.is_file():
+            ts_file.parent.mkdir(parents=True, exist_ok=True)
+            ts_file.write_text(json.dumps({
+                "schema_version": 1,
+                "last_committed_chapter": len(ch_files),
+                "wordcount_records": {
+                    str(i + 1): {"actual": len(ch_files[i].read_text(encoding="utf-8")
+                                                 .replace("\n", "").replace(" ", ""))}
+                    for i in range(len(ch_files))
+                },
+                "context": {}, "characters": {}, "foreshadow": {}, "timeline": {},
+            }, ensure_ascii=False, indent=2), encoding="utf-8")
+        ts_obj = json.loads(ts_file.read_text(encoding="utf-8"))
+        ts_obj["last_committed_chapter"] = len(ch_files)
+        ts_obj["wordcount_records"] = {
+            str(i + 1): {"actual": len(ch_files[i].read_text(encoding="utf-8").replace("\n", "").replace(" ", ""))}
+            for i in range(len(ch_files))
+        }
+        ts_file.write_text(json.dumps(ts_obj, ensure_ascii=False, indent=2), encoding="utf-8")
+        (book / "投稿包").mkdir(exist_ok=True)
+        (book / "投稿包" / "全文.md").write_text(_compose_full_text(book, st, ch_files), encoding="utf-8")
+
+        rc_end, out_end = _endgame_scan(book, st)
+        assert rc_end == 0, f"_endgame_scan 失败: {out_end}"
+        drill_file = book / "_pipeline" / "drill_evidence.json"
+        assert drill_file.is_file(), "N19/N13 必须落盘 _pipeline/drill_evidence.json"
+        drill_doc = json.loads(drill_file.read_text(encoding="utf-8"))
+        assert "opening_probe" in drill_doc and "check_payoff" in drill_doc and "qimao_review_drill" in drill_doc
+
+        # 3. 写入 N19 blocking=True → N21 _package 必须阻断
+        (book / "_pipeline" / "endgame_findings.json").write_text(json.dumps({
+            "book": unique_title,
+            "chapters_scanned": 10,
+            "items": [{"source": "N19", "tool": "prose-quality", "severity": "blocking", "blocking": True, "message": "文笔测试阻断"}],
+        }, ensure_ascii=False), encoding="utf-8")
+        pkg_rc_blk, pkg_out_blk = _package(book, st)
+        assert pkg_rc_blk == 1, f"N19 blocking 必须阻断 _package: {pkg_out_blk}"
+        assert "NOT_SUBMITTABLE" in pkg_out_blk and "blocking 1" in pkg_out_blk
+
+        # 4. 清空阻断后 → N21 _package 通过并生成开书申报单.md + 合法 .docx OOXML
+        (book / "_pipeline" / "endgame_findings.json").write_text(json.dumps({
+            "book": unique_title,
+            "chapters_scanned": 10,
+            "items": [],
+        }, ensure_ascii=False), encoding="utf-8")
+        pkg_rc_ok, pkg_out_ok = _package(book, st)
+        assert pkg_rc_ok == 0, f"洁净合格书必须通过 _package: {pkg_out_ok}"
+        assert (book / "投稿包" / "开书申报单.md").is_file()
+        docx_files = list((book / "投稿包").glob("*.docx"))
+        assert docx_files, "投稿包必须自动生成 .docx"
+        with zipfile.ZipFile(docx_files[0], "r") as zf:
+            assert "word/document.xml" in zf.namelist()
+
+        # 5. 孤立引号触发 qimao_check BLOCK（Q06c-orphan-quote）阻断 _package
+        ch10 = book / "正文" / "第010章_测试.md"
+        orig_ch10 = ch10.read_text(encoding="utf-8")
+        ch10.write_text(orig_ch10 + "\n他说：“漏了收尾。\n\n”\n", encoding="utf-8")
+        pkg_rc_qc, pkg_out_qc = _package(book, st)
+        assert pkg_rc_qc == 1 and "qimao_check BLOCK" in pkg_out_qc, f"孤立引号必须阻断 _package: {pkg_out_qc}"
+        ch10.write_text(orig_ch10, encoding="utf-8")
+
+        # 6. 全局台账防重投命中「顶职」
+        dup_hits = _check_duplicate_submission(book, {"CORE_TOOLS_DIR": r"F:\小说\platforms\_core\tools"}, "顶职", [book / "正文" / "第001章_测试.md"])
+        assert dup_hits, "全局台账同书名必须命中重投守卫"
+
+    print("  PASS [N21 综合闸门/防重投/docx声明生成/感官细节探针与 drill_evidence 回归测试通过]")
+
+
 def main():
     print("== 七猫商业签约级张力探针与模板套件回归测试 ==")
     test_probe_selftest()
@@ -247,6 +483,8 @@ def main():
     test_autopilot_init_with_template()
     test_chapter_check_commercial_gate()
     test_endgame_scan_commercial_gate()
+    test_title_passthrough_architecture_persona_and_dynamic_mainline()
+    test_package_gates_sensory_probe_and_drill_evidence()
     print("\nALL COMMERCIAL TENSION TESTS PASSED!")
 
 

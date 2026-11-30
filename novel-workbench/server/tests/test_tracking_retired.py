@@ -50,19 +50,14 @@ import shutil
 import sys
 import tempfile
 from pathlib import Path
+from _testkit import make_check
+FAILS, check = make_check()
 
 SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 from inline_runner import _normalize_tracking        # noqa: E402
 
-FAILS: list[str] = []
-
-
-def check(name: str, ok: bool, detail: str = "") -> None:
-    print(f"  {'PASS' if ok else 'FAIL'} [{name}]" + ("" if ok else f" —— {detail}"))
-    if not ok:
-        FAILS.append(name)
 
 
 ITEM = ("三号床精度攻关刚开刀，圆度病灶拆成床子与炉子两处，"

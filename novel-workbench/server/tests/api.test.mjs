@@ -572,7 +572,7 @@ test("开书字段落盘：platform / vol_size / one_line 必须进 state.json�
     genre: "dushi",
     platform: "zongheng",
     vol_size: 20,
-    target_words: 20000,
+    target_words: 24000,
     one_line: "重回九零，从厂办开始",
     folder,
   });

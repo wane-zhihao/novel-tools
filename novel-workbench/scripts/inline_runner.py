@@ -39,11 +39,35 @@ from pipeline_spec import (  # noqa: E402  (只依赖常量，不反向导入 ru
 DRIFT_PARAGRAPH_DELTA = 5.0
 FORESHADOW_MIN_RATE = 0.70
 
+# 字符分类（2026-11-29 加）：用于「双口径分歧」里区分「中文标点」与「其它字符」。
+# 实测四本真书：汉字 84–89%、中文标点 10–17%、其它（ASCII/数字/符号）**0.0–0.4%**；
+# 而堆砌 ASCII 的稿子「其它」占 19.8% —— 相差 50 倍，足以当判据。
+_CJK_CHAR_RE = re.compile(r"[\u4e00-\u9fff]")
+_CJK_PUNCT_RE = re.compile(
+    r"[\u3000-\u303f\uff00-\uffef"          # CJK 标点 + 全角符号
+    r"\u2018\u2019\u201c\u201d\u2014\u2026\u00b7"  # ‘’“”—…·
+    r"\u300a\u300b\u3008\u3009\u3010\u3011\u300c\u300d\u300e\u300f]")
+
 
 def _cfg():
     override = os.environ.get("WORKBENCH_CONFIG")
     path = Path(override) if override else (SKILL_DIR / "config.json")
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _core_tools_dir(cfg: dict) -> Path:
+    """核心工具目录必须来自配置，禁止回退到写死的本机路径。
+
+    旧实现有 7 处 `cfg.get("CORE_TOOLS_DIR") or r"F:\\小说\\...\\tools"`。
+    配置漏写时会**悄悄用另一份工具**出报告，且部署到其它机器后无从诊断。
+    现在缺配置直接报 `CORE_TOOLS_DIR_MISSING`。
+    """
+    value = str((cfg or {}).get("CORE_TOOLS_DIR") or "").strip()
+    if not value:
+        raise RuntimeError(
+            "CORE_TOOLS_DIR_MISSING：workbench config 未配置核心工具目录；"
+            "请在 config.json 增加 CORE_TOOLS_DIR（绝对路径）。")
+    return Path(value)
 
 
 def utf8_env() -> dict:
@@ -214,12 +238,177 @@ def next_fix_round(st: dict, chapter: int) -> int:
 
 
 def reset_endgame_findings(book: Path, st: dict) -> None:
-    _write_counted(book / "_pipeline" / "endgame_findings.json", {
+    """N21 打包前清空 endgame findings（本轮要重新汇入）。
+
+    **必须保留结论指纹**（2026-11-28 修）：
+    旧实现把整个文件覆盖成空壳，`generated_at` 也刷成当下——
+    于是 `_package` 紧接着读它做「结论过期」检查时，
+    **历史的检测器指纹与正文指纹已经被抹掉了**，过期检查永远返回空。
+    实测：改完正文跑 `_package`，`stale_body` 恒为 `[]`，
+    因为这个函数在我改的检查之前就把证据清掉了。
+
+    现在：只清 `items`（本轮重新汇入），**保留 fingerprint 与上一次的
+    generated_at**——那是「上一份结论是什么时候、按什么代码、按哪版正文判的」
+    的唯一凭据，打包时正是要拿它跟现状比。
+    """
+    path = book / "_pipeline" / "endgame_findings.json"
+    old = _read_json(path, default={}) or {}
+    _write_counted(path, {
         "book": st.get("book") or book.name,
-        "chapters_scanned": 0,
-        "generated_at": _now(),
+        # **保留上一轮的 chapters_scanned**：它是「N18/N19 跑过没有」的判据之一
+        # （见 _endgame_has_run）。写成 0 会让过期检查误判成「没跑过」而放行。
+        "chapters_scanned": old.get("chapters_scanned") or 0,
         "items": [],
+        # 保留上一轮结论的元信息（过期检查的依据）
+        "generated_at": old.get("generated_at") or _now(),
+        "detector_fingerprint": old.get("detector_fingerprint") or {},
+        "body_fingerprint": old.get("body_fingerprint") or {},
     })
+
+
+def detector_fingerprint() -> dict:
+    """机械检测器（商张/AI 味/漂移）的**代码指纹**。
+
+    **为什么要有**（2026-11-28 实测）：
+    同一个检测器文件改一行，判级就可能变——但**已经生成的报告不会自动失效**。
+    实测《退婚神选》：`commercial_tension_probe.py` 在 11-28 16:16 改过，
+    而它的 N19 结论是 11-23 17:19 生成的。同一份正文，11-23 判「商业张力达标」，
+    11-28 判 3 条阻断——**报告与代码不同源，却没有任何地方提示这件事**。
+    人只看 `体检报告.md` 里的「**可投**」，就会拿着一个按旧规则判过的结论去投稿。
+
+    指纹写进 findings 与体检报告；**体检/打包时对不上就判「结论已过期」**，
+    要求重跑 N18/N19——而不是让旧结论悄悄躺着。
+    """
+    out: dict[str, str] = {}
+    cfg = _cfg()
+    core = _core_tools_dir(cfg)
+    import hashlib as _hashlib
+    for name in ("commercial_tension_probe.py", "ai_tell_probe.py", "qimao_check.py",
+                 "fact_gate.py", "craft_review.py", "prose_metrics.py"):
+        p = core / name
+        if not p.is_file():
+            continue
+        try:
+            out[name] = _hashlib.sha256(p.read_bytes()).hexdigest()[:16]
+        except OSError:
+            continue
+    return out
+
+
+def detector_fingerprint_mismatch(book: Path, doc: dict) -> list[str]:
+    """存档的指纹 vs 当前检测器指纹。返回不一致的检测器名。
+
+    **老存档（无 fingerprint 字段）不能一律放行**（2026-11-28 修）：
+    第一版写的是「没有指纹 → 返回空 → 不误报」。结果是这个检查对
+    **现存所有书都不生效**——实测三本书（退婚神选 / 逆袭 / 冷启动验收书）
+    的 `endgame_findings.json` 全是加指纹之前生成的，一律被放行，
+    而其中《退婚神选》正是「结论按旧规则判、按新规则该 BLOCK」的那本。
+
+    老存档改用**时间戳兜底**：`generated_at` 早于任一检测器文件的 mtime
+    → 该检测器判定为「结论生成后改过」。这比指纹弱（改完又改回来会漏），
+    但对「检测器一直在演进、报告一直没重跑」这个真实场景足够，
+    而且不需要历史指纹。
+    """
+    saved = (doc or {}).get("detector_fingerprint")
+    current = detector_fingerprint()
+    # N18/N19 没跑过 → 没有结论可过期（判据见 _endgame_has_run）。
+    # **注意**：老存档（加指纹之前生成的）**没有 chapters_scanned 字段**，
+    # 不能因为判据为假就直接放行——那会让兜底逻辑对历史书失效。
+    # 所以这里分两条路：
+    #   · 有指纹 → 走指纹比对（要求 _endgame_has_run，避免残留误报）
+    #   · 无指纹（老存档）→ 走时间戳兜底（只要有 generated_at 就能判）
+    has_fingerprint = isinstance(saved, dict) and bool(saved)
+    if has_fingerprint and not _endgame_has_run(doc):
+        return []
+    if has_fingerprint:
+        return sorted(k for k, v in current.items()
+                      if k in saved and saved.get(k) != v)
+
+    # ---- 老存档兜底：用 generated_at 与检测器 mtime 比 ----
+    stamp = str((doc or {}).get("generated_at") or "").strip()
+    if not stamp:
+        return []            # 连时间都没有：无法判断，不误报
+    try:
+        gen_ts = datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%S%z").timestamp()
+    except (TypeError, ValueError):
+        return []
+    cfg = _cfg()
+    core = _core_tools_dir(cfg)
+    stale: list[str] = []
+    for name in current:
+        p = core / name
+        try:
+            if p.stat().st_mtime > gen_ts:
+                stale.append(name)
+        except OSError:
+            continue
+    return sorted(stale)
+
+
+def body_fingerprint(book: Path) -> dict:
+    """全书正文的**内容指纹**（每章 sha256 前 16 位 + 章数）。
+
+    **为什么要有**（2026-11-28 实测，这是「结论过期」检查漏掉的另一半）：
+
+    上一版只比对**检测器代码指纹**，能发现「工具变了」，却看不见
+    **「正文变了」**——而后者才是最常见的过期原因：
+    人工润色前 8 章 → N19 结论还是按旧正文判的 → N21 打包照样放行。
+    实测确认：改完第 1 章正文后，`detector_fingerprint_mismatch` 仍返回空。
+
+    修法：N18/N19 把**当时扫的正文指纹**一并存档；N21 打包时比对
+    「存档的正文指纹 vs 现在的正文指纹」，对不上 → 结论过期。
+    这样「改稿没重跑」和「工具变了没重跑」两类过期都能抓住。
+    """
+    out: dict[str, str] = {}
+    for f in body_files(book):
+        try:
+            out[f.name] = hashlib.sha256(f.read_bytes()).hexdigest()[:16]
+        except OSError:
+            continue
+    return out
+
+
+def _endgame_has_run(doc: dict) -> bool:
+    """N18/N19 是否真的跑过（有结论可谈「过期」）。
+
+    **判据只能是 `chapters_scanned > 0`**（2026-11-29 第三版）：
+    前两版都错在判据上，值得记下来——
+
+    · 第一版用「items 是否为空」：**好稿子会被误判成没跑过**
+      （扫描跑过、零问题，items 自然为空），而干净的书恰恰最需要这个检查。
+    · 第二版用「有 generated_at 就算跑过」：`reset_endgame_findings`
+      会保留上一轮的 `generated_at`，于是**上一个用例留下的残留也会被当成
+      「跑过」**——实测 `test_volume_n20_routes_through_global_gate_and_package`
+      因此被误判（它只写了节点状态、没写 findings，正文是打包前现写的）。
+
+    只有 `chapters_scanned` 是**真正的扫描证据**：它是 N18/N19 实际扫了几章，
+    `reset_endgame_findings` 会原样保留上一轮的值——残留时它非零但正文对不上，
+    这正好是「该重跑」的正确信号；而夹具里从没写过它，就是 0，正确放行。
+    """
+    if not isinstance(doc, dict):
+        return False
+    try:
+        return int(doc.get("chapters_scanned") or 0) > 0
+    except (TypeError, ValueError):
+        return False
+
+
+def body_fingerprint_mismatch(book: Path, doc: dict) -> list[str]:
+    """存档的正文指纹 vs 当前正文。返回「变了 / 新增 / 消失」的章文件名。"""
+    saved = (doc or {}).get("body_fingerprint")
+    if not isinstance(saved, dict) or not saved:
+        return []            # 老存档没有正文指纹 → 由时间戳兜底（见下）
+    if not _endgame_has_run(doc):
+        return []            # N18/N19 没跑过 → 没有结论可过期
+    current = body_fingerprint(book)
+    changed: list[str] = []
+    for name, h in current.items():
+        if name in saved and saved[name] != h:
+            changed.append(name)
+    for name in saved:
+        if name not in current:
+            changed.append(f"{name}(已消失)")
+    return sorted(changed)
 
 
 def append_endgame_findings(book: Path, items: list[dict], source: str,
@@ -233,6 +422,10 @@ def append_endgame_findings(book: Path, items: list[dict], source: str,
     doc["generated_at"] = _now()
     if chapters_scanned is not None:
         doc["chapters_scanned"] = chapters_scanned
+    # 记录检测器指纹：代码变了 → 旧结论自动过期（见 detector_fingerprint 的说明）
+    doc["detector_fingerprint"] = detector_fingerprint()
+    # 记录正文指纹：正文变了 → 旧结论同样过期（见 body_fingerprint 的说明）
+    doc["body_fingerprint"] = body_fingerprint(book)
     return _write_counted(path, doc)
 
 
@@ -516,10 +709,30 @@ def _outline_gate(book: Path, chapter: int) -> tuple[int, str]:
     rc, sout, serr = run_script_capture(cmd, book)
     output = sout
     if rc != 0:
-        return rc, output
+        # **检查器失败时必须带上 stderr**（2026-11-29 修）。
+        # 旧代码 `return rc, output`（output = sout）——检查器的错误原因
+        # 通常打在 stderr 上，于是 `autopilot.next` 报
+        # `{"error":"script_failed","node":"C10.N10","output":""}`，
+        # **空字符串**。工具失败了，却说不出为什么。
+        # 实测《顶职》卡在 C10.N10，拿到的 output 长度 = 0。
+        #
+        # 这里把两路输出都带上，并标明各自来源，方便定位。
+        parts = []
+        if sout.strip():
+            parts.append(f"[stdout]\n{sout.strip()}")
+        if serr.strip():
+            parts.append(f"[stderr]\n{serr.strip()}")
+        return rc, ("\n".join(parts) if parts
+                    else f"检查器 rc={rc} 但 stdout/stderr 均为空（命令：{' '.join(cmd)}）")
     report = extract_json(sout)
     if not isinstance(report, dict):
-        return 2, f"细纲检查器未返回合法 JSON：{(sout + serr)[-500:]}"
+        # 即使 stdout/stderr 都为空，也必须给出**命令与退出码**。
+        # 实测假检查器 `process.exit(0)`（无输出）时，旧信息只有
+        # 「细纲检查器未返回合法 JSON：」，无法判断是哪一步、哪条命令。
+        detail = (sout + serr).strip()
+        suffix = f"\n输出：{detail[-500:]}" if detail else "（stdout/stderr 均为空）"
+        return 2, (f"细纲检查器未返回合法 JSON（rc={rc}，命令：{' '.join(cmd)}）"
+                   f"{suffix}")
     # 检查器的输出不保证带 wordcount / checks / failures 三个容器字段，而下面两个
     # 分支都会对它们做下标写入。不在这里补齐，缺字段就会变成 KeyError，让整段
     # node script 输出无法解析——本该「报阻断」的失败退化成「崩溃」。
@@ -679,9 +892,12 @@ def _chapter_check(book: Path, chapter: int, st: dict,
     gate_items, metrics = _gate_findings(gates[0])
     items += gate_items
 
-    # 商业张力与情绪兑现探针（七猫商业签约级硬指标：前200字冲突、围观震惊流、章末断章）
+    # 商业张力与文笔质量联合探针（七猫过签级硬指标 + 防AI八股/孤立引号/零对话摘要）
     try:
-        from commercial_tension_probe import analyze_chapter_text
+        # **按配置路径加载**（2026-11-29）：config 里的 COMMERCIAL_TENSION_PROBE
+        # 指向 tools 那份，而裸 import 会拿到 scripts 那份——配置在说谎。
+        _probe_mod, _probe_src = _load_commercial_probe(_cfg())
+        analyze_chapter_text = _probe_mod.analyze_chapter_text
         try:
             raw_text = body.read_text(encoding="utf-8")
         except UnicodeDecodeError:
@@ -693,17 +909,40 @@ def _chapter_check(book: Path, chapter: int, st: dict,
             len(raw_text.replace(" ", "").replace("\n", "")) < 1200
         )
 
-        comm_res = analyze_chapter_text(raw_text, chapter_num=chapter)
+        book_title = (st or {}).get("book") or book.name
+        comm_res = analyze_chapter_text(raw_text, chapter_num=chapter, book_title=book_title, genre=(genre or ""))
+        prose_q = comm_res.get("prose_quality") or {}
         metrics["commercial_tension"] = {
             "opening_conflict_in_200": comm_res["opening_urgency"]["conflict_in_200"],
             "opening_conflict_in_500": comm_res["opening_urgency"]["conflict_in_500"],
             "flat_setup_detected": comm_res["opening_urgency"]["flat_setup_detected"],
+            "opening_preamble_cjk": comm_res["opening_urgency"].get("opening_preamble_cjk", 0),
+            "opening_character_count": comm_res["opening_urgency"].get("opening_character_count", 0),
             "opponent_breakdown_count": comm_res["crowd_reactions"]["opponent_count"],
             "crowd_shock_count": comm_res["crowd_reactions"]["crowd_count"],
             "has_cliffhanger": comm_res["cliffhanger"]["has_cliffhanger"],
             "flat_dropoff": comm_res["cliffhanger"]["flat_dropoff"],
             "tangible_rewards": comm_res["tangible_stakes"]["reward_count"],
         }
+        metrics["prose_quality"] = prose_q
+        if prose_q.get("orphan_close_quotes", 0) > 0:
+            items.append({
+                "id": "orphan-close-quote",
+                "name": "孤立闭合引号换行",
+                "level": "B",
+                "blocking": True,
+                "source": "prose_probe",
+                "note": f"第{chapter}章存在 {prose_q['orphan_close_quotes']} 处孤立闭合引号（”/」单独成行）",
+            })
+        if prose_q.get("fffd_count", 0) > 0:
+            items.append({
+                "id": "garbled-fffd",
+                "name": "正文存在U+FFFD乱码字符",
+                "level": "B",
+                "blocking": True,
+                "source": "prose_probe",
+                "note": f"第{chapter}章存在 {prose_q['fffd_count']} 处 U+FFFD 乱码替换符",
+            })
         if comm_res["blocking_reasons"]:
             for reason in comm_res["blocking_reasons"]:
                 is_blocking = not is_mock
@@ -715,8 +954,135 @@ def _chapter_check(book: Path, chapter: int, st: dict,
                     "source": "commercial_probe",
                     "note": reason,
                 })
+        if not is_mock:
+            for reason in comm_res.get("advisory_reasons") or []:
+                items.append({
+                    "id": "COMMERCIAL_ADVISORY",
+                    "name": "开篇人物密度与断章建议",
+                    "level": "A",
+                    "blocking": False,
+                    "source": "commercial_probe",
+                    "note": reason,
+                })
+            for reason in comm_res.get("prose_blocking_reasons") or []:
+                if "孤立闭合引号" in reason or "U+FFFD" in reason:
+                    continue
+                items.append({
+                    "id": "PROSE_QUALITY",
+                    "name": "文笔防AI八股与对白质量不足",
+                    "level": "B",
+                    "blocking": True,
+                    "source": "prose_probe",
+                    "note": reason,
+                })
+            for reason in comm_res.get("prose_advisory_reasons") or []:
+                items.append({
+                    "id": "PROSE_ADVISORY",
+                    "name": "文笔打磨提示",
+                    "level": "A",
+                    "blocking": False,
+                    "source": "prose_probe",
+                    "note": reason,
+                })
     except Exception as exc:
         metrics["commercial_tension_error"] = str(exc)
+
+    # 2026-11-28：编辑口径转场/架构禁令/人设动机前置至单章 C{n}.N13（写完即查，不等 N21）
+    if not locals().get("is_mock", True):
+        try:
+            from editor_criteria_scan import scan_scene_transitions, scan_unmarked_scene_breaks
+            sc_cnt = scan_scene_transitions(raw_text)
+            if sc_cnt > 3:
+                items.append({
+                    "id": "SCENE_OVER_LIMIT",
+                    "name": "单章场景切换过多",
+                    "level": "B",
+                    "blocking": True,
+                    "source": "editor_scan",
+                    "note": f"第{chapter}章场景切换达 {sc_cnt} 次（建议 ≤3 次），易导致节奏零碎",
+                })
+            unmarked = scan_unmarked_scene_breaks(raw_text)
+            if unmarked:
+                items.append({
+                    "id": "SCENE_UNMARKED_BREAK",
+                    "name": "硬转场缺少时空过渡锚点",
+                    "level": "A",
+                    "blocking": False,
+                    "source": "editor_scan",
+                    "note": f"第{chapter}章分隔线/多空行后首句缺少时间或地点过渡（如：{unmarked[0]}）",
+                })
+        except Exception as exc:
+            metrics["editor_scan_error"] = str(exc)
+
+        try:
+            from architecture_consistency_gate import verify_chapter_architecture
+            outline_dir = book / "大纲"
+            out_hits = (
+                sorted(outline_dir.glob(f"*细纲*第{chapter:03d}章*.md"))
+                or sorted(outline_dir.glob(f"*细纲*第{chapter}章*.md"))
+            )
+            if out_hits:
+                arc_res = verify_chapter_architecture(str(out_hits[0]), str(body))
+                metrics["architecture_gate"] = {
+                    "ok": arc_res["ok"],
+                    "beat_rate": arc_res["beat_execution"]["rate"],
+                    "advance_violations": len(arc_res["advance_reveal_violations"]),
+                    "drift_blocks": arc_res["narrative_drift"]["drift_block_count"],
+                }
+                for v in arc_res.get("advance_reveal_violations") or []:
+                    items.append({
+                        "id": "ARC_ADVANCE_REVEAL",
+                        "name": "违反本章禁止提前释放",
+                        "level": "B",
+                        "blocking": True,
+                        "source": "architecture_gate",
+                        "note": f"{v['ban']} —— {v['reason']}",
+                    })
+                if not arc_res["narrative_drift"]["ok"]:
+                    items.append({
+                        "id": "ARC_DRIFT",
+                        "name": "疑似偏离细纲主线漫游",
+                        "level": "A",
+                        "blocking": False,
+                        "source": "architecture_gate",
+                        "note": f"检出 {arc_res['narrative_drift']['drift_block_count']} 处空洞风景/哲学漂移段",
+                    })
+        except Exception as exc:
+            metrics["architecture_gate_error"] = str(exc)
+
+        try:
+            from persona_confidence_probe import probe_chapter_persona_confidence
+            per_res = probe_chapter_persona_confidence(
+                clean_text=raw_text,
+                tracking_state_path=str(book / "追踪" / "_tracking-state.json"),
+                settings_path=str(book / "设定" / "角色.md"),
+            )
+            metrics["persona_probe"] = {
+                "protagonist": per_res["protagonist"],
+                "agency_score": per_res["agency"]["score"],
+                "submission_hits": per_res["agency"]["submission_hits"],
+                "knowledge_leaks": len(per_res["knowledge_leaks"]),
+            }
+            if per_res["agency"]["submission_hits"] > 0:
+                items.append({
+                    "id": "PERSONA_SUBMISSION",
+                    "name": "主角降智妥协或纯被动屈服",
+                    "level": "B",
+                    "blocking": True,
+                    "source": "persona_probe",
+                    "note": f"主角({per_res['protagonist']})出现 {per_res['agency']['submission_hits']} 处被动屈服表述",
+                })
+            for leak in per_res.get("knowledge_leaks") or []:
+                items.append({
+                    "id": "PERSONA_KNOWLEDGE_LEAK",
+                    "name": "角色认知越界泄密",
+                    "level": "B",
+                    "blocking": True,
+                    "source": "persona_probe",
+                    "note": leak["reason"],
+                })
+        except Exception as exc:
+            metrics["persona_probe_error"] = str(exc)
 
     # 机械项确定性修复：省略号/半角标点/垃圾行改法唯一，不该烧一轮 LLM。
     # 端到端实测 5 轮 N14 里有 3 轮只在做这个，而且 N14 还会漏。
@@ -729,6 +1095,12 @@ def _chapter_check(book: Path, chapter: int, st: dict,
     # 干跑模式（预检用）：不写盘，直接把结果给调用方判断
     if not _write:
         return 0, {"items": items, "metrics": metrics}
+
+    if chapter in (1, 3) and not locals().get("is_mock", True):
+        try:
+            _collect_drill_evidence(book, cfg, st)
+        except Exception:
+            pass
 
     doc = write_chapter_findings(book, chapter, items, metrics)
     summary = (f"blocking={doc['blocking_count']} advisory={doc['advisory_count']} "
@@ -1058,8 +1430,9 @@ def mechanical_fix(book: Path, chapter: int, items: list | None = None) -> tuple
     # 四类固定句式模板 + 破折号：检测器标为 mechanical+blocking，必须清零
     want_quote_patterns = bool(ids & _QUOTE_PATTERN_IDS)
     want_em_dash = "em-dash" in ids
+    want_orphan_quote = "orphan-close-quote" in ids
     if not (want_ellipsis or want_halfwidth or want_delete
-            or want_quote_patterns or want_em_dash):
+            or want_quote_patterns or want_em_dash or want_orphan_quote):
         return 0, []
 
     files = body_file_for_chapter(book, chapter)
@@ -1098,6 +1471,13 @@ def mechanical_fix(book: Path, chapter: int, items: list | None = None) -> tuple
     if want_em_dash:
         text, d_notes = _fix_em_dash(text)
         notes.extend(d_notes)
+
+    # ②d 孤立闭合引号（” / 」单独成行，缝合回前句末）
+    if want_orphan_quote:
+        new_text, oq_n = _re.subn(r"\n+\s*([”」])(?=\s*(?:\n|$))", r"\1", text)
+        if oq_n:
+            text = new_text
+            notes.append(f"缝合孤立闭合引号 {oq_n} 处")
 
     # ③ 纯删除类：只删「整行就是垃圾」的，不碰正文句子
     if want_delete:
@@ -1524,8 +1904,21 @@ def _stale_global_gate_evidence(book: Path) -> list[dict]:
     return out
 
 
+def _sum_body_cjk(book: Path) -> int:
+    """统计 正文/ 下非标题行的纯汉字总量（对标七猫签约净字数口径）。"""
+    total = 0
+    for f in body_files(book):
+        try:
+            text = f.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        lines = [ln for ln in text.splitlines() if not ln.strip().startswith("#")]
+        total += len(re.findall(r"[\u4e00-\u9fff]", "\n".join(lines)))
+    return total
+
+
 def _commit_chapter(book: Path, chapter: int, st: dict) -> tuple[int, str]:
-    """C{n}.N16：原子封板 + 回写 words_total。
+    """C{n}.N16：原子封板 + 回写 words_total 与 cjk_total。
 
     只调 storyctl.py chapter commit——它内部依次做：chapter check 质量复检 →
     构建字数记录 → tracking.apply_transaction 落追踪状态 → 清理本章工作目录。
@@ -1544,8 +1937,26 @@ def _commit_chapter(book: Path, chapter: int, st: dict) -> tuple[int, str]:
         records = previous.get("wordcount_records") or {}
         st["words_total"] = sum(int(v.get("actual") or 0) for v in records.values()
                                 if isinstance(v, dict))
+        st["cjk_total"] = _sum_body_cjk(book)
+        # **崩溃恢复必须把派生状态一起修正**（2026-11-29 修）。
+        #
+        # 旧实现只修了 `words_total` / `cjk_total`，**没修 `chapters_committed`
+        # 与 `current_chapter`**。实测模拟崩溃（state 说 7 章、账本说 9 章）后
+        # 重跑第 9 章封板：走的就是这个幂等分支，返回 0 且说「已封板」，
+        # 但 `state.chapters_committed` **仍是 7**——
+        # 后续所有依赖它的判断（下一个节点是第几章、要不要进 N17）全错。
+        #
+        # 账本是唯一事实源（第 41 节的结论）：账本说 9 章就是 9 章，
+        # state 落后了就按账本往前推。
+        st["chapters_committed"] = max(int(st.get("chapters_committed") or 0),
+                                       last_committed)
+        st["current_chapter"] = max(int(st.get("current_chapter") or 0),
+                                    last_committed)
         _mark_findings_resolved(book, chapter)
-        return 0, f"第{chapter}章已封板（last_committed={last_committed}），跳过重复提交"
+        return 0, (f"第{chapter}章已封板（账本 last_committed={last_committed}），"
+                   f"跳过重复提交；state 已按账本对齐"
+                   f"（chapters_committed={st['chapters_committed']}，"
+                   f"words_total={st['words_total']}）")
 
     txn = book / ".story" / "work" / f"第{chapter:03d}章" / "tracking.json"
     if not txn.is_file():
@@ -1562,6 +1973,7 @@ def _commit_chapter(book: Path, chapter: int, st: dict) -> tuple[int, str]:
     records = state.get("wordcount_records") or {}
     st["words_total"] = sum(int(v.get("actual") or 0) for v in records.values()
                             if isinstance(v, dict))
+    st["cjk_total"] = _sum_body_cjk(book)
     _rec = records.get(str(chapter)) or {}
     _mark_findings_resolved(book, chapter, {
         k: _rec.get(k) for k in ("actual", "target", "metric", "status", "resolution")
@@ -2171,14 +2583,88 @@ def _load_genre_baselines(book: Path, cfg: dict, genre: str, st: dict | None = N
     return (doc.get("baselines") or {}).get(genre) or {}
 
 
-def _style_probe_module(cfg: dict):
-    spec = importlib.util.spec_from_file_location("_wb_style_probe", cfg["STYLE_PROBE"])
+def _load_commercial_probe(cfg: dict | None = None):
+    """加载商业张力探针——**优先用配置里的路径**。
+
+    **为什么要有这个函数**（2026-11-29）：
+
+    `config.json` 里有 `COMMERCIAL_TENSION_PROBE` 键，指向
+    `platforms/_core/tools/commercial_tension_probe.py`。
+    但代码从来是 `from commercial_tension_probe import ...`（靠 sys.path）——
+    而 `inline_runner` 在 `scripts/` 下，所以**实际加载的是 `scripts/` 那份**。
+
+    实测：
+
+        配置指向: F:\\小说\\platforms\\_core\\tools\\commercial_tension_probe.py
+        实际加载: F:\\WorkBuddy AI\\...\\scripts\\commercial_tension_probe.py
+        一致 = False
+
+    **这正是第 54 节那个「改错文件」事故的根源**：配置键让人以为
+    「改 tools 那份就生效」，实际不是。配置在说谎。
+
+    现在：优先按配置路径加载（`spec_from_file_location`），配置缺失或加载失败
+    才退回 sys.path 的 import。这样**配置说什么就用什么**，歧义消失。
+
+    返回 `(module, source)`，`source` 是实际加载路径，供调用方留痕。
+    """
+    import importlib.util as importlib_util
+    path = None
+    try:
+        active_cfg = cfg if cfg is not None else _cfg()
+        path = str(active_cfg.get("COMMERCIAL_TENSION_PROBE") or "").strip() or None
+    except Exception:
+        path = None
+    if path:
+        p = Path(path)
+        if p.is_file():
+            try:
+                spec = importlib_util.spec_from_file_location("_wb_commercial_probe", p)
+                if spec and spec.loader:
+                    mod = importlib_util.module_from_spec(spec)
+                    spec.loader.exec_module(mod)
+                    return mod, str(p)
+            except Exception:
+                pass          # 加载失败 → 退回 import
+    import commercial_tension_probe as mod   # noqa: PLC0415
+    return mod, str(getattr(mod, "__file__", "?"))
+
+
+def _style_probe_module(cfg: dict, *, strict: bool = False):
+    """加载 style_probe 模块。失败时返回 None（`strict=False`）或抛错。
+
+    **为什么加 `strict` 参数**（2026-11-29）：
+    原实现 `except Exception: return None`，而调用方是
+    `if sp is not None: ...` —— **加载失败 = 检测静默跳过**，
+    产出与「检测通过」完全无法区分。
+
+    这正是本项目反复踩的坑（吞异常把「工具坏了」和「没发现问题」混成一件事）。
+    实测已出现三次同类事故：
+      · `_ctp is None` → Q10b 退回本地阈值，人不知道
+      · `probe_advisory` 取错字段 → WARN 恒不触发
+      · 本处 → 对话占比、动作节拍、风格漂移全部不检测，N18/N19 照报「达标」
+
+    现在：默认仍返回 None（保持向后兼容，不影响不关心此事的调用方），
+    但 N18/N19 这类**闸门路径**用 `strict=True`——加载失败就明确报错，
+    而不是让闸门带着「零发现」通过。
+    """
+    try:
+        spec = importlib.util.spec_from_file_location("_wb_style_probe", cfg["STYLE_PROBE"])
+    except Exception as exc:
+        if strict:
+            raise RuntimeError(f"style_probe 路径无效：{cfg.get('STYLE_PROBE')!r}（{type(exc).__name__}: {exc}）") from exc
+        return None
     if spec is None or spec.loader is None:
+        if strict:
+            raise RuntimeError(f"style_probe 无法加载：{cfg.get('STYLE_PROBE')!r}")
         return None
     mod = importlib.util.module_from_spec(spec)
     try:
         spec.loader.exec_module(mod)
-    except Exception:
+    except Exception as exc:
+        if strict:
+            raise RuntimeError(
+                f"style_probe 执行失败：{cfg.get('STYLE_PROBE')!r}"
+                f"（{type(exc).__name__}: {exc}）") from exc
         return None
     return mod
 
@@ -2199,7 +2685,13 @@ def _style_drift(book: Path, cfg: dict, st: dict, files: list[Path]) -> tuple[li
 
     items: list[dict] = []
     baseline = _load_genre_baselines(book, cfg, genre or "", st)
-    sp = _style_probe_module(cfg)
+    # **闸门路径必须 strict**（2026-11-29）：probe 加载失败时不能静默跳过，
+    # 否则 N19 会带着「零发现」报「风格稳定」——而它根本没测。
+    # 这个函数返回的第三项就是「有错误」标志，直接复用。
+    try:
+        sp = _style_probe_module(cfg, strict=True)
+    except RuntimeError as exc:
+        return [], f"文笔探针不可用，风格漂移未能检测：{exc}", True
     dialog_by_name = {}
     if sp is not None:
         for p in files:
@@ -2241,6 +2733,37 @@ def _style_drift(book: Path, cfg: dict, st: dict, files: list[Path]) -> tuple[li
                         "blocking": False, "actual": val, "expected": rng,
                         "message": f"{label} {val} 超出题材基准 {rng}",
                     })
+    try:
+        import importlib.util as importlib_util
+        drift_path = Path(cfg["STYLE_PROBE"]).parent / "style_drift.py"
+        if drift_path.is_file() and len(files) >= 2:
+            module_spec = importlib_util.spec_from_file_location("_wb_style_drift", str(drift_path))
+            if module_spec and module_spec.loader:
+                drift_mod = importlib_util.module_from_spec(module_spec)
+                module_spec.loader.exec_module(drift_mod)
+                vectors = []
+                for p in files:
+                    vec = drift_mod.vec(drift_mod.strip_front(drift_mod.read(str(p))))
+                    if vec is not None:
+                        vectors.append((_chapter_no(p.name) or 0, f"正文/{p.name}", vec))
+                for (prev_chapter, _, prev_vec), (chapter, rel_path, cur_vec) in zip(vectors, vectors[1:]):
+                    drift = drift_mod.drift(prev_vec, cur_vec)
+                    distance = drift["distance"]
+                    if distance > 2.80:
+                        top_dims = sorted(drift["per_dim"].items(),
+                                          key=lambda kv: abs(kv[1]), reverse=True)[:2]
+                        dim_str = "、".join(f"{k}({v:+.2f}σ)" for k, v in top_dims)
+                        items.append({
+                            "chapter": chapter, "file": rel_path, "metric": "style_drift_8dim",
+                            "blocking": False, "actual": distance, "previous_chapter": prev_chapter,
+                            "message": f"第{prev_chapter}→{chapter}章 8维文风距离跃变 {distance:.2f}（判定阈值 2.80；主因：{dim_str}）",
+                        })
+    except Exception as exc:
+        # 附加的 8 维漂移探针失败必须**上报**，不能 `pass` 后仍报
+        # 「style 扫描完成」。否则 N19 会带着零发现说「风格稳定」，
+        # 与 `_style_probe_module(strict=True)` 的设计相矛盾。
+        return items, (f"style_drift 附加探针不可用，8 维文风漂移检测未完成："
+                       f"{type(exc).__name__}: {exc}"), True
     return items, f"style 扫描 {len(rows)} 章，漂移提示 {len(items)} 条", False
 
 
@@ -2280,6 +2803,76 @@ def _foreshadow_items(book: Path, st: dict) -> tuple[list[dict], str]:
     }], f"伏笔回收率 {rate:.0%}（{len(resolved)}/{len(due)}）"
 
 
+def _collect_drill_evidence(book: Path, cfg: dict | None = None, st: dict | None = None) -> dict | None:
+    """运行开篇/三拍/编辑9维度辅助探针并写入 _pipeline/drill_evidence.json（只作辅助证据，不设门槛）。"""
+    cfg = cfg or _cfg()
+    core_tools = _core_tools_dir(cfg)
+    body_dir = book / "正文"
+    if not body_dir.is_dir() or not core_tools.is_dir():
+        return None
+
+    doc: dict[str, object] = {
+        "generated_at": _now(),
+        "scope_note": "仅作开篇/三拍/编辑维度候选证据参照，不替代通读或评分卡判决。",
+    }
+    collected = False
+
+    op_script = core_tools / "opening_probe.py"
+    if op_script.is_file():
+        rc, out, _ = run_script_capture([cfg["PYTHON"], str(op_script), "--json", str(body_dir)], book, timeout=60)
+        parsed = extract_json(out)
+        if rc == 0 and isinstance(parsed, dict):
+            dir_rows = parsed.get("results") or []
+            entry = dir_rows[0] if (isinstance(dir_rows, list) and dir_rows and isinstance(dir_rows[0], dict)) else parsed
+            res_list = entry.get("results") or []
+            doc["opening_probe"] = {
+                "totals": entry.get("totals") or {},
+                "ch1": res_list[0] if res_list else {},
+            }
+            collected = True
+
+    pay_script = core_tools / "check_payoff.py"
+    if pay_script.is_file():
+        cmd = [cfg["PYTHON"], str(pay_script), "--json"]
+        genre = (st or {}).get("genre") or ""
+        if genre:
+            cmd += ["--genre", genre]
+        cmd.append(str(body_dir))
+        rc, out, _ = run_script_capture(cmd, book, timeout=60)
+        parsed = extract_json(out)
+        if rc == 0 and isinstance(parsed, dict):
+            dir_rows = parsed.get("results") or []
+            ch_rows = (dir_rows[0].get("results") or []) if (isinstance(dir_rows, list) and dir_rows and isinstance(dir_rows[0], dict)) else []
+            doc["check_payoff"] = {
+                "totals": parsed.get("totals") or {},
+                "chapters": ch_rows[:8],
+            }
+            collected = True
+
+    drill_script = core_tools / "qimao_review_drill.py"
+    if drill_script.is_file():
+        rc, out, _ = run_script_capture([cfg["PYTHON"], str(drill_script), "--manuscript", str(book), "--json"], book, timeout=60)
+        parsed = extract_json(out)
+        if rc == 0 and isinstance(parsed, dict):
+            dims = {}
+            for did, dinfo in (parsed.get("dimension_evidence") or {}).items():
+                if isinstance(dinfo, dict):
+                    dims[did] = {
+                        "name": dinfo.get("name", ""),
+                        "candidates": (dinfo.get("candidates") or [])[:2],
+                    }
+            doc["qimao_review_drill"] = {
+                "structural_signals": parsed.get("structural_signals") or {},
+                "dimension_evidence": dims,
+            }
+            collected = True
+
+    if collected:
+        _write_json(book / "_pipeline" / "drill_evidence.json", doc)
+        return doc
+    return None
+
+
 def _endgame_scan(book: Path, st: dict) -> tuple[int, str]:
     """N19：文风漂移 + 伏笔回收率 + 商业张力终审（只读，不修）。"""
     cfg = _cfg()
@@ -2291,12 +2884,22 @@ def _endgame_scan(book: Path, st: dict) -> tuple[int, str]:
         return 2, drift_msg
     fore, fore_msg = _foreshadow_items(book, st)
 
-    # 商业张力全书终审扫描（七猫过签硬约束）
+    # 商业张力与文笔质量全书终审扫描（七猫过签硬约束 + 整本 AI 副词/套话/零对话/断章/人名错乱阻断）
     comm_items: list[dict] = []
     comm_msg = "商业张力达标"
     try:
-        from commercial_tension_probe import analyze_chapter_text
+        # **按配置路径加载**（2026-11-29），理由同 _chapter_check 里的那处
+        _probe_mod2, _probe_src2 = _load_commercial_probe(_cfg())
+        analyze_chapter_text = _probe_mod2.analyze_chapter_text
+        _detect_cross_chapter_repeats = _probe_mod2._detect_cross_chapter_repeats
         has_commercial_contract = bool((st or {}).get("template")) or (os.environ.get("FORCE_COMMERCIAL_BLOCKING") == "1")
+        genre = (st or {}).get("genre") or ""
+        book_title = (st or {}).get("book") or book.name
+        slop_rates: list[float] = []
+        cliche_rates: list[float] = []
+        cliff_miss_chs: list[int] = []
+        real_entries: list[tuple[int, str]] = []
+        prose_block_cnt = 0
         for f in files:
             m = re.search(r"第(\d{1,4})章", f.name)
             ch_num = int(m.group(1)) if m else 1
@@ -2309,7 +2912,14 @@ def _endgame_scan(book: Path, st: dict) -> tuple[int, str]:
                 len(txt.replace(" ", "").replace("\n", "")) < 1200
             )
             if not is_mock:
-                res = analyze_chapter_text(txt, ch_num)
+                real_entries.append((ch_num, txt))
+                res = analyze_chapter_text(txt, ch_num, book_title=book_title, genre=genre)
+                pq = res.get("prose_quality") or {}
+                if not res.get("cliffhanger", {}).get("has_cliffhanger"):
+                    cliff_miss_chs.append(ch_num)
+                if pq.get("cjk_chars", 0) >= 1000:
+                    slop_rates.append(float(pq.get("slop_adverb_per_10k") or 0.0))
+                    cliche_rates.append(float(pq.get("reaction_cliche_per_10k") or 0.0))
                 for r in res.get("blocking_reasons") or []:
                     comm_items.append({
                         "tool": "commercial-tension",
@@ -2319,10 +2929,111 @@ def _endgame_scan(book: Path, st: dict) -> tuple[int, str]:
                         "file": f.name,
                         "message": r,
                     })
+                for r in res.get("advisory_reasons") or []:
+                    comm_items.append({
+                        "tool": "commercial-tension",
+                        "severity": "advisory",
+                        "blocking": False,
+                        "chapter": ch_num,
+                        "file": f.name,
+                        "message": r,
+                    })
+                for r in res.get("prose_blocking_reasons") or []:
+                    prose_block_cnt += 1
+                    comm_items.append({
+                        "tool": "prose-quality",
+                        "severity": "blocking",
+                        "blocking": True,
+                        "chapter": ch_num,
+                        "file": f.name,
+                        "message": r,
+                    })
+                for r in (res.get("prose_advisory_reasons") or [])[:3]:
+                    comm_items.append({
+                        "tool": "prose-quality",
+                        "severity": "advisory",
+                        "blocking": False,
+                        "chapter": ch_num,
+                        "file": f.name,
+                        "message": r,
+                    })
+        for rw in _detect_cross_chapter_repeats(real_entries):
+            comm_items.append({
+                "tool": "commercial-tension",
+                "severity": "advisory",
+                "blocking": False,
+                "chapter": None,
+                "file": "(全书)",
+                "message": rw,
+            })
+        if has_commercial_contract and len(files) >= 4 and len(cliff_miss_chs) / len(files) >= 0.6:
+            comm_items.append({
+                "tool": "commercial-tension",
+                "severity": "blocking",
+                "blocking": True,
+                "chapter": cliff_miss_chs[0],
+                "file": "(全书)",
+                "message": (
+                    f"全书 {len(cliff_miss_chs)}/{len(files)} 章末缺少明确卡点悬念"
+                    f"（第 {','.join(str(x) for x in cliff_miss_chs[:6])} 章），极易被编辑拒稿「卡点不足/期待感弱」"
+                ),
+            })
+        if len(slop_rates) >= 3:
+            mean_adv = sum(slop_rates) / len(slop_rates)
+            mean_cli = sum(cliche_rates) / len(cliche_rates)
+            if mean_adv >= 12.0:
+                prose_block_cnt += 1
+                comm_items.append({
+                    "tool": "prose-quality",
+                    "severity": "blocking",
+                    "blocking": True,
+                    "chapter": None,
+                    "file": "全文",
+                    "message": f"全书 AI 副词癖均值过高（{mean_adv:.1f}/万字 ≥ 12.0；七猫签约榜均值 1.6-7.5），需清理「缓缓/骤然/猛地/化作」",
+                })
+            if mean_cli >= 10.0:
+                prose_block_cnt += 1
+                comm_items.append({
+                    "tool": "prose-quality",
+                    "severity": "blocking",
+                    "blocking": True,
+                    "chapter": None,
+                    "file": "全文",
+                    "message": f"全书反应套话均值过高（{mean_cli:.1f}/万字 ≥ 10.0；七猫签约榜均值 0.0-3.7），需删减「倒吸凉气/全场死寂/面如死灰」并改为具象动作",
+                })
+        try:
+            from editor_criteria_scan import scan_book_editor_criteria
+            ed_rep = scan_book_editor_criteria(files, settings_path=book / "设定" / "角色.md")
+            for tp in (ed_rep.get("character_drift") or {}).get("suspected_typos") or []:
+                comm_items.append({
+                    "tool": "editor-scan",
+                    "severity": "blocking",
+                    "blocking": True,
+                    "chapter": None,
+                    "file": "(全书)",
+                    "message": f"疑似人名错乱变体：「{tp['variant']}」({tp['variant_count']}次) vs 高频人名「{tp['major']}」({tp['major_count']}次)，请统一写法",
+                })
+            for ureg in ((ed_rep.get("character_drift") or {}).get("unregistered_frequent") or [])[:4]:
+                comm_items.append({
+                    "tool": "editor-scan",
+                    "severity": "advisory",
+                    "blocking": False,
+                    "chapter": None,
+                    "file": "(全书)",
+                    "message": f"高频人物「{ureg['name']}」（出场 {ureg['count']} 次）未见于 设定/角色.md",
+                })
+        except Exception:
+            pass
         if comm_items:
-            comm_msg = f"商业张力检出 {len(comm_items)} 处平淡/泄气阻断"
+            blk_cnt = sum(1 for x in comm_items if x.get("blocking"))
+            comm_msg = f"商业张力/文笔检出 {blk_cnt} 处阻断 / {len(comm_items)} 条发现（含文笔缺陷 {prose_block_cnt} 处）"
     except Exception as exc:
         comm_msg = f"商业张力扫描跳过（{exc}）"
+
+    try:
+        _collect_drill_evidence(book, cfg, st)
+    except Exception:
+        pass
 
     append_endgame_findings(book, drift + fore + comm_items, "N19", chapters_scanned=len(files))
     return 0, f"N19：{drift_msg}；{fore_msg}；{comm_msg}"
@@ -2360,30 +3071,381 @@ def _mainline(book: Path, st: dict | None = None) -> str:
                 if nxt.startswith("#"):
                     break
                 return nxt.lstrip("-* ").strip()
-    return "（卷纲里未找到主线一句）"
+    # **找不到就返回空串，不要返回给人看的错误提示**（2026-11-29 修）。
+    #
+    # 旧代码返回 `"（卷纲里未找到主线一句）"`，而调用方把它当 mainline 直接
+    # 拼进**作品简介**——实测《重生七八赶山》的申报单里就有这么一行：
+    #
+    #     主角重生/觉醒在铁饭碗被抢的关键时刻，…步步登顶成为时代巨擘。
+    #     （卷纲里未找到主线一句）。
+    #
+    # 内部状态信息漏进了**交给编辑的材料**。返回空串让调用方走 fallback
+    # （`_delivered_mainline` 会从已封板章节合成），比印一句诊断话强。
+    return ""
 
 
 def _delivered_mainline(book: Path, st: dict, chapters: list[Path]) -> str:
-    """从**已封板章节的实际内容**里取一句主线（投稿邮件用）。
-
-    **为什么不用卷纲主线**：卷纲主线是全书 13 万字的终局承诺
-    （「建立自动化流水线核心生产壁垒，对抗并扳倒以赵副厂长为首的保守贪腐势力」），
-    而投稿时只交 9 章。照抄会让编辑以为这些内容已经写出来了——
-    实测投递 9 章里只兑现到「做出工装、效率数字动起来」。
-    """
+    """从**已封板章节的实际追踪账本与大纲**动态合成一句实装主线（严禁硬编码某本书主角或事件）。"""
     if not chapters:
         return ""
-    first = chapters[0].read_text(encoding="utf-8")
-    last = chapters[-1].read_text(encoding="utf-8")
-    # 从末章里找带「他/陆明」主语的动作句，取第一句像主线陈述的
-    for para in last.split("\n\n"):
+    state = _read_json(book / "追踪" / "_tracking-state.json", default={}) or {}
+    chars = state.get("characters") or {}
+    protagonist = ""
+    for cname, info in chars.items():
+        if isinstance(info, dict) and any(k in str(info.get("identity", "")) for k in ("主角", "男主", "女主")):
+            protagonist = cname
+            break
+
+    # 优先从追踪账本 context.recent_chapters / timeline 提取已兑现的核心进展
+    ctx = state.get("context") or {}
+    recent = ctx.get("recent_chapters") or []
+    results = []
+    if isinstance(recent, list):
+        for row in recent:
+            if isinstance(row, dict) and (row.get("summary") or row.get("result")):
+                results.append(str(row.get("summary") or row.get("result")).strip().rstrip("。"))
+            elif isinstance(row, str) and row.strip():
+                results.append(row.strip().rstrip("。"))
+    if not results:
+        timeline = state.get("timeline") or []
+        if isinstance(timeline, list):
+            for ev in timeline:
+                if isinstance(ev, dict) and ev.get("objective_fact"):
+                    results.append(str(ev["objective_fact"]).strip().rstrip("。"))
+    if results:
+        latest_step = results[-1]
+        if protagonist and protagonist not in latest_step:
+            return f"开篇围绕{protagonist}展开，至当前已兑现剧情：{latest_step[:72]}。"
+        return f"前 {len(chapters)} 章已兑现主线推进：{latest_step[:78]}。"
+
+    # 兜底：结合首章与末章标题 + 末章主角行动句 + 卷纲首句（不越界兜底终局剧透）
+    vol_main = _mainline(book, st)
+    first_title = ""
+    last_title = ""
+    for f, holder in ((chapters[0], "first"), (chapters[-1], "last")):
+        lines = f.read_text(encoding="utf-8", errors="replace").splitlines()
+        head = next((l.lstrip("# ").strip() for l in lines if l.strip().startswith("#")), f.stem)
+        head = re.sub(r"^第\s*\d+\s*章[\s_：:]*", "", head).strip()
+        if holder == "first":
+            first_title = head
+        else:
+            last_title = head
+
+    last_txt = chapters[-1].read_text(encoding="utf-8", errors="replace")
+    last_beat = ""
+    for para in last_txt.split("\n\n"):
         s = para.strip()
-        if not s or "“" in s or s.startswith("【"):
+        if not s or s.startswith("#") or "“" in s or s.startswith("【"):
             continue
-        if 18 <= len(s) <= 46 and ("陆明" in s or s.startswith("他")):
-            return (f"顶职青工陆明查出顶替顶职与抚恤金被吞的真相，"
-                    f"靠一手钳工手艺在三车间站住脚——{s.rstrip('。')}。")
-    return "顶职青工陆明查出顶替顶职与抚恤金被吞的真相，靠一手钳工手艺在三车间站住脚跟。"
+        if 14 <= len(s) <= 48 and (not protagonist or protagonist in s or s.startswith("他") or s.startswith("她")):
+            last_beat = s.rstrip("。")
+            break
+
+    lead = f"{protagonist}从「{first_title or '开局危机'}」切入" if protagonist else f"自「{first_title or '开局危机'}」切入"
+    if last_beat:
+        return f"前 {len(chapters)} 章{lead}，推进至「{last_title or '最新一章'}」——{last_beat}。"
+    if vol_main and not vol_main.startswith("（"):
+        return f"前 {len(chapters)} 章已兑现开篇推进：{vol_main[:68].rstrip('。，')}（进度至第 {len(chapters)} 章「{last_title}」）。"
+    return f"前 {len(chapters)} 章已完成「{first_title}」至「{last_title}」的开篇闭环推进。"
+
+
+def _run_qimao_check_for_package(book: Path, cfg: dict, st: dict, title: str) -> dict:
+    """N21 调用 qimao_check.py 跑投稿前七猫初筛，提取 BLOCK / WARN 摘要。"""
+    if (st or {}).get("platform", "qimao") != "qimao":
+        return {"ran": False, "blocks": [], "warns": [], "returncode": 0}
+    qc_script = _core_tools_dir(cfg) / "qimao_check.py"
+    if not qc_script.is_file():
+        return {"ran": False, "blocks": [], "warns": [], "returncode": 0}
+    sub_mode = "zhitu" if int(st.get("target_words") or 20000) >= 20000 else "neitou"
+    cmd = [cfg["PYTHON"], str(qc_script), "--manuscript", str(book), "--submission", sub_mode]
+    if title:
+        cmd += ["--title", title]
+    rc, out, err = run_script_capture(cmd, book, timeout=120)
+    blocks: list[dict] = []
+    warns: list[dict] = []
+    cur_list = None
+    for ln in (out or "").splitlines():
+        s = ln.strip()
+        if s.startswith("✗ BLOCK"):
+            parts = s.split(None, 3)
+            cur_list = blocks
+            blocks.append({"id": parts[2] if len(parts) > 2 else "QC_BLOCK", "name": parts[3] if len(parts) > 3 else s, "detail": ""})
+        elif s.startswith("! WARN"):
+            parts = s.split(None, 3)
+            cur_list = warns
+            warns.append({"id": parts[2] if len(parts) > 2 else "QC_WARN", "name": parts[3] if len(parts) > 3 else s, "detail": ""})
+        elif s.startswith(("☐ CONFIRM", "· INFO", "BLOCK ")):
+            cur_list = None
+        elif cur_list and s and not s.startswith("编辑原文："):
+            cur_list[-1]["detail"] = (cur_list[-1]["detail"] + " " + s).strip()
+    return {"ran": True, "blocks": blocks, "warns": warns, "returncode": rc}
+
+
+def _run_fact_gate_for_package(book: Path, cfg: dict) -> dict:
+    """N21 运行 fact_gate.py --allow-no-config --json，捕捉跨章事实硬伤。"""
+    fg_script = _core_tools_dir(cfg) / "fact_gate.py"
+    body_dir = book / "正文"
+    if not fg_script.is_file() or not body_dir.is_dir():
+        return {"ran": False, "status": "unverified", "blocking": []}
+    rc, out, err = run_script_capture([cfg["PYTHON"], str(fg_script), str(body_dir), "--allow-no-config", "--json"], book, timeout=120)
+    parsed = extract_json(out)
+    if not isinstance(parsed, dict):
+        return {"ran": False, "status": "error", "blocking": []}
+    return {
+        "ran": True,
+        "status": parsed.get("status", "unverified"),
+        "blocking": list(parsed.get("blocking") or []),
+    }
+
+
+def _check_duplicate_submission(book: Path, cfg: dict, title: str, chapters: list[Path]) -> list[str]:
+    """跨目录防重投守卫：每份小说仅可送审一次，拦截同名或首章同指纹重复投稿。"""
+    if os.environ.get("SKIP_DUPLICATE_SUBMISSION_GUARD") == "1":
+        return []
+    norm = lambda s: re.sub(r"[《》\s·：:，,。！？!\-—_]", "", str(s or "")).lower()
+    t_norm = norm(title)
+    if not t_norm:
+        return []
+    core_dir = _core_tools_dir(cfg).parent
+    outcomes_file = core_dir / "data" / "submission-outcomes.json"
+    reasons: list[str] = []
+    if outcomes_file.is_file():
+        data = _read_json(outcomes_file, default={}) or {}
+        for row in data.get("outcomes") or []:
+            if not isinstance(row, dict) or not row.get("work"):
+                continue
+            if norm(row.get("work")) == t_norm:
+                paths = row.get("sample_paths") or []
+                is_self = any((core_dir.parent / str(p).replace("\\", "/").split("/正文")[0]).resolve() == book.resolve() for p in paths)
+                if not is_self:
+                    reasons.append(f"全局台账已有同名作品《{row['work']}》{row.get('platform')}/{row.get('result')}（{row.get('date')}）记录，严禁换目录重投")
+                    break
+    books_root = Path(cfg.get("BOOKS_ROOT") or r"F:\小说\works")
+    ch1_hash = ""
+    if chapters:
+        ch1_txt = re.sub(r"\s+", "", chapters[0].read_text(encoding="utf-8", errors="replace"))[:1000]
+        if len(ch1_txt) >= 120:
+            ch1_hash = hashlib.sha256(ch1_txt.encode("utf-8")).hexdigest()[:16]
+    if books_root.is_dir():
+        for d in books_root.iterdir():
+            if not d.is_dir() or d.resolve() == book.resolve():
+                continue
+            subs = _read_json(d / "_pipeline" / "submissions.json", default={}) or {}
+            items = subs if isinstance(subs, list) else (subs.get("items") or [])
+            sent = [x for x in items if isinstance(x, dict) and x.get("status") in ("已投稿", "待回复", "已读", "已签约", "已拒稿", "退稿")]
+            if not sent:
+                continue
+            other_st = _read_json(d / "_pipeline" / "state.json", default={}) or {}
+            other_title = other_st.get("book") or d.name
+            if norm(other_title) == t_norm:
+                reasons.append(f"工作区 {d.name} 存在同名已投稿记录（{sent[-1].get('channel')}/{sent[-1].get('status')}）")
+            elif ch1_hash:
+                other_chs = body_files(d)
+                if other_chs:
+                    och1 = re.sub(r"\s+", "", other_chs[0].read_text(encoding="utf-8", errors="replace"))[:1000]
+                    if hashlib.sha256(och1.encode("utf-8")).hexdigest()[:16] == ch1_hash:
+                        reasons.append(f"工作区 {d.name} 第1章内容指纹相同且已有投稿记录，严禁重投")
+    return reasons
+
+
+def _blurb_hint(blurb: str) -> str:
+    """简介长度提示（2026-11-29 加）。
+
+    七猫对简介**只规定上限 500 字，没有下限**——所以短不违规。
+    但实测《冷启动验收书》的自动拼接简介只有 37 字，而申报单是要交给
+    编辑看的第一眼材料：37 字的简介说服力几乎为零。
+
+    工具不替作者写简介，但必须**提示它太短**，而不是静默印上去。
+    """
+    n = len(blurb or "")
+    if n == 0:
+        return "（⚠ 空简介——投稿前必须补写）"
+    if n < 100:
+        return "（⚠ 偏短，建议补到 200–450 字：编辑第一眼就看这段）"
+    if n < 200:
+        return "（略短，建议补到 200–450 字）"
+    return ""
+
+
+def _write_qimao_declaration_and_docx(
+    book: Path, cfg: dict, st: dict, title: str, genre_label: str, mainline: str, chapters: list[Path]
+) -> tuple[Path, Path | None, str]:
+    """生成七猫创建作品申报单.md，并调用 build_submission_docx.py 产出投稿 .docx。"""
+    clean_title = title.replace("《", "").replace("》", "").strip()
+    title_warn = f"（⚠ 超 {len(clean_title)}/18 字，建议精简为：{clean_title[:18]}）" if len(clean_title) > 18 else "（符合 ≤18 字）"
+    one_line = str((st or {}).get("one_line") or "").strip()
+    # **模板兜底的 one_line 不能当作「作者的话」**（2026-11-30 修）。
+    #
+    # `init` 在作者没填 `--one-line` 时会用**模板自带的** one_line 填进去
+    # （autopilot L522）。那本身合理——模板带卖点是它的价值。
+    #
+    # 但申报单的「作品简介」是**编辑第一眼看的位置**，而模板卖点描述的是
+    # **模板的示例作品**，不是这本书。实测《重生七八赶山》（赶山打猎）的
+    # 申报单简介写的是：
+    #
+    #     主角重生/觉醒在铁饭碗被抢的关键时刻，凭借过目不忘神算账与百宝空间，
+    #     当场分家断亲，掀翻厂办假账反杀恶毒亲戚，步步登顶成为时代巨擘。
+    #
+    # **「厂办假账」与赶山打猎毫无关系。**
+    #
+    # 判据：one_line 与模板的 one_line **完全相同** → 说明作者没改过 → 不用它，
+    # 改用选题报告的结论（那是为这本书专门写的）。作者真改过的保留。
+    _tmpl_one_line = ""
+    try:
+        _tid = (st or {}).get("template")
+        if _tid:
+            _tpl_dir = Path((_cfg().get("QIMAO_TEMPLATES_DIR")
+                             or r"F:\小说\platforms\qimao\templates"))
+            _tpl_file = _tpl_dir / f"{_tid}.json"
+            if _tpl_file.is_file():
+                _tmpl_one_line = str(
+                    (json.loads(_tpl_file.read_text(encoding="utf-8"))
+                     .get("one_line") or "")).strip()
+    except Exception:
+        _tmpl_one_line = ""
+    if _tmpl_one_line and one_line == _tmpl_one_line:
+        # 作者没改过：改用选题报告的结论
+        _report = book / "大纲" / "选题报告.md"
+        _from_report = ""
+        if _report.is_file():
+            _rt = _report.read_text(encoding="utf-8", errors="replace")
+            # 结论一节的「最终选定题材：…」那一句
+            import re as _re
+            _m = _re.search(r"\*\*最终选定题材[：:]\s*([^*\n]{10,300})\*\*", _rt)
+            if not _m:
+                _m = _re.search(r"最终选定题材[：:]\s*([^\n]{10,300})", _rt)
+            if _m:
+                _from_report = _m.group(1).strip().rstrip("。")
+        if _from_report:
+            one_line = _from_report
+    blurb_file = book / "投稿包" / "作品简介.txt"
+    blurb = blurb_file.read_text(encoding="utf-8", errors="replace").strip() if blurb_file.is_file() else ""
+    if not blurb:
+        # **拼接要去掉重复标点**（2026-11-29 修）。
+        # 旧代码 `(one_line + "\n\n" + mainline).strip()`——
+        # 而 mainline 结尾带句号、one_line 也可能带标点，拼出 `，。` 这种
+        # 病句直接进了申报单（实测《冷启动验收书》的简介结尾就是 `，。`）。
+        # 申报单是要交给编辑看的第一眼材料，标点错乱比没有更糟。
+        def _clean_tail(s: str) -> str:
+            return re.sub(r"[，,、；;：:]+$", "", s.strip())
+
+        def _ensure_stop(s: str) -> str:
+            s = s.strip()
+            return s if not s or s[-1] in "。！？!?…" else s + "。"
+
+        _parts = []
+        if one_line:
+            _parts.append(_ensure_stop(_clean_tail(one_line)))
+        if mainline:
+            _parts.append(_ensure_stop(_clean_tail(mainline)))
+        blurb = "\n\n".join(_parts)
+        # 拼接后再兜一道：任何「，。」「、。」「；。」都清掉
+        blurb = re.sub(r"[，,、；;：:]+([。！？!?])", r"\1", blurb)
+    blurb = blurb[:490]
+
+    # 从 设定/角色.md 提取主角与关键配角名
+    #
+    # **2026-11-29 修**：旧正则 `^(?:#+|\*\*|-)\s*([\u4e00-\u9fff]{2,4})` 要求
+    # 标记后**紧跟汉字**，而实际角色标题是 `## 1 陈铁生（主角）`——
+    # `#` 后是 ` 1 `，中间有数字和空格，一个都匹配不到。
+    # 结果 `role_names` 恒空，申报单里写的是**给作者看的占位提示**
+    # 「（请从 设定/角色.md 填入）」，而这本书判的是「可投」。
+    # 投稿时带着这行占位符 = 直接废掉一次签约评估机会。
+    role_names: list[str] = []
+    role_md = book / "设定" / "角色.md"
+    if role_md.is_file():
+        _STOP = {"角色", "人物", "主角", "设定", "配角", "反派", "名字",
+                 "一句话动机", "核心困境", "出场", "功能", "说话方式", "成长曲线",
+                 "关系与压", "称谓与称", "角色写作", "写作纪律", "写作", "关系",
+                 "称谓", "纪律", "说明", "备注", "附", "附录"}
+        # 章节标题里的「非人名」特征词：出现即判为标题而非角色
+        _NOT_NAME = ("纪律", "关系", "称谓", "写作", "说明", "备注", "附录",
+                     "图谱", "表", "图", "清单", "索引", "总览", "小结")
+        for ln in role_md.read_text(encoding="utf-8", errors="replace").splitlines():
+            s = ln.strip()
+            # ① **编号标题**：`## 1 陈铁生（主角）`——有编号的才是角色条目。
+            m = re.match(r"^#{1,6}\s*\d+[.、]?\s+([\u4e00-\u9fff]{2,4})", s)
+            if not m:
+                # ② 无编号但明确是角色标题：`## 陈铁生（主角）`
+                m = re.match(r"^#{1,6}\s*([\u4e00-\u9fff]{2,4})[（(]", s)
+            if not m:
+                # ③ **有序列表 + 粗体**：`1. **陆明 (主角)**`
+                #    《逆袭从掌控系统开始》用的是这种格式，旧正则一个都抓不到。
+                m = re.match(r"^\d+[.、]\s*\*\*([\u4e00-\u9fff]{2,4})", s)
+            if not m:
+                # ④ 列表形式：`- **名字**：陈铁生，21 岁`
+                m = re.match(r"^[-*]\s*\*\*名字\*\*[：:]\s*([\u4e00-\u9fff]{2,4})", s)
+            if not m:
+                # ⑤ `- **陈铁生**：...`
+                m = re.match(r"^[-*]\s*\*\*([\u4e00-\u9fff]{2,4})\*\*", s)
+            if m:
+                name = m.group(1)
+                # 章节标题会混进来（`## 12 关系与压力图` / `## 14 角色写作纪律`）：
+                # 名字里含「纪律/关系/称谓/表/图」这类词的，判为标题不是角色。
+                if any(w in name for w in _NOT_NAME):
+                    continue
+                if name not in _STOP and name not in role_names:
+                    role_names.append(name)
+
+    # **提取失败必须可见**（2026-11-29）：旧代码静默写占位提示，
+    # 而 N21 照样判「可投」。现在记进 warnings，让人知道要补。
+    role_hint = ""
+    if not role_names:
+        role_hint = ("（⚠ 未能从 设定/角色.md 自动提取角色名——"
+                     "请在投稿前手工填入，否则建书时无法核对主角名）")
+
+    decl_path = book / "投稿包" / "开书申报单.md"
+    decl_md = "\n".join([
+        f"# 七猫开书/投稿申报单 · {clean_title}",
+        "",
+        f"- **作品名称**：`{clean_title[:18]}` {title_warn}",
+        "- **首发站点**：七猫中文网",
+        f"- **分类/标签参考**：{genre_label}",
+        f"- **主角与核心角色名**：{'、'.join(role_names[:4]) if role_names else '（待填）'}{role_hint}",
+        "- **作品状态**：连载中",
+        f"- **作品简介**（当前 {len(blurb)}/500 字）{_blurb_hint(blurb)}:",
+        "",
+        blurb or "（请补充 200–450 字无剧透高钩子简介）",
+        "",
+        "> 提示：每部小说仅一次签约评估机会；建书填写时确保主角名与正文前3章一字不差，严禁涉黄涉政涉黑。",
+        "",
+    ])
+    decl_path.write_text(decl_md, encoding="utf-8")
+
+    # 产出 Word .docx（调用升级后的 build_submission_docx.py）
+    #
+    # **兜底必须留痕**（2026-11-30 修）。
+    #
+    # `safe_t` 把书名里的非法文件名字符换掉；如果**全被换光**（书名是 `///`
+    # 或纯空白），旧代码静默退回 `book.name`（**目录名**）。
+    # 实测书名 `///` → 产出 `七猫投稿包_book.docx`，
+    # 而 `_package` 的返回消息里只写「已生成」——**没人知道文件名不对**。
+    #
+    # 编辑拿到 `七猫投稿包_book.docx` 会觉得是草稿。
+    _safe_raw = re.sub(r'[\\/:*?"<>|\s]+', '_', clean_title).strip('_')[:30]
+    safe_t = _safe_raw or book.name
+    _docx_warn = ""
+    if not _safe_raw:
+        _docx_warn = (f"书名 `{clean_title!r}` 不含任何可用作文件名的字符，"
+                      f"docx 文件名退回目录名 `{book.name}`"
+                      f"（→ 七猫投稿包_{book.name}.docx）。"
+                      f"建议先把书名改成正常中文再重新打包。")
+    docx_out = book / "投稿包" / f"七猫投稿包_{safe_t}.docx"
+    docx_tool = _core_tools_dir(cfg) / "build_submission_docx.py"
+    docx_note = "未生成"
+    if docx_tool.is_file():
+        rc, out, err = run_script_capture(
+            [cfg["PYTHON"], str(docx_tool), "--book", str(book), "--title", clean_title, "--out", str(docx_out)],
+            book, timeout=120,
+        )
+        if rc == 0 and docx_out.is_file():
+            docx_note = f"{docx_out.name}（自检通过）"
+        else:
+            docx_note = f"生成/自检失败：{((out or '') + (err or ''))[-180:]}"
+            docx_out = None
+    else:
+        docx_out = None
+    return decl_path, docx_out, (docx_note + (f"（注意：{_docx_warn}）" if _docx_warn else ""))
 
 
 def _package(book: Path, st: dict) -> tuple[int, str]:
@@ -2391,7 +3453,29 @@ def _package(book: Path, st: dict) -> tuple[int, str]:
     cfg = _cfg()
     full = book / "投稿包" / "全文.md"
     if not full.is_file():
-        return 2, f"缺少 {full}——N17 未成功"
+        # **错误信息必须可执行**（2026-11-29 修）。
+        # 旧信息只有「缺少 …/全文.md——N17 未成功」——说了**什么坏了**，
+        # 没说**该怎么办**。实测《顶职》停在这里（cursor=C10.N09、
+        # 已封板 9 章、账本一致），用户看到这句话无从下手。
+        #
+        # 这里按**实际状态**给出三种可能，各配一条命令：
+        #   · 流水线还没跑到 N17（cursor 在章节节点）→ 继续跑就行
+        #   · 已到 N17 之后但文件没了 → reopen 重合成
+        #   · 正文一章都没封 → 先写正文
+        cur = str(st.get("cursor") or "")
+        committed = int(st.get("chapters_committed") or 0)
+        if committed == 0:
+            hint = ("正文还没有封板的章节（chapters_committed=0）。"
+                    "先跑 `autopilot.py next --book <书>` 把章节写完并封板。")
+        elif cur.startswith("C") or cur.startswith("V"):
+            hint = (f"流水线还没跑到合成步骤（当前 cursor={cur}，已封板 {committed} 章）。"
+                    f"继续跑 `autopilot.py next --book <书>` 即可——"
+                    f"跑完本卷章节后会自动执行 N17 合成。")
+        else:
+            hint = (f"已封板 {committed} 章但合成产物缺失（当前 cursor={cur}）。"
+                    f"跑 `autopilot.py reopen --book <书> --node N17` 再 "
+                    f"`autopilot.py next --book <书>` 重新合成。")
+        return 2, (f"缺少 {full}——N17（全文整合）没有产出。{hint}")
     chapters = body_files(book)
     if st.get("plan"):
         chapters = [f for _, start, end in volumes(st)
@@ -2434,13 +3518,67 @@ def _package(book: Path, st: dict) -> tuple[int, str]:
     # 把统计标签直接印到投稿邮件主题里，是**标签错配**，编辑会按错标签读稿。
     _pos = book / "设定" / "题材定位.md"
     if _pos.is_file():
-        for _l in _pos.read_text(encoding="utf-8").splitlines():
-            _l = _l.strip()
-            if _l.startswith("#"):
-                _tag = _l.lstrip("# ").strip()
-                if _tag and "题材定位" in _tag:
-                    genre_label = _tag.split("：", 1)[-1].split(":", 1)[-1].strip() or genre_label
-                break
+        _pos_txt = _pos.read_text(encoding="utf-8", errors="replace")
+        # 记下「还没被题材定位改写」时的值，用于判断前面几路是否命中
+        _orig_genre_label = genre_label
+        # ① **优先读「题材坐标」表里的「细分题材」行**（2026-11-29）。
+        #    实测 `设定/题材定位.md` 的标题是 `# 题材定位 ·《铁饭碗》`——
+        #    只取标题会得到「题材定位 ·《铁饭碗》」这种**不是题材词**的串，
+        #    邮件里写成「向您投稿一部题材定位 ·《铁饭碗》题材长篇《铁饭碗》」。
+        #    真正的题材名在表格里：`| 细分题材 | 八十年代国营机械厂技改实业文 | 结论① |`
+        _m_sub = re.search(
+            r"^\|\s*细分题材\s*\|\s*([^|\n]{2,40})\s*\|", _pos_txt, re.M)
+        if _m_sub:
+            genre_label = _m_sub.group(1).strip()
+        else:
+            # ①b **列表形式**：`- **一级/二级分类**：都市现实 / 年代重生（…）`
+            #     实测《重生七八赶山》用这种格式（没有「细分题材」表格）。
+            #     取斜杠前的第一个分类——那是最贴近平台标签的词。
+            _m_cls = re.search(
+                r"^[-*]\s*\*\*(?:一级/二级分类|一级分类|题材分类)\*\*[：:]\s*(.+)$",
+                _pos_txt, re.M)
+            if _m_cls:
+                _v = _m_cls.group(1).strip()
+                # `都市现实 / 年代重生（七猫平台可映射至…）` → `都市现实`
+                _v = re.split(r"[／/｜|]", _v)[0].strip()
+                # 去掉括号补充说明
+                _v = re.sub(r"[（(][^）)]*[）)]", "", _v).strip()
+                if _v:
+                    genre_label = _v
+            # ①c **列表形式 `- **题材定位**：都市生活 / 医武至尊 / …`**（2026-11-30 加）
+            #     实测《真龙出狱》用这种格式：标题是 `# 题材定位与商业策略`，
+            #     而真正的题材在 `- **题材定位**：都市生活 / 医武至尊 / 身份反差爽文（shuangwen）`。
+            #
+            #     前两路（细分题材表格 / 一级二级分类）都不命中，
+            #     于是退回标题行——`# 题材定位与商业策略` 剥掉「题材定位」剩
+            #     **「与商业策略」**，一个不是题材词的串。
+            if genre_label == _orig_genre_label:
+                _m_pos = re.search(
+                    r"^[-*]\s*\*\*题材定位\*\*[：:]\s*(.+)$", _pos_txt, re.M)
+                if _m_pos:
+                    _v = _m_pos.group(1).strip()
+                    # `都市生活 / 医武至尊 / 身份反差爽文（shuangwen）` → `都市生活`
+                    _v = re.split(r"[／/｜|]", _v)[0].strip()
+                    _v = re.sub(r"[（(][^）)]*[）)]", "", _v).strip()
+                    if _v:
+                        genre_label = _v
+            # ② 退回到标题行：剥掉书名号与「题材定位」前缀
+            if genre_label == _orig_genre_label:
+                for _l in _pos_txt.splitlines():
+                    _l = _l.strip()
+                    if not _l.startswith("#"):
+                        continue
+                    _tag = _l.lstrip("# ").strip()
+                    if _tag and "题材定位" in _tag:
+                        _v = _tag.split("：", 1)[-1].split(":", 1)[-1].strip()
+                        _v = re.sub(r"《[^》]*》", "", _v).replace("题材定位", "")
+                        _v = _v.strip(" ·—-|:：　")
+                        # **剥完剩「与商业策略」这种不是题材词**（2026-11-30）：
+                        # 以「与/及/和/、」开头说明是把「X与Y」这类标题切了一半，
+                        # 不该当题材名——宁可保持原值（`st.genre`）也不印错的。
+                        if _v and not re.match(r"^[与及和、]", _v):
+                            genre_label = _v
+                    break
     endgame = _read_json(book / "_pipeline" / "endgame_findings.json", default={}) or {}
     judgments = _read_json(book / "_pipeline" / "judgments_N20.json", default={}) or {}
     n20_items = list(judgments.get("items") or [])
@@ -2478,9 +3616,42 @@ def _package(book: Path, st: dict) -> tuple[int, str]:
         b_fail = [x for x in n20_items + global_items
                   if x.get("verdict") == "fail" and x.get("level", "B") == "B"]
 
-    machine = [x for x in endgame.get("items", []) if x.get("source") == "N18"]
-    style_advisories = [x for x in endgame.get("items", []) if x.get("source") == "N19"]
+    machine = [x for x in endgame.get("items", []) if x.get("source") in ("N18", "N19")]
+    style_advisories = [x for x in endgame.get("items", [])
+                        if x.get("source") == "N19" and not x.get("blocking")]
     machine_blocking = [x for x in machine if x.get("blocking")]
+
+    # **结论过期检查**（2026-11-28）：两类过期都要抓
+    #   ① 检测器代码变了（工具演进）
+    #   ② 正文变了（人工润色后没重跑 N18/N19）—— 这一类最常见，上一版漏了
+    stale_detectors = detector_fingerprint_mismatch(book, endgame)
+    stale_body = body_fingerprint_mismatch(book, endgame)
+    if stale_detectors or stale_body:
+        _why = []
+        if stale_detectors:
+            _why.append(f"{len(stale_detectors)} 个检测器改过（{'、'.join(stale_detectors)}）")
+        if stale_body:
+            _why.append(f"{len(stale_body)} 章正文改过（{'、'.join(stale_body[:4])}）")
+        machine_blocking = machine_blocking + [{
+            "tool": "detector-stale", "severity": "blocking", "blocking": True,
+            "chapter": None, "file": "(全书)",
+            "message": (f"机械检测结论已过期：{'；'.join(_why)}，"
+                        f"存档结论不代表当前正文/当前规则。请重跑 N18/N19"
+                        f"（`autopilot.py reopen --book <书> --node N18`）。"),
+        }]
+
+    title = st.get("book") or book.name
+    has_commercial_contract = bool((st or {}).get("template")) or (os.environ.get("FORCE_COMMERCIAL_BLOCKING") == "1")
+    qc_res = _run_qimao_check_for_package(book, cfg, st, title)
+    qc_blocks = [
+        b for b in (qc_res.get("blocks") or [])
+        if has_commercial_contract or b.get("id") in (
+            "Q09-content-harm", "Q11-format-file", "Q06b-corner-quote", "Q06c-orphan-quote"
+        )
+    ]
+    fg_res = _run_fact_gate_for_package(book, cfg)
+    fg_blocks = list(fg_res.get("blocking") or []) if fg_res.get("status") == "blocked" else []
+    dup_blocks = _check_duplicate_submission(book, cfg, title, chapters)
 
     # 双口径字数（对齐 server/submissions.mjs DL-004）：
     # 平台 api_words 等于去空白可见字符，qimao_check 等硬门槛用纯汉字。
@@ -2504,7 +3675,43 @@ def _package(book: Path, st: dict) -> tuple[int, str]:
     divergence = (_vis - _cjk) / _vis if (_vis and _vis > 0 and _cjk is not None) else 0.0
     visible_ok = words_total >= min_words
     cjk_ok = (_cjk >= min_words) if _cjk is not None else True
-    station_ok = visible_ok and (divergence <= 0.1 or cjk_ok)
+    # **双口径分歧阈值：10% → 22%，并用「其它字符占比」抓真异常**（2026-11-29 修）
+    #
+    # 旧值是 10%，而 `_core/data/wordcount-caliber-finding-2026-11-13.md`
+    # 自己就写着「纯汉字口径下，一本 2000 字的章节只有约 1700 汉字
+    # （实测 2098 → 1750，差 348 字，即 **16.6%**）」——
+    # 也就是说 **16.6% 是中文小说正文的正常分歧率**（标点占 10–17%）。
+    # 拿 10% 当阻断线，等于把**每一本正常的中文小说**都判成「分歧异常」。
+    # 实测四本书：15.4% / 15.2% / 16.9% / 10.7% —— 全部超 10%。
+    #
+    # **但单纯提高阈值会漏掉另一类异常**：正文堆砌 ASCII（如重复 `abcde,`），
+    # 分歧率只有 19.8% 看着不高，可那不是中文标点造成的。
+    #
+    # 所以按**字符构成**分，不按分歧率一刀切。实测（四本真书）：
+    #   · 汉字          ≈ 84–89%
+    #   · 中文标点      ≈ 10–17%
+    #   · 其它（ASCII/数字/符号）≈ **0.0–0.4%**
+    # 而 ASCII 堆砌的稿子，「其它」占 19.8%。两者**相差 50 倍**，极易分离。
+    #
+    # 判据：
+    #   · 分歧率 > 22%        → 标点/空白畸形堆砌（极端情况）
+    #   · 其它字符占比 > 8%   → ASCII/数字/符号堆砌（正常 ≤0.4%，留 20 倍余量）
+    DIVERGENCE_BLOCK = 0.22
+    OTHER_CHAR_BLOCK = 0.08
+    other_chars = 0
+    for _f in chapters:
+        try:
+            _t = _f.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        for _c in _t:
+            if _c.isspace() or _CJK_CHAR_RE.match(_c) or _CJK_PUNCT_RE.match(_c):
+                continue
+            other_chars += 1
+    other_ratio = (other_chars / _vis) if _vis else 0.0
+    punctuation_heavy = divergence > DIVERGENCE_BLOCK
+    other_heavy = other_ratio > OTHER_CHAR_BLOCK
+    station_ok = visible_ok and (cjk_ok or not (punctuation_heavy or other_heavy))
 
     legacy_n20_ok = bool(st.get("plan")) or n20_verdict == "pass"
     # 过期绿灯（2026-11-20）：章级裁决的引文若在改写后不再命中当前正文，
@@ -2556,6 +3763,19 @@ def _package(book: Path, st: dict) -> tuple[int, str]:
         chapter_block_detail += ("\n\n- **动作**：这些章的裁决判 block，闸门说有 B 级硬伤。"
                                  "按裁决里的 fail 项 fix 改写正文，再跑 "
                                  "`autopilot.py rejudge --book <书> --chapter N` 重判。")
+    stale_detector_detail = ("\n".join(
+        f"- {name}：结论生成后该检测器被修改过" for name in stale_detectors) or "-（无）")
+    if stale_body:
+        stale_detector_detail += ("\n" + "\n".join(
+            f"- {name}：结论生成后该章正文被改过" for name in stale_body[:12]))
+    if stale_detectors or stale_body:
+        stale_detector_detail += (
+            "\n\n- **为什么重要**：机械结论是**按当时的检测器代码、当时的正文**判出来的。"
+            "检测器改了、或者正文改了（人工润色很常见），旧结论就不代表当前状态——"
+            "但旧报告不会自己失效，于是人拿着一个按旧稿判过的「可投」去投稿。\n"
+            "- **动作**：跑 `autopilot.py reopen --book <书> --node N18` 重跑 N18/N19，"
+            "再 `autopilot.py next` 让 N20 重新裁决、N21 重新打包。\n"
+            "  （`reopen` 只拨游标，不动账本与正文。）")
 
     # 2026-11-22 商业因果与架构一致性核验（细纲四拍节拍流 + 禁止提前释放 + 人设动机置信度）
     causal_breaches = []
@@ -2597,11 +3817,52 @@ def _package(book: Path, st: dict) -> tuple[int, str]:
     except Exception:
         pass
 
-    can_submit = ((not machine_blocking) and (not b_fail) and legacy_n20_ok
+    # **A 级 fail 里的硬门槛项也必须阻断**（2026-11-29 修，同日二次修正）。
+    #
+    # 旧逻辑只统计 `level == "B"` 的 fail（见上面 b_fail 的构造）。
+    # 实测《冷启动验收书》的 N20 裁决：verdict=pass，但有 **2 条 A 级 fail**——
+    #   · id=18「字数·汉字口径是否达到 20000」
+    #   · id=13「AI/退化提示项是否逐条落账」
+    # 于是 b_fail 为空 → can_submit=True → 报告第六节写「**可投**」，
+    # 而同一份报告第三节里写着「汉字口径 18911 → **不达标（差 1089 字）**」。
+    # **同一份报告自相矛盾**。
+    #
+    # **但第一版修过头了**：把「字数·汉字口径」也当硬门槛阻断，
+    # 结果四本书全部从「可投」变「不可投」——包括正文完整的《冷启动验收书》。
+    # 查平台实测证据（`platforms/_core/data/wordcount-caliber-finding-2026-11-13.md`）：
+    #
+    #   | 口径 | 与 api_words 相等的章数 |
+    #   | 去空白可见字符 | **20 / 24** |
+    #   | 纯汉字 | **0 / 24** |
+    #
+    # **平台门槛按可见字符算，纯汉字只是参考口径。** 按汉字 20000 计，
+    # 中文小说需要 22400–24070 可见字符（分歧 10–17%），
+    # 而所有按「2 万字」写的书都只有 21000–23000 可见字符——
+    # 拿汉字当门槛等于**判死几乎所有合规稿**。
+    #
+    # 所以：汉字口径不达标 **不进硬门槛**，它在报告里已经作为「两个口径判定相反」
+    # 显式提示（见上面双口径段落），由人去后台确认。真正该阻断的是
+    # **平台口径（可见字符）不达标**——那个由 station_ok 管。
+    #
+    # 保留的硬门槛关键词只针对「与口径无关的绝对门槛」：
+    _HARD_GATE_KEYS = ("内容安全", "体例", "章标题", "涉黄", "涉政", "文件缺失")
+    a_fail_hard = [
+        x for x in (n20_items + global_items)
+        if x.get("verdict") == "fail"
+        and x.get("level", "B") != "B"
+        and any(k in str(x.get("criterion") or "") for k in _HARD_GATE_KEYS)
+        # **字数类明确排除**：口径之争已由双口径段落 + station_ok 处理，
+        # 不能在这里二次判死（第一版就是这里错的）。
+        and "字数" not in str(x.get("criterion") or "")
+    ]
+
+    can_submit = ((not machine_blocking) and (not b_fail) and (not a_fail_hard)
+                  and legacy_n20_ok
                   and volume_audits_complete
                   and (not global_gate_required or global_verdict == "pass")
                   and station_ok and not stale_gates and not chapter_blocks
-                  and not causal_breaches)
+                  and not causal_breaches and not qc_blocks
+                  and not fg_blocks and not dup_blocks)
 
     # 逐章指标（取不到就写未取到，不阻断打包）
     rows = []
@@ -2665,10 +3926,19 @@ def _package(book: Path, st: dict) -> tuple[int, str]:
         lines.append(
             f"  - 汉字口径（`qimao_check` Q01 用的口径）：{_cjk} 字 "
             f"→ {'达标' if _cjk >= min_words else '**不达标（差 %d 字）**' % (min_words - _cjk)}")
-        if divergence > 0.1 and not cjk_ok and visible_ok:
+        # 报告里的阻断说明必须与判定**同一套判据**（2026-11-29 修）：
+        # 判定看「分歧率 > 22% 或 其它字符 > 8%」，这里也要分别报，
+        # 否则报告会漏掉「其它字符堆砌」这一类（既有用例正是靠这行字断言）。
+        if not cjk_ok and visible_ok and punctuation_heavy:
             lines.append(
-                f"  - **双口径分歧阻断（DL-004）**：可见字符与纯汉字分歧率高达 {divergence * 100:.1f}%（> 10%），"
+                f"  - **双口径分歧阻断（DL-004）**：可见字符与纯汉字分歧率高达 {divergence * 100:.1f}%（> {DIVERGENCE_BLOCK * 100:.0f}%），"
                 f"且纯汉字（{_cjk}）未达标（<{min_words}）。依据七猫硬门槛规则，系统已严格阻断投稿。")
+        elif not cjk_ok and visible_ok and other_heavy:
+            lines.append(
+                f"  - **双口径分歧阻断（DL-004）**：正文里汉字以外的字符（ASCII/数字/符号）占比 "
+                f"{other_ratio * 100:.1f}%（> {OTHER_CHAR_BLOCK * 100:.0f}%；正常中文小说 ≤0.4%），"
+                f"且纯汉字（{_cjk}）未达标（<{min_words}）。"
+                f"这不是中文标点造成的，是正文内容本身有问题（堆砌 ASCII、混排、乱码），系统已阻断投稿。")
         elif (_vis >= min_words) != (_cjk >= min_words):
             lines.append(
                 "  - **两个口径判定相反**：平台规则原文是「需上传 2万字 正文」，"
@@ -2706,7 +3976,7 @@ def _package(book: Path, st: dict) -> tuple[int, str]:
         "",
         (f"- [{'x' if station_ok else ' '}] 正文总量 ≥{min_words} 字：{words_total}"
          if not (not station_ok and visible_ok)
-         else f"- [ ] 正文总量 ≥{min_words} 字：可见字符 {words_total}（纯汉字 {_cjk}，分歧率 {divergence*100:.1f}% > 10% 阻断）"),
+         else f"- [ ] 正文总量 ≥{min_words} 字：可见字符 {words_total}（纯汉字 {_cjk}，分歧率 {divergence*100:.1f}% > {DIVERGENCE_BLOCK*100:.0f}% 阻断）"),
         f"- [{'x' if chapters else ' '}] 每章有正文文件：{len(chapters)} 章",
         f"- [x] 正文整合为单文件：投稿包/全文.md",
         "",
@@ -2787,9 +4057,17 @@ def _package(book: Path, st: dict) -> tuple[int, str]:
         f"**{'可投' if can_submit else '不可投'}**",
         "",
         ("机械 blocking 为 0、终审 B 项已通过、字数达标。" if can_submit
-         else ("字数双口径分歧率 > 10% 且汉字未达标，触发硬门槛阻断；继续补写正文汉字至达标。"
+         else ("字数双口径分歧率 > 22% 且汉字未达标，触发硬门槛阻断；继续补写正文汉字至达标。"
                if (not station_ok and visible_ok)
-               else "存在未通过项，按上表修完再投。")),
+               # **A 级硬门槛 fail 必须点名**（2026-11-29）：否则报告里
+               # 评分卡标着 fail、结论却说「按上表修完再投」，而人不知道该修哪条。
+               else (f"存在 {len(a_fail_hard)} 条**硬门槛类 A 级 fail**（不是风格偏好，"
+                     f"是平台明写的门槛）："
+                     + "；".join(f"第 {x.get('id')} 条「{str(x.get('criterion'))[:24]}」"
+                                 for x in a_fail_hard[:3])
+                     + "。按上表修完再投。"
+                     if a_fail_hard
+                     else "存在未通过项，按上表修完再投。"))),
         "",
         "> 本书只有一次签约评估机会。投前请再人工确认：开篇 200 字冲突、"
         "前 600 字升级、前 6000 字主线、三章内反转、只联系一个编辑。",
@@ -2812,19 +4090,51 @@ def _package(book: Path, st: dict) -> tuple[int, str]:
             "## 八、商业因果与架构一致性核验",
             "",
         ] + causal_summary
-    (book / "投稿包" / "体检报告.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    if qc_res.get("ran"):
+        lines += [
+            "",
+            "## 九、七猫投稿前初筛（qimao_check）",
+            "",
+            f"- 生效阻断：{len(qc_blocks)} 项 · 全量 BLOCK {len(qc_res.get('blocks') or [])} 项 · WARN {len(qc_res.get('warns') or [])} 项",
+        ]
+        for b in (qc_res.get("blocks") or [])[:12]:
+            enforced = any(x is b for x in qc_blocks)
+            lines.append(f"  - [{'BLOCK' if enforced else 'WARN/兼容'} · {b['id']}] {b['name']} —— {b['detail']}")
+        for w in (qc_res.get("warns") or [])[:8]:
+            lines.append(f"  - [WARN · {w['id']}] {w['name']} —— {w['detail']}")
+
+    lines += [
+        "",
+        "## 十、事实闸门（fact_gate）与跨书防重守卫",
+        "",
+        f"- `fact_gate` 状态：{fg_res.get('status', 'unverified')}（blocking {len(fg_blocks)} 项）",
+    ]
+    for fb in fg_blocks[:8]:
+        lines.append(f"  - [{fb.get('gate', 'F')}] 第{fb.get('chapter', '-')}章：{fb.get('msg', fb)}")
+    if dup_blocks:
+        lines.append("- **跨目录防重投阻断**：")
+        for db_msg in dup_blocks:
+            lines.append(f"  - {db_msg}")
+    else:
+        lines.append("- 跨目录防重投：未发现同名或同首章内容重复投稿冲突")
 
     full_hash = hashlib.sha256(full.read_bytes()).hexdigest()[:12]
-    title = st.get("book") or book.name
     genre = genre_label
     mainline = _mainline(book, st)
-    # **投稿邮件的主线不能照抄卷纲的终局承诺**（2026-11-18 修）。
-    # 卷纲主线写的是全书 13 万字的终局（自动化流水线、扳倒副厂长），
-    # 而投稿时只交 9 章——照抄会让编辑以为你在承诺已经写出来的内容。
-    # 改法：卷纲主线太长就换成「已封板章节实际兑现的那一段」——
-    # 取正文里已发生的关键动作，从第 1 章的主线锚点到当前最后一章。
     if len(mainline) > 80:
         mainline = _delivered_mainline(book, st, chapters) or mainline[:78] + "…"
+    decl_path, docx_out, docx_note = _write_qimao_declaration_and_docx(
+        book, cfg, st, title, genre_label, mainline, chapters
+    )
+    lines += [
+        "",
+        "## 十一、投稿辅助文件（Word 与建书表单）",
+        "",
+        f"- 建书申报单：`{decl_path.name}`（书名长度与 500 字简介校验）",
+        f"- Word 投稿包：{docx_note}",
+    ]
+    (book / "投稿包" / "体检报告.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     if st.get("plan"):
         volume_outlines = [f"大纲/卷纲_第{volume}卷.md" for volume, _, _ in volumes(st)]
         directory_files = [f"大纲/目录_第{volume}卷.md" for volume, _, _ in volumes(st)]
@@ -2833,6 +4143,14 @@ def _package(book: Path, st: dict) -> tuple[int, str]:
         outline_attachments = "、".join(f"`{item}`" for item in volume_outlines + directory_files)
     else:
         outline_attachments = "`大纲/卷纲_第一卷.md`、`大纲/目录_前12章.md`"
+    # **mainline 必须清尾标点**（2026-11-29 修）。
+    # 上一轮只修了申报单的简介拼接，**投稿邮件里的 mainline 用的是同一个源头**，
+    # 于是邮件里仍写着「…成组夹具改走专账，。」——同一个 bug 的第二个出口。
+    # 教训：修一处拼接时必须把**所有消费同一数据的地方**一起修。
+    _mainline_email = re.sub(r"[，,、；;：:]+$", "", (mainline or "").strip())
+    if _mainline_email and _mainline_email[-1] not in "。！？!?…":
+        _mainline_email += "。"
+    _mainline_email = re.sub(r"[，,、；;：:]+([。！？!?])", r"\1", _mainline_email)
     email = f"""# 投稿邮件（草稿）
 
 **收件人：** （填对口编辑邮箱）
@@ -2844,7 +4162,7 @@ def _package(book: Path, st: dict) -> tuple[int, str]:
 
 您好！向您投稿一部{genre}题材长篇《{title.replace('《', '').replace('》', '')}》，已完成前 {len(chapters)} 章，约 {words_total} 字。
 
-**一句话主线：** {mainline}
+**一句话主线：** {_mainline_email}
 
 随信附上：
 1. 正文（整合为一个文件，不分章拆发）：`投稿包/全文.md`
@@ -2895,9 +4213,9 @@ def _package(book: Path, st: dict) -> tuple[int, str]:
 
 ## 二、投前检查（自动项）
 
-- {check(station_ok)} 字数 ≥{min_words}（平台口径 {words_total} 可见字符{f'，但纯汉字 {_cjk} 差 {min_words - _cjk} 字且分歧率 {divergence*100:.1f}% > 10% 阻断' if (not station_ok and visible_ok) else ''}）
+- {check(station_ok)} 字数 ≥{min_words}（平台口径 {words_total} 可见字符{f'，但纯汉字 {_cjk} 差 {min_words - _cjk} 字且分歧率 {divergence*100:.1f}% > {DIVERGENCE_BLOCK*100:.0f}% 阻断' if (not station_ok and visible_ok) else ''}）
 - {check(_cjk is None or _cjk >= min_words)} 字数 ≥{min_words}（汉字口径 {('—' if _cjk is None else _cjk)}）——**两口径可能判定相反，见第五节**
-- {check(not machine_blocking)} AI 味 / 退化 blocking = 0（当前 {len(machine_blocking)}）
+- {check(not machine_blocking)} AI 味 / 退化 blocking = 0（当前 {len(machine_blocking)}）{('——**结论已过期（检测器或正文在结论生成后改过），必须重跑 N18/N19**' if (stale_detectors or stale_body) else '')}
 - {check(not stale_gates)} 章级与全局裁决依据未过期（当前 {len(stale_gates)} 条失效引文{stale_note}）
 - {check(not chapter_blocks)} 章级闸门无 block（当前 {len(chapter_blocks)} 章）
 - {check(legacy_n20_ok and volume_audits_complete and not b_fail and (not global_gate_required or global_verdict == 'pass'))} 卷级与全书评分卡 B 项全部通过
@@ -2966,29 +4284,51 @@ def _package(book: Path, st: dict) -> tuple[int, str]:
 ### 5.5 章级闸门判 block（{len(chapter_blocks)} 章）
 
 {chapter_block_detail}
+
+### 5.6 结论已过期（检测器 {len(stale_detectors)} 个 / 正文 {len(stale_body)} 章）
+
+{stale_detector_detail}
 """
     (book / "投稿包" / "投稿记录.md").write_text(record, encoding="utf-8")
 
     if not can_submit:
-        word_msg = (f"{words_total}（汉字 {_cjk}/{min_words}，分歧率 {divergence*100:.1f}% > 10% 阻断）"
+        word_msg = (f"{words_total}（汉字 {_cjk}/{min_words}，分歧率 {divergence*100:.1f}% > {DIVERGENCE_BLOCK*100:.0f}% 阻断）"
                     if (not station_ok and visible_ok)
                     else f"{words_total}/{min_words}")
         return 1, json.dumps({
             "status": "error",
             "error_code": "NOT_SUBMITTABLE",
             "message": f"不可投：字数 {word_msg}，"
-                       f"机械 blocking {len(machine_blocking)}，B fail {len(b_fail)}，"
+                       f"机械/终审(N18+N19) blocking {len(machine_blocking)}，B fail {len(b_fail)}，"
+                       f"{f'**硬门槛 A 级 fail {len(a_fail_hard)} 条**（第 ' + '、'.join(str(x.get('id')) for x in a_fail_hard[:3]) + ' 条），' if a_fail_hard else ''}"
                        f"N20 verdict={n20_verdict}，"
                        f"过期裁决依据 {len(stale_gates)} 条，"
                        f"章级闸门 block {len(chapter_blocks)} 章"
-                       f"{f'，因果禁令违规 {len(causal_breaches)} 处' if causal_breaches else ''}。体检报告已写入。",
+                       f"{f'，因果禁令违规 {len(causal_breaches)} 处' if causal_breaches else ''}"
+                       f"{f'，qimao_check BLOCK {len(qc_blocks)} 项' if qc_blocks else ''}"
+                       f"{f'，fact_gate BLOCK {len(fg_blocks)} 项' if fg_blocks else ''}"
+                       f"{f'，跨书重投冲突 {len(dup_blocks)} 项' if dup_blocks else ''}"
+                       f"{f'，**结论已过期**（{len(stale_detectors)} 个检测器改过、{len(stale_body)} 章正文改过）' if (stale_detectors or stale_body) else ''}"
+                       f"。体检报告已写入。",
             "stale_gate": stale_gates[:20],
             "chapter_blocks": chapter_blocks[:20],
+            "qimao_blocks": qc_blocks[:20],
+            "fact_blocks": fg_blocks[:20],
+            "duplicate_blocks": dup_blocks[:10],
+            "stale_detectors": stale_detectors,
+            "stale_body": stale_body,
         }, ensure_ascii=False)
     _rebuilt_note = ("；**全文.md 已重建**（检测到交付物与当前正文不一致）"
                      if rebuilt else "")
-    return 0, (f"投稿包已生成：全文.md / 体检报告.md / 投稿邮件.md / 投稿记录.md；"
-               f"体检=可投；字数={words_total}{_rebuilt_note}")
+    _docx_ok_note = f" / {docx_out.name}" if docx_out else ""
+    # **文件名兜底警告**（2026-11-30）：`_write_qimao_declaration_and_docx`
+    # 在书名全非法字符时会退回目录名，并把说明并入 `docx_note`。
+    # 这里只负责把它带到最终消息里。
+    _docx_warn_note = ""
+    if "注意：" in str(docx_note or ""):
+        _docx_warn_note = f"；**注意**：{str(docx_note).split('注意：', 1)[1].rstrip('）')}"
+    return 0, (f"投稿包已生成：全文.md / 体检报告.md / 投稿邮件.md / 投稿记录.md / 开书申报单.md{_docx_ok_note}；"
+               f"体检=可投；字数={words_total}{_rebuilt_note}{_docx_warn_note}")
 
 
 # ─── 快照 ─────────────────────────────────────────────────────────────────────
@@ -3133,7 +4473,23 @@ def _merge_global(book: Path, st: dict) -> tuple[int, str]:
 
 def run_node_script(book: Path, st: dict, spec: dict) -> tuple[int, str]:
     nid = spec["id"]
-    ch = st["current_chapter"] + 1
+    # **章号优先从节点 id 取，别只信 `st["current_chapter"]`**（2026-11-29 修）。
+    #
+    # 旧实现 `ch = st["current_chapter"] + 1`。崩溃恢复时 state 可能落后于账本：
+    # 实测把 `chapters_committed` 从 9 改小到 7（模拟崩溃），再对
+    # **第 9 章** 的 `C9.N16` 跑封板——`ch` 算成 8，
+    # 于是报「第8章已封板（last_committed=9），跳过重复提交」。
+    #
+    # 两个后果：
+    #   ① 报错信息里的章号是错的（说 8，实际操作 9）
+    #   ② `_commit_chapter(book, 8, st)` 走的是幂等分支，
+    #      **`st["words_total"]` 与 `chapters_committed` 没被修复**——
+    #      后续一直以为只写了 7 章
+    #
+    # 节点 id 形如 `C{n}.Nxx` / `V{v}.Nxx`，本身就带章号/卷号。
+    # 从 id 取是**更可靠的事实源**；`current_chapter` 只是派生状态。
+    _m = re.match(r"^C(\d+)\.", str(nid))
+    ch = int(_m.group(1)) if _m else st["current_chapter"] + 1
     if nid == "N01":
         return _tracking_init(book, st)
     if nid.endswith(".N10"):

@@ -36,6 +36,8 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from _testkit import make_check
+FAILS, check = make_check()
 
 SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
@@ -44,13 +46,6 @@ from commands import _validate_judgment                            # noqa: E402
 from judgment_norm import (normalize_judgment, judgment_schema_hint,  # noqa: E402
                            _extract_quote_from_prose, _cjk_only)
 
-FAILS: list[str] = []
-
-
-def check(name: str, ok: bool, detail: str = "") -> None:
-    print(f"  {'PASS' if ok else 'FAIL'} [{name}]" + ("" if ok else f" —— {detail}"))
-    if not ok:
-        FAILS.append(name)
 
 
 # ─── 夹具：造一本最小可用的书 ────────────────────────────────────────────────

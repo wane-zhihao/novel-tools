@@ -98,13 +98,13 @@ test("N15 引用必须来自正文", () => withBook((ctx) => {
 test("N20 机械项允许 quote 为空但必须带 metric", () => withBook((ctx) => {
   const missingMetric = validate(ctx, "N20", {
     verdict: "pass",
-    items: [{ id: "5", level: "B", verdict: "pass", source: "正文/第001章_测试.md", quote: "" }],
+    items: [{ id: "LENGTH_OVER", level: "B", verdict: "pass", source: "正文/第001章_测试.md", quote: "" }],
   });
   assert.ok(missingMetric.some((item) => item.reason.includes("metric")));
   const ok = validate(ctx, "N20", {
     verdict: "pass",
     items: [{
-      id: "5", level: "B", verdict: "pass", source: "正文/第001章_测试.md", quote: "",
+      id: "LENGTH_OVER", level: "B", verdict: "pass", source: "正文/第001章_测试.md", quote: "",
       metric: { actual: 1, expected: 0 },
     }],
   });
