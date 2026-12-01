@@ -1,0 +1,135 @@
+{
+ "book": "边镇小吏",
+ "n_literary": 16,
+ "n_signed": 20,
+ "n_unsigned": 29,
+ "rows": [
+  {
+   "metric": "psych_tell_per_1000",
+   "literary": 2.027,
+   "signed": 11.3,
+   "unsigned": 5.433,
+   "book": 0.0,
+   "relation": "LITERARY_SIDE",
+   "book_position": "未签侧"
+  },
+  {
+   "metric": "simile_per_1000",
+   "literary": 29.684,
+   "signed": 5.861,
+   "unsigned": 23.483,
+   "book": 6.059,
+   "relation": "LITERARY_SIDE",
+   "book_position": "签约侧"
+  },
+  {
+   "metric": "action_beat_per_1000",
+   "literary": 52.807,
+   "signed": 90.466,
+   "unsigned": 107.637,
+   "book": 209.818,
+   "relation": "SIGNED_SIDE",
+   "book_position": "未签侧"
+  },
+  {
+   "metric": "abstract_per_1000",
+   "literary": 5.492,
+   "signed": 5.14,
+   "unsigned": 3.22,
+   "book": 0.859,
+   "relation": "SIGNED_SIDE",
+   "book_position": "未签侧"
+  },
+  {
+   "metric": "speech_tag_ratio",
+   "literary": 0.051,
+   "signed": 0.071,
+   "unsigned": 0.086,
+   "book": 0.038,
+   "relation": "SIGNED_SIDE",
+   "book_position": "签约侧"
+  },
+  {
+   "metric": "bare_speech_tag_ratio",
+   "literary": 0.0,
+   "signed": 0.0,
+   "unsigned": 0.0,
+   "book": 0.0,
+   "relation": "FLAT",
+   "book_position": "中间"
+  },
+  {
+   "metric": "dash_per_10k",
+   "literary": 10.218,
+   "signed": 1.665,
+   "unsigned": 11.227,
+   "book": 4.654,
+   "relation": "LITERARY_SIDE",
+   "book_position": "签约侧"
+  },
+  {
+   "metric": "de_very_adj_per_10k",
+   "literary": 1.36,
+   "signed": 0.0,
+   "unsigned": 0.573,
+   "book": 0.0,
+   "relation": "LITERARY_SIDE",
+   "book_position": "签约侧"
+  },
+  {
+   "metric": "sentence_len_sd",
+   "literary": 16.845,
+   "signed": 12.546,
+   "unsigned": 12.72,
+   "book": 7.81,
+   "relation": "FLAT",
+   "book_position": "签约侧"
+  },
+  {
+   "metric": "body_part_per_10k",
+   "literary": 0.0,
+   "signed": 3.513,
+   "unsigned": 4.967,
+   "book": 3.961,
+   "relation": "SIGNED_SIDE",
+   "book_position": "签约侧"
+  },
+  {
+   "metric": "dialog_pct",
+   "literary": 13.85,
+   "signed": 26.93,
+   "unsigned": 20.33,
+   "book": 37.83,
+   "relation": "LITERARY_SIDE",
+   "book_position": "签约侧"
+  },
+  {
+   "metric": "max_dialog_run",
+   "literary": 4.5,
+   "signed": 4.0,
+   "unsigned": 3,
+   "book": 5,
+   "relation": "SIGNED_SIDE",
+   "book_position": "签约侧"
+  },
+  {
+   "metric": "tag_rate",
+   "literary": 0.147,
+   "signed": 0.082,
+   "unsigned": 0.1,
+   "book": 0.046,
+   "relation": "FLAT",
+   "book_position": "签约侧"
+  },
+  {
+   "metric": "short_para_pct",
+   "literary": 6.5,
+   "signed": 16.15,
+   "unsigned": 14.7,
+   "book": 15.4,
+   "relation": "FLAT",
+   "book_position": "未签侧"
+  }
+ ],
+ "note": "文学参照组（鲁迅/老舍/郁达夫/萧红，公版）不是签约标签；它只用来判断「这一维上文学与网文的走向是否一致」。"
+}

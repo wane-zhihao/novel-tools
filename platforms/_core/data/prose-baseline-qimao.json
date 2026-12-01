@@ -1,0 +1,212 @@
+{
+ "corpus": {
+  "roots": [
+   "platforms/qimao/corpus/positive",
+   "platforms/qimao/corpus/positive_niandai"
+  ],
+  "rows": [
+   {
+    "chars": 6308,
+    "dialog_pct": 27.27,
+    "max_dialog_run": 5,
+    "tag_rate": 0.273,
+    "dialog_lines": 88,
+    "para_median": 14,
+    "para_max": 57,
+    "short_para_pct": 37.7,
+    "book": "吞天神体",
+    "files": 3
+   },
+   {
+    "chars": 6240,
+    "dialog_pct": 17.1,
+    "max_dialog_run": 12,
+    "tag_rate": 0.142,
+    "dialog_lines": 106,
+    "para_median": 15,
+    "para_max": 83,
+    "short_para_pct": 27.0,
+    "book": "桃花劫",
+    "files": 3
+   },
+   {
+    "chars": 5656,
+    "dialog_pct": 19.11,
+    "max_dialog_run": 6,
+    "tag_rate": 0.322,
+    "dialog_lines": 87,
+    "para_median": 14,
+    "para_max": 122,
+    "short_para_pct": 32.2,
+    "book": "步步登阶",
+    "files": 3
+   },
+   {
+    "chars": 5321,
+    "dialog_pct": 37.89,
+    "max_dialog_run": 10,
+    "tag_rate": 0.283,
+    "dialog_lines": 113,
+    "para_median": 19,
+    "para_max": 74,
+    "short_para_pct": 22.7,
+    "book": "盖世神医",
+    "files": 3
+   },
+   {
+    "chars": 5979,
+    "dialog_pct": 32.61,
+    "max_dialog_run": 3,
+    "tag_rate": 0.237,
+    "dialog_lines": 114,
+    "para_median": 17,
+    "para_max": 49,
+    "short_para_pct": 22.3,
+    "book": "警报！真龙出狱！",
+    "files": 3
+   },
+   {
+    "chars": 5824,
+    "dialog_pct": 32.43,
+    "max_dialog_run": 4,
+    "tag_rate": 0.125,
+    "dialog_lines": 88,
+    "para_median": 16,
+    "para_max": 66,
+    "short_para_pct": 24.8,
+    "book": "让你当个替身，你咋君临天下",
+    "files": 3
+   },
+   {
+    "chars": 6237,
+    "dialog_pct": 33.37,
+    "max_dialog_run": 3,
+    "tag_rate": 0.258,
+    "dialog_lines": 97,
+    "para_median": 18.5,
+    "para_max": 65,
+    "short_para_pct": 23.8,
+    "book": "逍遥四公子",
+    "files": 3
+   },
+   {
+    "chars": 8899,
+    "dialog_pct": 26.71,
+    "max_dialog_run": 8,
+    "tag_rate": 0.129,
+    "dialog_lines": 140,
+    "para_median": 21,
+    "para_max": 83,
+    "short_para_pct": 16.4,
+    "book": "鸿蒙霸体诀",
+    "files": 3
+   },
+   {
+    "chars": 5352,
+    "dialog_pct": 21.51,
+    "max_dialog_run": 3,
+    "tag_rate": 0.051,
+    "dialog_lines": 79,
+    "para_median": 24.0,
+    "para_max": 64,
+    "short_para_pct": 14.1,
+    "book": "七零美人空间在手，首长老公宠妻无度",
+    "files": 3
+   },
+   {
+    "chars": 9672,
+    "dialog_pct": 20.68,
+    "max_dialog_run": 4,
+    "tag_rate": 0.091,
+    "dialog_lines": 121,
+    "para_median": 18,
+    "para_max": 80,
+    "short_para_pct": 20.9,
+    "book": "七零闪婚不见面，带娃炸翻家属院",
+    "files": 3
+   },
+   {
+    "chars": 6878,
+    "dialog_pct": 18.65,
+    "max_dialog_run": 4,
+    "tag_rate": 0.17,
+    "dialog_lines": 88,
+    "para_median": 20,
+    "para_max": 55,
+    "short_para_pct": 15.8,
+    "book": "七零，易孕娇妻被绝嗣京少宠哭了",
+    "files": 3
+   },
+   {
+    "chars": 5920,
+    "dialog_pct": 24.65,
+    "max_dialog_run": 5,
+    "tag_rate": 0.107,
+    "dialog_lines": 75,
+    "para_median": 23.0,
+    "para_max": 63,
+    "short_para_pct": 21.0,
+    "book": "婚后分床睡，冷面军官他急了",
+    "files": 3
+   },
+   {
+    "chars": 5318,
+    "dialog_pct": 10.29,
+    "max_dialog_run": 2,
+    "tag_rate": 0.462,
+    "dialog_lines": 52,
+    "para_median": 22,
+    "para_max": 82,
+    "short_para_pct": 15.5,
+    "book": "小娇媳要随军，禁欲指挥官心慌慌",
+    "files": 3
+   },
+   {
+    "chars": 5653,
+    "dialog_pct": 20.27,
+    "max_dialog_run": 4,
+    "tag_rate": 0.029,
+    "dialog_lines": 70,
+    "para_median": 23,
+    "para_max": 68,
+    "short_para_pct": 13.2,
+    "book": "错嫁随军：新婚夜冷面军少沦陷了",
+    "files": 3
+   }
+  ],
+  "summary": {
+   "books": 14,
+   "dialog_pct": {
+    "min": 10.29,
+    "median": 23.08,
+    "max": 37.89
+   },
+   "max_dialog_run": {
+    "min": 2,
+    "median": 4.0,
+    "max": 12
+   },
+   "tag_rate": {
+    "min": 0.03,
+    "median": 0.16,
+    "max": 0.46
+   },
+   "para_median": {
+    "min": 14,
+    "median": 18.75,
+    "max": 24.0
+   },
+   "para_max": {
+    "min": 49,
+    "median": 67.0,
+    "max": 122
+   },
+   "short_para_pct": {
+    "min": 13.2,
+    "median": 21.65,
+    "max": 37.7
+   }
+  }
+ },
+ "note": "签约语料行文节奏基准（14 本七猫签约作品首 3 章）。只存语料侧，不存待测稿——待测稿会反复改写，写进来会让完整性基线天天漂。口径见 prose_metrics.py 顶部注释。"
+}

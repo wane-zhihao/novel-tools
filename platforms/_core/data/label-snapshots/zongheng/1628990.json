@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1628990",
+ "url": "https://book.zongheng.com/book/1628990.html",
+ "fetched": "2026-11-11",
+ "html_sha256": "c37d5302e04d50afa29607eb7cb3e0ebc3ff3b2a1864ba1a31eb0ea8d176a4df",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": false,
+  "status": "已完结",
+  "author": "冯魔",
+  "category": "历史",
+  "title": "12VB"
+ }
+}

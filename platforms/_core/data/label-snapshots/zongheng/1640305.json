@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1640305",
+ "url": "https://book.zongheng.com/book/1640305.html",
+ "fetched": "2026-11-11",
+ "html_sha256": "ef77e82b2e855c44f66d1ecb5089d0e1ce5ee5fcf1dfbdbae23f083bd91e2f64",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": false,
+  "status": "已完结",
+  "author": "碧升缘",
+  "category": "都市",
+  "title": "收据"
+ }
+}

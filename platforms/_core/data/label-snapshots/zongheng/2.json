@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "2",
+ "url": "https://book.zongheng.com/book/2.html",
+ "fetched": "2026-11-11",
+ "html_sha256": "a1fce4363854ff888cff4b8e7875d600c2682390412a8cf79b37d0b11148b0fa",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": true,
+  "status": "连载中",
+  "author": "b",
+  "category": "c",
+  "title": "X"
+ }
+}

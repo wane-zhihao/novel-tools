@@ -1,0 +1,97 @@
+{
+ "tool": "gate_c_layout_audit.py",
+ "n_books": 116,
+ "n_signed": 59,
+ "n_unsigned": 57,
+ "threshold": 0.283,
+ "very_long_min": 100,
+ "manuscript_flip": [
+  {
+   "book": "顶职",
+   "score_raw": 0.1731,
+   "score_canon": 0.3822,
+   "char_delta": 0,
+   "verdict_raw": "NOT_LIKE_SIGNED",
+   "verdict_canon": "LIKE_SIGNED",
+   "flipped": true
+  },
+  {
+   "book": "边镇小吏",
+   "score_raw": 0.0327,
+   "score_canon": 0.3956,
+   "char_delta": 0,
+   "verdict_raw": "NOT_LIKE_SIGNED",
+   "verdict_canon": "LIKE_SIGNED",
+   "flipped": true
+  }
+ ],
+ "calibration_flip_rate": 0.181,
+ "metrics": [
+  {
+   "metric": "very_long_ratio",
+   "layout": "引号边界归一",
+   "auc": 0.8684,
+   "auc_directed": 0.8684,
+   "tpr": 0.807,
+   "fpr": 0.136,
+   "fpr_upper95": 0.245,
+   "passed": true,
+   "direction": "neg_higher",
+   "threshold": 0.001
+  },
+  {
+   "metric": "turn_per_para",
+   "layout": "引号边界归一",
+   "auc": 0.5458,
+   "auc_directed": 0.5458,
+   "tpr": null,
+   "fpr": null,
+   "fpr_upper95": null,
+   "passed": false,
+   "direction": null,
+   "threshold": null
+  },
+  {
+   "metric": "very_long_ratio",
+   "layout": "一句一段归一",
+   "auc": 0.5852,
+   "auc_directed": 0.5852,
+   "tpr": null,
+   "fpr": null,
+   "fpr_upper95": null,
+   "passed": false,
+   "direction": null,
+   "threshold": null
+  },
+  {
+   "metric": "turn_per_para",
+   "layout": "一句一段归一",
+   "auc": 0.6536,
+   "auc_directed": 0.6536,
+   "tpr": 0.807,
+   "fpr": 0.644,
+   "fpr_upper95": 0.754,
+   "passed": false,
+   "direction": "neg_higher",
+   "threshold": 0.26
+  }
+ ],
+ "loo": [
+  {
+   "layout": "原样",
+   "signed_pass": 53,
+   "signed_total": 59,
+   "unsigned_kill": 42,
+   "unsigned_total": 57,
+   "accuracy": 0.819
+  },
+  {
+   "layout": "引号边界归一",
+   "signed_pass": 54,
+   "signed_total": 59,
+   "unsigned_kill": 41,
+   "unsigned_total": 57,
+   "accuracy": 0.819
+  }
+ ]
+}

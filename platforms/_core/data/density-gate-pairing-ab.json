@@ -1,0 +1,3993 @@
+{
+ "base": {
+  "date": "2026-11-11",
+  "n_books": 52,
+  "n_signed": 23,
+  "n_unsigned": 29,
+  "bounds": {
+   "dlg": [
+    0.103,
+    0.4536
+   ],
+   "emo_d": [
+    0.2752,
+    0.9632
+   ]
+  },
+  "bounds_method": "global extremes (min/max) of signed books",
+  "auc": {
+   "dlg": 0.4498,
+   "emo_d": 0.8786
+  },
+  "permutation": {
+   "dlg": {
+    "observed_diff": 0.0189,
+    "p": 0.6506746626686657,
+    "n_perm": 2000
+   },
+   "emo_d": {
+    "observed_diff": 0.2646,
+    "p": 0.0004997501249375312,
+    "n_perm": 2000
+   }
+  },
+  "fisher": {
+   "emo_d_threshold": {
+    "threshold": 0.4944,
+    "tpr": 0.7391,
+    "fpr": 0.0345,
+    "p": 1.3878485053102784e-07,
+    "note": "单阈值：emo_d ≥ 阈值 判「达标」。最强单指标（AUC 0.884）。"
+   },
+   "abnormal_group_vs_E": {
+    "p": 1.6215461358532284e-06,
+    "n_abnormal": 18,
+    "n_normal": 34,
+    "note": "异常组（A/B/C/D）vs E 组。**异常组几乎不可能签约，但 E 组也不保证能签**——闸门是排除法，不是通过法。"
+   }
+  },
+  "loo_book": {
+   "accuracy": 0.7307692307692307,
+   "group_table": {
+    "A": {
+     "n": 8,
+     "signed": 1
+    },
+    "B": {
+     "n": 6,
+     "signed": 1
+    },
+    "C": {
+     "n": 7,
+     "signed": 1
+    },
+    "D": {
+     "n": 0,
+     "signed": 0
+    },
+    "E": {
+     "n": 31,
+     "signed": 20
+    }
+   },
+   "total_abnormal": 21,
+   "signed_in_abnormal": 3,
+   "signed_judged": 23,
+   "unsigned_judged": 29,
+   "unsigned_flagged": 18,
+   "fp_rate": 0.1304,
+   "detection": 0.6207
+  },
+  "loo_genre": {
+   "per_genre": [
+    {
+     "genre": "历史",
+     "n_books": 11,
+     "n_abnormal": 7,
+     "signed_in_abnormal": 3,
+     "signed_judged": 4,
+     "unsigned_judged": 7,
+     "unsigned_flagged": 4,
+     "fp_rate": 0.75,
+     "detection": 0.5714
+    },
+    {
+     "genre": "奇闻异事",
+     "n_books": 2,
+     "n_abnormal": 2,
+     "signed_in_abnormal": 0,
+     "signed_judged": 0,
+     "unsigned_judged": 2,
+     "unsigned_flagged": 2,
+     "fp_rate": null,
+     "detection": 1.0
+    },
+    {
+     "genre": "武侠仙侠",
+     "n_books": 9,
+     "n_abnormal": 2,
+     "signed_in_abnormal": 0,
+     "signed_judged": 4,
+     "unsigned_judged": 5,
+     "unsigned_flagged": 2,
+     "fp_rate": 0.0,
+     "detection": 0.4
+    },
+    {
+     "genre": "游戏",
+     "n_books": 1,
+     "n_abnormal": 0,
+     "signed_in_abnormal": 0,
+     "signed_judged": 0,
+     "unsigned_judged": 1,
+     "unsigned_flagged": 0,
+     "fp_rate": null,
+     "detection": 0.0
+    },
+    {
+     "genre": "玄幻奇幻",
+     "n_books": 7,
+     "n_abnormal": 2,
+     "signed_in_abnormal": 0,
+     "signed_judged": 4,
+     "unsigned_judged": 3,
+     "unsigned_flagged": 2,
+     "fp_rate": 0.0,
+     "detection": 0.6667
+    },
+    {
+     "genre": "科幻",
+     "n_books": 2,
+     "n_abnormal": 1,
+     "signed_in_abnormal": 0,
+     "signed_judged": 0,
+     "unsigned_judged": 2,
+     "unsigned_flagged": 1,
+     "fp_rate": null,
+     "detection": 0.5
+    },
+    {
+     "genre": "都市",
+     "n_books": 20,
+     "n_abnormal": 8,
+     "signed_in_abnormal": 1,
+     "signed_judged": 11,
+     "unsigned_judged": 9,
+     "unsigned_flagged": 7,
+     "fp_rate": 0.0909,
+     "detection": 0.7778
+    }
+   ],
+   "total_abnormal": 22,
+   "signed_in_abnormal": 4,
+   "signed_judged": 23,
+   "unsigned_judged": 29,
+   "unsigned_flagged": 18,
+   "fp_rate": 0.1739,
+   "detection": 0.6207
+  },
+  "bounds_modes": {
+   "min_per_genre": 4,
+   "global": {
+    "n_judged": 52,
+    "n_skipped": 0,
+    "n_signed_judged": 23,
+    "n_unsigned_judged": 29,
+    "n_flagged": 21,
+    "n_flagged_signed": 3,
+    "n_flagged_unsigned": 18,
+    "fp_rate": 0.1304,
+    "precision": 0.8571,
+    "detection": 0.6207,
+    "per_book": [
+     {
+      "book": "东北修道三十年，世人敬我如敬神",
+      "genre": "都市",
+      "group": "B",
+      "label": 1
+     },
+     {
+      "book": "五行废灵根？我一灵石换一年修为",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "刚抽中SSS级天赋，你跟我说游戏停服",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "剑来",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "医武双绝，美女总裁赖上我！",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "医武双绝：下山捡个总裁当老婆",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "咱家世代从军，到你这成文圣了？",
+      "genre": "历史",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "大明：我，朱允炆，借国运召唤千古名将",
+      "genre": "历史",
+      "group": "C",
+      "label": 1
+     },
+     {
+      "book": "大道仙种",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "太清天机镜",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "布衣首辅",
+      "genre": "历史",
+      "group": "A",
+      "label": 1
+     },
+     {
+      "book": "徒儿你已无敌，下山找你未婚妻去吧",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "我医武双绝，美女总裁赖上我",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "我和软萌女友的恋爱日常",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "本公子只想躺平，虎爹何故造反啊？",
+      "genre": "历史",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "百岁修仙：我靠生命掠夺系统养羊长生！",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "穿成资本家少爷，掏空亿万家产去下乡",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "穿越贱籍奴仆，开局拿捏冷艳主母！",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "老实人逆袭2003",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "葬神墓",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "逆流年代：从1970开始种田养家",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "重生资本家少爷，搬空亿万家产做科研",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "重生：代娶丰腴美人，赶海打渔养娇妻",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "万身证道",
+      "genre": "武侠仙侠",
+      "group": "B",
+      "label": 0
+     },
+     {
+      "book": "三年隐忍全村跪求我原谅",
+      "genre": "都市",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "五圣归宗",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "元末：我携奇技建大汉",
+      "genre": "历史",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "古冢传奇",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "商战三十六局",
+      "genre": "都市",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "国货崛起：碾压海外财阀",
+      "genre": "都市",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "外卖员坏了规矩",
+      "genre": "都市",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "大秦帝尊：我嬴政镇守万古星河",
+      "genre": "历史",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "大秦：扶苏别死，我来当那个逆子",
+      "genre": "历史",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "天穹降临：开局满级的我只能横推",
+      "genre": "游戏",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "子贡救鲁",
+      "genre": "历史",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "寂城",
+      "genre": "都市",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "布衣天师历红尘",
+      "genre": "都市",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "归墟烬",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "方舟三号冒险",
+      "genre": "科幻",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "洪荒：开局替盘古收尸",
+      "genre": "历史",
+      "group": "B",
+      "label": 0
+     },
+     {
+      "book": "港城新秩序：非洲尊业",
+      "genre": "都市",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "灵葫助我成仙",
+      "genre": "武侠仙侠",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "烬海缘生：珍殇九万里",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "盐骨经",
+      "genre": "奇闻异事",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "碑生墓亡",
+      "genre": "都市",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "绝色升仙",
+      "genre": "玄幻奇幻",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "缝尸人",
+      "genre": "奇闻异事",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "脑端失忆症",
+      "genre": "科幻",
+      "group": "B",
+      "label": 0
+     },
+     {
+      "book": "薛福成传",
+      "genre": "历史",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "藏秦",
+      "genre": "历史",
+      "group": "B",
+      "label": 0
+     },
+     {
+      "book": "遮涛",
+      "genre": "玄幻奇幻",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "重回九零：我只想好好活着",
+      "genre": "都市",
+      "group": "B",
+      "label": 0
+     }
+    ]
+   },
+   "paired": {
+    "n_judged": 20,
+    "n_skipped": 32,
+    "n_signed_judged": 11,
+    "n_unsigned_judged": 9,
+    "n_flagged": 12,
+    "n_flagged_signed": 3,
+    "n_flagged_unsigned": 9,
+    "fp_rate": 0.2727,
+    "precision": 0.75,
+    "detection": 1.0,
+    "per_book": [
+     {
+      "book": "东北修道三十年，世人敬我如敬神",
+      "genre": "都市",
+      "group": "B",
+      "label": 1
+     },
+     {
+      "book": "五行废灵根？我一灵石换一年修为",
+      "group": null,
+      "reason": "同题材样本不足"
+     },
+     {
+      "book": "刚抽中SSS级天赋，你跟我说游戏停服",
+      "group": null,
+      "reason": "同题材样本不足"
+     },
+     {
+      "book": "剑来",
+      "group": null,
+      "reason": "同题材样本不足"
+     },
+     {
+      "book": "医武双绝，美女总裁赖上我！",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "医武双绝：下山捡个总裁当老婆",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "咱家世代从军，到你这成文圣了？",
+      "group": null,
+      "reason": "同题材样本不足"
+     },
+     {
+      "book": "大明：我，朱允炆，借国运召唤千古名将",
+      "group": null,
+      "reason": "同题材样本不足"
+     },
+     {
+      "book": "大道仙种",
+      "group": null,
+      "reason": "同题材样本不足"
+     },
+     {
+      "book": "太清天机镜",
+      "group": null,
+      "reason": "同题材样本不足"
+     },
+     {
+      "book": "布衣首辅",
+      "group": null,
+      "reason": "同题材样本不足"
+     },
+     {
+      "book": "徒儿你已无敌，下山找你未婚妻去吧",
+      "genre": "都市",
+      "group": "A",
+      "label": 1
+     },
+     {
+      "book": "我医武双绝，美女总裁赖上我",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "我和软萌女友的恋爱日常",
+      "genre": "都市",
+      "group": "C",
+      "label": 1
+     },
+     {
+      "book": "本公子只想躺平，虎爹何故造反啊？",
+      "group": null,
+      "reason": "同题材样本不足"
+     },
+     {
+      "book": "百岁修仙：我靠生命掠夺系统养羊长生！",
+      "group": null,
+      "reason": "同题材样本不足"
+     },
+     {
+      "book": "穿成资本家少爷，掏空亿万家产去下乡",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "穿越贱籍奴仆，开局拿捏冷艳主母！",
+      "group": null,
+      "reason": "同题材样本不足"
+     },
+     {
+      "book": "老实人逆袭2003",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "葬神墓",
+      "group": null,
+      "reason": "同题材样本不足"
+     },
+     {
+      "book": "逆流年代：从1970开始种田养家",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "重生资本家少爷，搬空亿万家产做科研",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "重生：代娶丰腴美人，赶海打渔养娇妻",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "万身证道",
+      "group": null,
+      "reason": "训练样本不足"
+     },
+     {
+      "book": "三年隐忍全村跪求我原谅",
+      "genre": "都市",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "五圣归宗",
+      "group": null,
+      "reason": "训练样本不足"
+     },
+     {
+      "book": "元末：我携奇技建大汉",
+      "group": null,
+      "reason": "训练样本不足"
+     },
+     {
+      "book": "古冢传奇",
+      "group": null,
+      "reason": "训练样本不足"
+     },
+     {
+      "book": "商战三十六局",
+      "genre": "都市",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "国货崛起：碾压海外财阀",
+      "genre": "都市",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "外卖员坏了规矩",
+      "genre": "都市",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "大秦帝尊：我嬴政镇守万古星河",
+      "group": null,
+      "reason": "训练样本不足"
+     },
+     {
+      "book": "大秦：扶苏别死，我来当那个逆子",
+      "group": null,
+      "reason": "训练样本不足"
+     },
+     {
+      "book": "天穹降临：开局满级的我只能横推",
+      "group": null,
+      "reason": "同题材样本不足"
+     },
+     {
+      "book": "子贡救鲁",
+      "group": null,
+      "reason": "训练样本不足"
+     },
+     {
+      "book": "寂城",
+      "genre": "都市",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "布衣天师历红尘",
+      "genre": "都市",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "归墟烬",
+      "group": null,
+      "reason": "训练样本不足"
+     },
+     {
+      "book": "方舟三号冒险",
+      "group": null,
+      "reason": "同题材样本不足"
+     },
+     {
+      "book": "洪荒：开局替盘古收尸",
+      "group": null,
+      "reason": "训练样本不足"
+     },
+     {
+      "book": "港城新秩序：非洲尊业",
+      "genre": "都市",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "灵葫助我成仙",
+      "group": null,
+      "reason": "训练样本不足"
+     },
+     {
+      "book": "烬海缘生：珍殇九万里",
+      "group": null,
+      "reason": "训练样本不足"
+     },
+     {
+      "book": "盐骨经",
+      "group": null,
+      "reason": "同题材样本不足"
+     },
+     {
+      "book": "碑生墓亡",
+      "genre": "都市",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "绝色升仙",
+      "group": null,
+      "reason": "训练样本不足"
+     },
+     {
+      "book": "缝尸人",
+      "group": null,
+      "reason": "同题材样本不足"
+     },
+     {
+      "book": "脑端失忆症",
+      "group": null,
+      "reason": "同题材样本不足"
+     },
+     {
+      "book": "薛福成传",
+      "group": null,
+      "reason": "训练样本不足"
+     },
+     {
+      "book": "藏秦",
+      "group": null,
+      "reason": "训练样本不足"
+     },
+     {
+      "book": "遮涛",
+      "group": null,
+      "reason": "训练样本不足"
+     },
+     {
+      "book": "重回九零：我只想好好活着",
+      "genre": "都市",
+      "group": "B",
+      "label": 0
+     }
+    ]
+   },
+   "paired_better": false,
+   "skipped_bias": {
+    "n_skipped": 32,
+    "skipped_signed": 12,
+    "skipped_unsigned": 20,
+    "skipped_genres": [
+     "历史",
+     "奇闻异事",
+     "武侠仙侠",
+     "游戏",
+     "玄幻奇幻",
+     "科幻"
+    ],
+    "n_common_judged": 20,
+    "common_signed": 11,
+    "skipped_sign_rate": 0.375,
+    "skipped_biased_against_unsigned": false
+   },
+   "common_subset": {
+    "global": {
+     "n_judged": 20,
+     "n_flagged": 8,
+     "fp_rate": 0.05,
+     "precision": 0.875
+    },
+    "paired": {
+     "n_judged": 20,
+     "n_flagged": 12,
+     "fp_rate": 0.15,
+     "precision": 0.75
+    }
+   },
+   "note": "同一协议下比较两种区间构造，无信息泄漏。配对区间天然更窄 → 误伤率会升高，所以必须同时看「异常组精度」与「检出力」才能判断优劣。配对口径在同题材签约样本不足时记为无判定，不退回全局。**共同判定子集**的比较才是 apples-to-apples——「skipped_bias」报告被跳过的书的签约占比，防止选择性偏差。"
+  },
+  "overfit_check": {
+   "rule": "留一题材的签约书误伤率 ≤ 逐本留一的误伤率 + 5 个百分点（误伤率 = 被判异常的签约书 / 被判定的签约书总数；不是「误伤数 / 异常数」——那算出来是精度）",
+   "power_caveat": "这条规则检验力有限：两种口径分母相同（都是被判定的全部签约书），配对 McNemar p≈0.5；随机打乱题材后本规则仍有约 82.6% 概率「通过」。它只能排除「明显更差」，不能证明「泛化良好」。",
+   "book_false_positive_rate": 0.1304,
+   "genre_false_positive_rate": 0.1739,
+   "book_false_positives": 3,
+   "genre_false_positives": 4,
+   "book_detection": 0.6207,
+   "genre_detection": 0.6207,
+   "passed": true
+  },
+  "group_table": {
+   "A": {
+    "n": 7,
+    "signed": 0,
+    "rate": 0.0
+   },
+   "B": {
+    "n": 5,
+    "signed": 0,
+    "rate": 0.0
+   },
+   "C": {
+    "n": 6,
+    "signed": 0,
+    "rate": 0.0
+   },
+   "E": {
+    "n": 34,
+    "signed": 23,
+    "rate": 0.6765
+   }
+  },
+  "group_table_out_of_sample": {
+   "groups": {
+    "A": {
+     "n": 8,
+     "signed": 1,
+     "rate": 0.125
+    },
+    "B": {
+     "n": 6,
+     "signed": 1,
+     "rate": 0.1667
+    },
+    "C": {
+     "n": 7,
+     "signed": 1,
+     "rate": 0.1429
+    },
+    "E": {
+     "n": 31,
+     "signed": 20,
+     "rate": 0.6452
+    }
+   },
+   "n_skipped": 0,
+   "note": "样本外分组：签约书用「不含它自己」的界判。A/B 组因此可以含签约书——表里的 0% 才有信息量。样本内的 A/B 0% 是按定义成立的，不能当证据。",
+   "fisher_abnormal_vs_E": {
+    "p": 0.0006935090514110518,
+    "n_abnormal": 21,
+    "n_normal": 31,
+    "signed_in_abnormal": 3,
+    "signed_in_normal": 20,
+    "note": "样本外分组算的 Fisher。比样本内的 p 弱三个数量级，但仍 << 0.05。真实证据强度以此为准。"
+   }
+  },
+  "per_book": [
+   {
+    "book": "东北修道三十年，世人敬我如敬神",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.103,
+    "emo_d": 0.5294,
+    "group": "E"
+   },
+   {
+    "book": "五行废灵根？我一灵石换一年修为",
+    "label": 1,
+    "genre": "玄幻奇幻",
+    "dlg": 0.1878,
+    "emo_d": 0.6622,
+    "group": "E"
+   },
+   {
+    "book": "刚抽中SSS级天赋，你跟我说游戏停服",
+    "label": 1,
+    "genre": "玄幻奇幻",
+    "dlg": 0.3054,
+    "emo_d": 0.5645,
+    "group": "E"
+   },
+   {
+    "book": "剑来",
+    "label": 1,
+    "genre": "武侠仙侠",
+    "dlg": 0.3272,
+    "emo_d": 0.3019,
+    "group": "E"
+   },
+   {
+    "book": "医武双绝，美女总裁赖上我！",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.3012,
+    "emo_d": 0.5733,
+    "group": "E"
+   },
+   {
+    "book": "医武双绝：下山捡个总裁当老婆",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.3934,
+    "emo_d": 0.7833,
+    "group": "E"
+   },
+   {
+    "book": "咱家世代从军，到你这成文圣了？",
+    "label": 1,
+    "genre": "历史",
+    "dlg": 0.443,
+    "emo_d": 0.4095,
+    "group": "E"
+   },
+   {
+    "book": "大明：我，朱允炆，借国运召唤千古名将",
+    "label": 1,
+    "genre": "历史",
+    "dlg": 0.3658,
+    "emo_d": 0.2752,
+    "group": "E"
+   },
+   {
+    "book": "大道仙种",
+    "label": 1,
+    "genre": "武侠仙侠",
+    "dlg": 0.2628,
+    "emo_d": 0.5648,
+    "group": "E"
+   },
+   {
+    "book": "太清天机镜",
+    "label": 1,
+    "genre": "武侠仙侠",
+    "dlg": 0.2311,
+    "emo_d": 0.2885,
+    "group": "E"
+   },
+   {
+    "book": "布衣首辅",
+    "label": 1,
+    "genre": "历史",
+    "dlg": 0.4536,
+    "emo_d": 0.6409,
+    "group": "E"
+   },
+   {
+    "book": "徒儿你已无敌，下山找你未婚妻去吧",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.4169,
+    "emo_d": 0.7832,
+    "group": "E"
+   },
+   {
+    "book": "我医武双绝，美女总裁赖上我",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.3831,
+    "emo_d": 0.9632,
+    "group": "E"
+   },
+   {
+    "book": "我和软萌女友的恋爱日常",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.3538,
+    "emo_d": 0.4348,
+    "group": "E"
+   },
+   {
+    "book": "本公子只想躺平，虎爹何故造反啊？",
+    "label": 1,
+    "genre": "历史",
+    "dlg": 0.3792,
+    "emo_d": 0.4222,
+    "group": "E"
+   },
+   {
+    "book": "百岁修仙：我靠生命掠夺系统养羊长生！",
+    "label": 1,
+    "genre": "武侠仙侠",
+    "dlg": 0.1789,
+    "emo_d": 0.5686,
+    "group": "E"
+   },
+   {
+    "book": "穿成资本家少爷，掏空亿万家产去下乡",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.3156,
+    "emo_d": 0.5775,
+    "group": "E"
+   },
+   {
+    "book": "穿越贱籍奴仆，开局拿捏冷艳主母！",
+    "label": 1,
+    "genre": "玄幻奇幻",
+    "dlg": 0.309,
+    "emo_d": 0.4944,
+    "group": "E"
+   },
+   {
+    "book": "老实人逆袭2003",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.3724,
+    "emo_d": 0.6067,
+    "group": "E"
+   },
+   {
+    "book": "葬神墓",
+    "label": 1,
+    "genre": "玄幻奇幻",
+    "dlg": 0.2766,
+    "emo_d": 0.6496,
+    "group": "E"
+   },
+   {
+    "book": "逆流年代：从1970开始种田养家",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.2595,
+    "emo_d": 0.6458,
+    "group": "E"
+   },
+   {
+    "book": "重生资本家少爷，搬空亿万家产做科研",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.3525,
+    "emo_d": 0.8023,
+    "group": "E"
+   },
+   {
+    "book": "重生：代娶丰腴美人，赶海打渔养娇妻",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.3717,
+    "emo_d": 0.554,
+    "group": "E"
+   },
+   {
+    "book": "万身证道",
+    "label": 0,
+    "genre": "武侠仙侠",
+    "dlg": 0.0296,
+    "emo_d": 0.1667,
+    "group": "B"
+   },
+   {
+    "book": "三年隐忍全村跪求我原谅",
+    "label": 0,
+    "genre": "都市",
+    "dlg": 0.4114,
+    "emo_d": 0.2308,
+    "group": "C"
+   },
+   {
+    "book": "五圣归宗",
+    "label": 0,
+    "genre": "武侠仙侠",
+    "dlg": 0.3488,
+    "emo_d": 0.419,
+    "group": "E"
+   },
+   {
+    "book": "元末：我携奇技建大汉",
+    "label": 0,
+    "genre": "历史",
+    "dlg": 0.3732,
+    "emo_d": 0.4528,
+    "group": "E"
+   },
+   {
+    "book": "古冢传奇",
+    "label": 0,
+    "genre": "武侠仙侠",
+    "dlg": 0.375,
+    "emo_d": 0.3526,
+    "group": "E"
+   },
+   {
+    "book": "商战三十六局",
+    "label": 0,
+    "genre": "都市",
+    "dlg": 0.7167,
+    "emo_d": 0.3162,
+    "group": "A"
+   },
+   {
+    "book": "国货崛起：碾压海外财阀",
+    "label": 0,
+    "genre": "都市",
+    "dlg": 0.2038,
+    "emo_d": 0.375,
+    "group": "E"
+   },
+   {
+    "book": "外卖员坏了规矩",
+    "label": 0,
+    "genre": "都市",
+    "dlg": 0.6019,
+    "emo_d": 0.3068,
+    "group": "A"
+   },
+   {
+    "book": "大秦帝尊：我嬴政镇守万古星河",
+    "label": 0,
+    "genre": "历史",
+    "dlg": 0.2612,
+    "emo_d": 0.7286,
+    "group": "E"
+   },
+   {
+    "book": "大秦：扶苏别死，我来当那个逆子",
+    "label": 0,
+    "genre": "历史",
+    "dlg": 0.433,
+    "emo_d": 0.2526,
+    "group": "C"
+   },
+   {
+    "book": "天穹降临：开局满级的我只能横推",
+    "label": 0,
+    "genre": "游戏",
+    "dlg": 0.3737,
+    "emo_d": 0.352,
+    "group": "E"
+   },
+   {
+    "book": "子贡救鲁",
+    "label": 0,
+    "genre": "历史",
+    "dlg": 0.4103,
+    "emo_d": 0.4688,
+    "group": "E"
+   },
+   {
+    "book": "寂城",
+    "label": 0,
+    "genre": "都市",
+    "dlg": 0.3014,
+    "emo_d": 0.1364,
+    "group": "C"
+   },
+   {
+    "book": "布衣天师历红尘",
+    "label": 0,
+    "genre": "都市",
+    "dlg": 0.314,
+    "emo_d": 0.3684,
+    "group": "E"
+   },
+   {
+    "book": "归墟烬",
+    "label": 0,
+    "genre": "玄幻奇幻",
+    "dlg": 0.196,
+    "emo_d": 0.4359,
+    "group": "E"
+   },
+   {
+    "book": "方舟三号冒险",
+    "label": 0,
+    "genre": "科幻",
+    "dlg": 0.393,
+    "emo_d": 0.3541,
+    "group": "E"
+   },
+   {
+    "book": "洪荒：开局替盘古收尸",
+    "label": 0,
+    "genre": "历史",
+    "dlg": 0.072,
+    "emo_d": 0.0556,
+    "group": "B"
+   },
+   {
+    "book": "港城新秩序：非洲尊业",
+    "label": 0,
+    "genre": "都市",
+    "dlg": 0.2661,
+    "emo_d": 0.2121,
+    "group": "C"
+   },
+   {
+    "book": "灵葫助我成仙",
+    "label": 0,
+    "genre": "武侠仙侠",
+    "dlg": 0.3125,
+    "emo_d": 0.25,
+    "group": "C"
+   },
+   {
+    "book": "烬海缘生：珍殇九万里",
+    "label": 0,
+    "genre": "武侠仙侠",
+    "dlg": 0.1716,
+    "emo_d": 0.4,
+    "group": "E"
+   },
+   {
+    "book": "盐骨经",
+    "label": 0,
+    "genre": "奇闻异事",
+    "dlg": 0.3735,
+    "emo_d": 0.0645,
+    "group": "C"
+   },
+   {
+    "book": "碑生墓亡",
+    "label": 0,
+    "genre": "都市",
+    "dlg": 0.6116,
+    "emo_d": 0.3649,
+    "group": "A"
+   },
+   {
+    "book": "绝色升仙",
+    "label": 0,
+    "genre": "玄幻奇幻",
+    "dlg": 0.5831,
+    "emo_d": 0.403,
+    "group": "A"
+   },
+   {
+    "book": "缝尸人",
+    "label": 0,
+    "genre": "奇闻异事",
+    "dlg": 0.5314,
+    "emo_d": 0.4194,
+    "group": "A"
+   },
+   {
+    "book": "脑端失忆症",
+    "label": 0,
+    "genre": "科幻",
+    "dlg": 0.0593,
+    "emo_d": 0.0,
+    "group": "B"
+   },
+   {
+    "book": "薛福成传",
+    "label": 0,
+    "genre": "历史",
+    "dlg": 0.4809,
+    "emo_d": 0.4286,
+    "group": "A"
+   },
+   {
+    "book": "藏秦",
+    "label": 0,
+    "genre": "历史",
+    "dlg": 0.0127,
+    "emo_d": 0.0,
+    "group": "B"
+   },
+   {
+    "book": "遮涛",
+    "label": 0,
+    "genre": "玄幻奇幻",
+    "dlg": 0.5047,
+    "emo_d": 0.2873,
+    "group": "A"
+   },
+   {
+    "book": "重回九零：我只想好好活着",
+    "label": 0,
+    "genre": "都市",
+    "dlg": 0.0837,
+    "emo_d": 0.2353,
+    "group": "B"
+   }
+  ],
+  "note": "配对检验 = 同框同题材的签约书 vs 未签书（不是同书前后）。两种留一口径都必须过：逐本留一（换一本书）与留一题材（换一批题材）。分位数区间在逐本留一里更准，但留一题材误伤翻倍，故不采用。"
+ },
+ "full": {
+  "date": "2026-11-11",
+  "n_books": 116,
+  "n_signed": 59,
+  "n_unsigned": 57,
+  "bounds": {
+   "dlg": [
+    0.103,
+    0.5944
+   ],
+   "emo_d": [
+    0.2752,
+    0.9632
+   ]
+  },
+  "bounds_method": "global extremes (min/max) of signed books",
+  "auc": {
+   "dlg": 0.4963,
+   "emo_d": 0.8372
+  },
+  "permutation": {
+   "dlg": {
+    "observed_diff": 0.0075,
+    "p": 0.7736131934032984,
+    "n_perm": 2000
+   },
+   "emo_d": {
+    "observed_diff": 0.227,
+    "p": 0.0004997501249375312,
+    "n_perm": 2000
+   }
+  },
+  "fisher": {
+   "emo_d_threshold": {
+    "threshold": 0.4574,
+    "tpr": 0.678,
+    "fpr": 0.1404,
+    "p": 4.519675807923993e-09,
+    "note": "单阈值：emo_d ≥ 阈值 判「达标」。最强单指标（AUC 0.884）。"
+   },
+   "abnormal_group_vs_E": {
+    "p": 9.908475699044338e-10,
+    "n_abnormal": 29,
+    "n_normal": 87,
+    "note": "异常组（A/B/C/D）vs E 组。**异常组几乎不可能签约，但 E 组也不保证能签**——闸门是排除法，不是通过法。"
+   }
+  },
+  "loo_book": {
+   "accuracy": 0.7155172413793104,
+   "group_table": {
+    "A": {
+     "n": 7,
+     "signed": 1
+    },
+    "B": {
+     "n": 7,
+     "signed": 1
+    },
+    "C": {
+     "n": 18,
+     "signed": 2
+    },
+    "D": {
+     "n": 0,
+     "signed": 0
+    },
+    "E": {
+     "n": 84,
+     "signed": 55
+    }
+   },
+   "total_abnormal": 32,
+   "signed_in_abnormal": 4,
+   "signed_judged": 59,
+   "unsigned_judged": 57,
+   "unsigned_flagged": 28,
+   "fp_rate": 0.0678,
+   "detection": 0.4912
+  },
+  "loo_genre": {
+   "per_genre": [
+    {
+     "genre": "历史",
+     "n_books": 29,
+     "n_abnormal": 10,
+     "signed_in_abnormal": 3,
+     "signed_judged": 14,
+     "unsigned_judged": 15,
+     "unsigned_flagged": 7,
+     "fp_rate": 0.2143,
+     "detection": 0.4667
+    },
+    {
+     "genre": "奇闻异事",
+     "n_books": 2,
+     "n_abnormal": 1,
+     "signed_in_abnormal": 0,
+     "signed_judged": 0,
+     "unsigned_judged": 2,
+     "unsigned_flagged": 1,
+     "fp_rate": null,
+     "detection": 0.5
+    },
+    {
+     "genre": "武侠仙侠",
+     "n_books": 25,
+     "n_abnormal": 6,
+     "signed_in_abnormal": 0,
+     "signed_judged": 12,
+     "unsigned_judged": 13,
+     "unsigned_flagged": 6,
+     "fp_rate": 0.0,
+     "detection": 0.4615
+    },
+    {
+     "genre": "游戏",
+     "n_books": 1,
+     "n_abnormal": 0,
+     "signed_in_abnormal": 0,
+     "signed_judged": 0,
+     "unsigned_judged": 1,
+     "unsigned_flagged": 0,
+     "fp_rate": null,
+     "detection": 0.0
+    },
+    {
+     "genre": "玄幻奇幻",
+     "n_books": 21,
+     "n_abnormal": 2,
+     "signed_in_abnormal": 0,
+     "signed_judged": 12,
+     "unsigned_judged": 9,
+     "unsigned_flagged": 2,
+     "fp_rate": 0.0,
+     "detection": 0.2222
+    },
+    {
+     "genre": "科幻",
+     "n_books": 2,
+     "n_abnormal": 1,
+     "signed_in_abnormal": 0,
+     "signed_judged": 0,
+     "unsigned_judged": 2,
+     "unsigned_flagged": 1,
+     "fp_rate": null,
+     "detection": 0.5
+    },
+    {
+     "genre": "都市",
+     "n_books": 36,
+     "n_abnormal": 14,
+     "signed_in_abnormal": 3,
+     "signed_judged": 21,
+     "unsigned_judged": 15,
+     "unsigned_flagged": 11,
+     "fp_rate": 0.1429,
+     "detection": 0.7333
+    }
+   ],
+   "total_abnormal": 34,
+   "signed_in_abnormal": 6,
+   "signed_judged": 59,
+   "unsigned_judged": 57,
+   "unsigned_flagged": 28,
+   "fp_rate": 0.1017,
+   "detection": 0.4912
+  },
+  "bounds_modes": {
+   "min_per_genre": 4,
+   "global": {
+    "n_judged": 116,
+    "n_skipped": 0,
+    "n_signed_judged": 59,
+    "n_unsigned_judged": 57,
+    "n_flagged": 32,
+    "n_flagged_signed": 4,
+    "n_flagged_unsigned": 28,
+    "fp_rate": 0.0678,
+    "precision": 0.875,
+    "detection": 0.4912,
+    "per_book": [
+     {
+      "book": "一键升级，我靠加点成为无敌剑仙",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "万世独尊",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "不当官人当中医，美女总裁赖上我",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "东北修道三十年，世人敬我如敬神",
+      "genre": "都市",
+      "group": "B",
+      "label": 1
+     },
+     {
+      "book": "乱世第一寨主，从穿越成新郎官开始",
+      "genre": "历史",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "五行废灵根？我一灵石换一年修为",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "从赘婿到大夏国师",
+      "genre": "历史",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "修仙：篡改他人过往，兄弟咱是自己人啊",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "凡人修仙：从提纯万物开始",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "刚抽中SSS级天赋，你跟我说游戏停服",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "剑来",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "医武双绝，美女总裁赖上我！",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "医武双绝：下山捡个总裁当老婆",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "咱家世代从军，到你这成文圣了？",
+      "genre": "历史",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "大周第一纨绔：我娶妻就能变强！",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "大明：我，朱允炆，借国运召唤千古名将",
+      "genre": "历史",
+      "group": "C",
+      "label": 1
+     },
+     {
+      "book": "大道仙种",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "太清天机镜",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "妖魔乱世：从伺鬼法开始左道成仙",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "官海浮沉：从选调生到权势之巅",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "寒门大首辅",
+      "genre": "历史",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "布衣首辅",
+      "genre": "历史",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "师叔，你的法宝太不正经了",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "开局丹田被废，我靠炼丹杀疯了",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "开局捡到姐姐闺蜜，她竟是病娇女教授",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "开局释放罪女，她们反手把我推上王位",
+      "genre": "历史",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "徒儿你已无敌，下山找你未婚妻去吧",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "我一小司机，美女总裁急哭了",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "我医武双绝，美女总裁赖上我",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "我和软萌女友的恋爱日常",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "我有一座随身农场",
+      "genre": "都市",
+      "group": "C",
+      "label": 1
+     },
+     {
+      "book": "我的极品大保安",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "拳镇山河，武炼成神",
+      "genre": "历史",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "捕天图录",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "斗罗V：开局上交系统，全宗为我抢亲",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "无敌刽子手，开局签到十年功力",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "景朝：我是大魔神，我摊牌了",
+      "genre": "历史",
+      "group": "A",
+      "label": 1
+     },
+     {
+      "book": "本公子只想躺平，虎爹何故造反啊？",
+      "genre": "历史",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "极阳玄尊",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "满门武夫大字不识，逼我成状元",
+      "genre": "历史",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "百岁修仙：我靠生命掠夺系统养羊长生！",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "百岁携葫入仙门，薄情仙妻悔疯了",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "穿成乱世龟公，率八大花魁成就霸业！",
+      "genre": "历史",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "穿成妖女灵奴？我反手上交修真界",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "穿成资本家少爷，掏空亿万家产去下乡",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "穿越贱籍奴仆，开局拿捏冷艳主母！",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "网恋清冷校花？阿姨你别冲动！",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "老人修仙传，从助师姐修炼开始！",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "老实人逆袭2003",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "葬神墓",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "让你当世子替身，你咋成天下共主了",
+      "genre": "历史",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "轮回修仙：从洞房冲喜到万业仙帝",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "边塞狂徒",
+      "genre": "历史",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "逆流年代：从1970开始种田养家",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "重回1973：赶山打猎养娇妻",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "重生1980：空间在手天下我有",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "重生九七：小姨子代嫁，我赶海暴富",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "重生资本家少爷，搬空亿万家产做科研",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "重生：代娶丰腴美人，赶海打渔养娇妻",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "12VB",
+      "genre": "历史",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "万界仙缘录",
+      "genre": "玄幻奇幻",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "万身证道",
+      "genre": "武侠仙侠",
+      "group": "B",
+      "label": 0
+     },
+     {
+      "book": "三年隐忍全村跪求我原谅",
+      "genre": "都市",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "九劫归元",
+      "genre": "武侠仙侠",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "五圣归宗",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "仙路：海香",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "傀儡戏之采花大盗",
+      "genre": "武侠仙侠",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "元末：我携奇技建大汉",
+      "genre": "历史",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "午后食铺：一碗热食解心结",
+      "genre": "都市",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "双极破苍穹",
+      "genre": "玄幻奇幻",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "古冢传奇",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "商战三十六局",
+      "genre": "都市",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "国货崛起：碾压海外财阀",
+      "genre": "都市",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "外卖员坏了规矩",
+      "genre": "都市",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "大秦帝尊：我嬴政镇守万古星河",
+      "genre": "历史",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "大秦：扶苏别死，我来当那个逆子",
+      "genre": "历史",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "天穹降临：开局满级的我只能横推",
+      "genre": "游戏",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "子贡救鲁",
+      "genre": "历史",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "寂城",
+      "genre": "都市",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "布衣天师历红尘",
+      "genre": "都市",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "帝轮：我的前世是雍正",
+      "genre": "历史",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "开局撞破女神劈腿，我转身日入十万",
+      "genre": "都市",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "异相禁区",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "归墟烬",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "悟空尘世游",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "我在诡异世界肝熟练度",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "我明明很弱，怎么又给怪秒了",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "我的五朝兵涯",
+      "genre": "历史",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "收据",
+      "genre": "都市",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "方舟三号冒险",
+      "genre": "科幻",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "明朝的东林天下",
+      "genre": "历史",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "明末：我的基地通万界",
+      "genre": "历史",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "木生于野",
+      "genre": "武侠仙侠",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "洪荒：开局替盘古收尸",
+      "genre": "历史",
+      "group": "B",
+      "label": 0
+     },
+     {
+      "book": "港城新秩序：非洲尊业",
+      "genre": "都市",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "灵葫助我成仙",
+      "genre": "武侠仙侠",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "烬海缘生：珍殇九万里",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "焚日凌霄",
+      "genre": "武侠仙侠",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "盐骨经",
+      "genre": "奇闻异事",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "看透江湖虚伪后我杀伐无敌",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "碑生墓亡",
+      "genre": "都市",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "穿越地狱成黑无常",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "第一谋士",
+      "genre": "历史",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "绝色升仙",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "缝尸人",
+      "genre": "奇闻异事",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "脑端失忆症",
+      "genre": "科幻",
+      "group": "B",
+      "label": 0
+     },
+     {
+      "book": "腊月桃李四月梅",
+      "genre": "都市",
+      "group": "B",
+      "label": 0
+     },
+     {
+      "book": "蓝星作曲家：藏着地球万首歌",
+      "genre": "都市",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "薛福成传",
+      "genre": "历史",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "藏秦",
+      "genre": "历史",
+      "group": "B",
+      "label": 0
+     },
+     {
+      "book": "规则怪谈，带系统的主角",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "说好种地养老，你让国家抢着收编？",
+      "genre": "都市",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "遮涛",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "重回九零：我只想好好活着",
+      "genre": "都市",
+      "group": "B",
+      "label": 0
+     },
+     {
+      "book": "重生武大郎，这生不喝砒霜",
+      "genre": "历史",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "钱塘苟安录",
+      "genre": "历史",
+      "group": "E",
+      "label": 0
+     }
+    ]
+   },
+   "paired": {
+    "n_judged": 111,
+    "n_skipped": 5,
+    "n_signed_judged": 59,
+    "n_unsigned_judged": 52,
+    "n_flagged": 46,
+    "n_flagged_signed": 12,
+    "n_flagged_unsigned": 34,
+    "fp_rate": 0.2034,
+    "precision": 0.7391,
+    "detection": 0.6538,
+    "per_book": [
+     {
+      "book": "一键升级，我靠加点成为无敌剑仙",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "万世独尊",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "不当官人当中医，美女总裁赖上我",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "东北修道三十年，世人敬我如敬神",
+      "genre": "都市",
+      "group": "B",
+      "label": 1
+     },
+     {
+      "book": "乱世第一寨主，从穿越成新郎官开始",
+      "genre": "历史",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "五行废灵根？我一灵石换一年修为",
+      "genre": "玄幻奇幻",
+      "group": "B",
+      "label": 1
+     },
+     {
+      "book": "从赘婿到大夏国师",
+      "genre": "历史",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "修仙：篡改他人过往，兄弟咱是自己人啊",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "凡人修仙：从提纯万物开始",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "刚抽中SSS级天赋，你跟我说游戏停服",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "剑来",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "医武双绝，美女总裁赖上我！",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "医武双绝：下山捡个总裁当老婆",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "咱家世代从军，到你这成文圣了？",
+      "genre": "历史",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "大周第一纨绔：我娶妻就能变强！",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "大明：我，朱允炆，借国运召唤千古名将",
+      "genre": "历史",
+      "group": "C",
+      "label": 1
+     },
+     {
+      "book": "大道仙种",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "太清天机镜",
+      "genre": "武侠仙侠",
+      "group": "C",
+      "label": 1
+     },
+     {
+      "book": "妖魔乱世：从伺鬼法开始左道成仙",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "官海浮沉：从选调生到权势之巅",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "寒门大首辅",
+      "genre": "历史",
+      "group": "B",
+      "label": 1
+     },
+     {
+      "book": "布衣首辅",
+      "genre": "历史",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "师叔，你的法宝太不正经了",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "开局丹田被废，我靠炼丹杀疯了",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "开局捡到姐姐闺蜜，她竟是病娇女教授",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "开局释放罪女，她们反手把我推上王位",
+      "genre": "历史",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "徒儿你已无敌，下山找你未婚妻去吧",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "我一小司机，美女总裁急哭了",
+      "genre": "都市",
+      "group": "A",
+      "label": 1
+     },
+     {
+      "book": "我医武双绝，美女总裁赖上我",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "我和软萌女友的恋爱日常",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "我有一座随身农场",
+      "genre": "都市",
+      "group": "C",
+      "label": 1
+     },
+     {
+      "book": "我的极品大保安",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "拳镇山河，武炼成神",
+      "genre": "历史",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "捕天图录",
+      "genre": "玄幻奇幻",
+      "group": "A",
+      "label": 1
+     },
+     {
+      "book": "斗罗V：开局上交系统，全宗为我抢亲",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "无敌刽子手，开局签到十年功力",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "景朝：我是大魔神，我摊牌了",
+      "genre": "历史",
+      "group": "A",
+      "label": 1
+     },
+     {
+      "book": "本公子只想躺平，虎爹何故造反啊？",
+      "genre": "历史",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "极阳玄尊",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "满门武夫大字不识，逼我成状元",
+      "genre": "历史",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "百岁修仙：我靠生命掠夺系统养羊长生！",
+      "genre": "武侠仙侠",
+      "group": "B",
+      "label": 1
+     },
+     {
+      "book": "百岁携葫入仙门，薄情仙妻悔疯了",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "穿成乱世龟公，率八大花魁成就霸业！",
+      "genre": "历史",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "穿成妖女灵奴？我反手上交修真界",
+      "genre": "武侠仙侠",
+      "group": "A",
+      "label": 1
+     },
+     {
+      "book": "穿成资本家少爷，掏空亿万家产去下乡",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "穿越贱籍奴仆，开局拿捏冷艳主母！",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "网恋清冷校花？阿姨你别冲动！",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "老人修仙传，从助师姐修炼开始！",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "老实人逆袭2003",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "葬神墓",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "让你当世子替身，你咋成天下共主了",
+      "genre": "历史",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "轮回修仙：从洞房冲喜到万业仙帝",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "边塞狂徒",
+      "genre": "历史",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "逆流年代：从1970开始种田养家",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "重回1973：赶山打猎养娇妻",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "重生1980：空间在手天下我有",
+      "genre": "都市",
+      "group": "C",
+      "label": 1
+     },
+     {
+      "book": "重生九七：小姨子代嫁，我赶海暴富",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "重生资本家少爷，搬空亿万家产做科研",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "重生：代娶丰腴美人，赶海打渔养娇妻",
+      "genre": "都市",
+      "group": "E",
+      "label": 1
+     },
+     {
+      "book": "12VB",
+      "genre": "历史",
+      "group": "B",
+      "label": 0
+     },
+     {
+      "book": "万界仙缘录",
+      "genre": "玄幻奇幻",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "万身证道",
+      "genre": "武侠仙侠",
+      "group": "B",
+      "label": 0
+     },
+     {
+      "book": "三年隐忍全村跪求我原谅",
+      "genre": "都市",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "九劫归元",
+      "genre": "武侠仙侠",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "五圣归宗",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "仙路：海香",
+      "genre": "玄幻奇幻",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "傀儡戏之采花大盗",
+      "genre": "武侠仙侠",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "元末：我携奇技建大汉",
+      "genre": "历史",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "午后食铺：一碗热食解心结",
+      "genre": "都市",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "双极破苍穹",
+      "genre": "玄幻奇幻",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "古冢传奇",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "商战三十六局",
+      "genre": "都市",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "国货崛起：碾压海外财阀",
+      "genre": "都市",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "外卖员坏了规矩",
+      "genre": "都市",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "大秦帝尊：我嬴政镇守万古星河",
+      "genre": "历史",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "大秦：扶苏别死，我来当那个逆子",
+      "genre": "历史",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "天穹降临：开局满级的我只能横推",
+      "group": null,
+      "reason": "同题材样本不足"
+     },
+     {
+      "book": "子贡救鲁",
+      "genre": "历史",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "寂城",
+      "genre": "都市",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "布衣天师历红尘",
+      "genre": "都市",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "帝轮：我的前世是雍正",
+      "genre": "历史",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "开局撞破女神劈腿，我转身日入十万",
+      "genre": "都市",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "异相禁区",
+      "genre": "玄幻奇幻",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "归墟烬",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "悟空尘世游",
+      "genre": "武侠仙侠",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "我在诡异世界肝熟练度",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "我明明很弱，怎么又给怪秒了",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "我的五朝兵涯",
+      "genre": "历史",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "收据",
+      "genre": "都市",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "方舟三号冒险",
+      "group": null,
+      "reason": "同题材样本不足"
+     },
+     {
+      "book": "明朝的东林天下",
+      "genre": "历史",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "明末：我的基地通万界",
+      "genre": "历史",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "木生于野",
+      "genre": "武侠仙侠",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "洪荒：开局替盘古收尸",
+      "genre": "历史",
+      "group": "B",
+      "label": 0
+     },
+     {
+      "book": "港城新秩序：非洲尊业",
+      "genre": "都市",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "灵葫助我成仙",
+      "genre": "武侠仙侠",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "烬海缘生：珍殇九万里",
+      "genre": "武侠仙侠",
+      "group": "B",
+      "label": 0
+     },
+     {
+      "book": "焚日凌霄",
+      "genre": "武侠仙侠",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "盐骨经",
+      "group": null,
+      "reason": "同题材样本不足"
+     },
+     {
+      "book": "看透江湖虚伪后我杀伐无敌",
+      "genre": "武侠仙侠",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "碑生墓亡",
+      "genre": "都市",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "穿越地狱成黑无常",
+      "genre": "武侠仙侠",
+      "group": "B",
+      "label": 0
+     },
+     {
+      "book": "第一谋士",
+      "genre": "历史",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "绝色升仙",
+      "genre": "玄幻奇幻",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "缝尸人",
+      "group": null,
+      "reason": "同题材样本不足"
+     },
+     {
+      "book": "脑端失忆症",
+      "group": null,
+      "reason": "同题材样本不足"
+     },
+     {
+      "book": "腊月桃李四月梅",
+      "genre": "都市",
+      "group": "B",
+      "label": 0
+     },
+     {
+      "book": "蓝星作曲家：藏着地球万首歌",
+      "genre": "都市",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "薛福成传",
+      "genre": "历史",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "藏秦",
+      "genre": "历史",
+      "group": "B",
+      "label": 0
+     },
+     {
+      "book": "规则怪谈，带系统的主角",
+      "genre": "玄幻奇幻",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "说好种地养老，你让国家抢着收编？",
+      "genre": "都市",
+      "group": "C",
+      "label": 0
+     },
+     {
+      "book": "遮涛",
+      "genre": "玄幻奇幻",
+      "group": "A",
+      "label": 0
+     },
+     {
+      "book": "重回九零：我只想好好活着",
+      "genre": "都市",
+      "group": "B",
+      "label": 0
+     },
+     {
+      "book": "重生武大郎，这生不喝砒霜",
+      "genre": "历史",
+      "group": "E",
+      "label": 0
+     },
+     {
+      "book": "钱塘苟安录",
+      "genre": "历史",
+      "group": "E",
+      "label": 0
+     }
+    ]
+   },
+   "paired_better": false,
+   "skipped_bias": {
+    "n_skipped": 5,
+    "skipped_signed": 0,
+    "skipped_unsigned": 5,
+    "skipped_genres": [
+     "奇闻异事",
+     "游戏",
+     "科幻"
+    ],
+    "n_common_judged": 111,
+    "common_signed": 59,
+    "skipped_sign_rate": 0.0,
+    "skipped_biased_against_unsigned": false
+   },
+   "common_subset": {
+    "global": {
+     "n_judged": 111,
+     "n_flagged": 30,
+     "fp_rate": 0.036,
+     "precision": 0.8667
+    },
+    "paired": {
+     "n_judged": 111,
+     "n_flagged": 46,
+     "fp_rate": 0.1081,
+     "precision": 0.7391
+    }
+   },
+   "note": "同一协议下比较两种区间构造，无信息泄漏。配对区间天然更窄 → 误伤率会升高，所以必须同时看「异常组精度」与「检出力」才能判断优劣。配对口径在同题材签约样本不足时记为无判定，不退回全局。**共同判定子集**的比较才是 apples-to-apples——「skipped_bias」报告被跳过的书的签约占比，防止选择性偏差。"
+  },
+  "overfit_check": {
+   "rule": "留一题材的签约书误伤率 ≤ 逐本留一的误伤率 + 5 个百分点（误伤率 = 被判异常的签约书 / 被判定的签约书总数；不是「误伤数 / 异常数」——那算出来是精度）",
+   "power_caveat": "这条规则检验力有限：两种口径分母相同（都是被判定的全部签约书），配对 McNemar p≈0.5；随机打乱题材后本规则仍有约 82.6% 概率「通过」。它只能排除「明显更差」，不能证明「泛化良好」。",
+   "book_false_positive_rate": 0.0678,
+   "genre_false_positive_rate": 0.1017,
+   "book_false_positives": 4,
+   "genre_false_positives": 6,
+   "book_detection": 0.4912,
+   "genre_detection": 0.4912,
+   "passed": true
+  },
+  "group_table": {
+   "A": {
+    "n": 6,
+    "signed": 0,
+    "rate": 0.0
+   },
+   "B": {
+    "n": 6,
+    "signed": 0,
+    "rate": 0.0
+   },
+   "C": {
+    "n": 17,
+    "signed": 1,
+    "rate": 0.0588
+   },
+   "E": {
+    "n": 87,
+    "signed": 58,
+    "rate": 0.6667
+   }
+  },
+  "group_table_out_of_sample": {
+   "groups": {
+    "A": {
+     "n": 7,
+     "signed": 1,
+     "rate": 0.1429
+    },
+    "B": {
+     "n": 7,
+     "signed": 1,
+     "rate": 0.1429
+    },
+    "C": {
+     "n": 18,
+     "signed": 2,
+     "rate": 0.1111
+    },
+    "E": {
+     "n": 84,
+     "signed": 55,
+     "rate": 0.6548
+    }
+   },
+   "n_skipped": 0,
+   "note": "样本外分组：签约书用「不含它自己」的界判。A/B 组因此可以含签约书——表里的 0% 才有信息量。样本内的 A/B 0% 是按定义成立的，不能当证据。",
+   "fisher_abnormal_vs_E": {
+    "p": 3.7810276383913335e-07,
+    "n_abnormal": 32,
+    "n_normal": 84,
+    "signed_in_abnormal": 4,
+    "signed_in_normal": 55,
+    "note": "样本外分组算的 Fisher。比样本内的 p 弱三个数量级，但仍 << 0.05。真实证据强度以此为准。"
+   }
+  },
+  "per_book": [
+   {
+    "book": "一键升级，我靠加点成为无敌剑仙",
+    "label": 1,
+    "genre": "玄幻奇幻",
+    "dlg": 0.291,
+    "emo_d": 0.6782,
+    "group": "E"
+   },
+   {
+    "book": "万世独尊",
+    "label": 1,
+    "genre": "玄幻奇幻",
+    "dlg": 0.3571,
+    "emo_d": 0.6593,
+    "group": "E"
+   },
+   {
+    "book": "不当官人当中医，美女总裁赖上我",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.2892,
+    "emo_d": 0.5508,
+    "group": "E"
+   },
+   {
+    "book": "东北修道三十年，世人敬我如敬神",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.103,
+    "emo_d": 0.5294,
+    "group": "E"
+   },
+   {
+    "book": "乱世第一寨主，从穿越成新郎官开始",
+    "label": 1,
+    "genre": "历史",
+    "dlg": 0.412,
+    "emo_d": 0.5833,
+    "group": "E"
+   },
+   {
+    "book": "五行废灵根？我一灵石换一年修为",
+    "label": 1,
+    "genre": "玄幻奇幻",
+    "dlg": 0.1878,
+    "emo_d": 0.6622,
+    "group": "E"
+   },
+   {
+    "book": "从赘婿到大夏国师",
+    "label": 1,
+    "genre": "历史",
+    "dlg": 0.2695,
+    "emo_d": 0.4217,
+    "group": "E"
+   },
+   {
+    "book": "修仙：篡改他人过往，兄弟咱是自己人啊",
+    "label": 1,
+    "genre": "武侠仙侠",
+    "dlg": 0.3051,
+    "emo_d": 0.3168,
+    "group": "E"
+   },
+   {
+    "book": "凡人修仙：从提纯万物开始",
+    "label": 1,
+    "genre": "武侠仙侠",
+    "dlg": 0.1911,
+    "emo_d": 0.4348,
+    "group": "E"
+   },
+   {
+    "book": "刚抽中SSS级天赋，你跟我说游戏停服",
+    "label": 1,
+    "genre": "玄幻奇幻",
+    "dlg": 0.3054,
+    "emo_d": 0.5645,
+    "group": "E"
+   },
+   {
+    "book": "剑来",
+    "label": 1,
+    "genre": "武侠仙侠",
+    "dlg": 0.3272,
+    "emo_d": 0.3019,
+    "group": "E"
+   },
+   {
+    "book": "医武双绝，美女总裁赖上我！",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.3012,
+    "emo_d": 0.5733,
+    "group": "E"
+   },
+   {
+    "book": "医武双绝：下山捡个总裁当老婆",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.3934,
+    "emo_d": 0.7833,
+    "group": "E"
+   },
+   {
+    "book": "咱家世代从军，到你这成文圣了？",
+    "label": 1,
+    "genre": "历史",
+    "dlg": 0.443,
+    "emo_d": 0.4095,
+    "group": "E"
+   },
+   {
+    "book": "大周第一纨绔：我娶妻就能变强！",
+    "label": 1,
+    "genre": "玄幻奇幻",
+    "dlg": 0.2981,
+    "emo_d": 0.6613,
+    "group": "E"
+   },
+   {
+    "book": "大明：我，朱允炆，借国运召唤千古名将",
+    "label": 1,
+    "genre": "历史",
+    "dlg": 0.3658,
+    "emo_d": 0.2752,
+    "group": "E"
+   },
+   {
+    "book": "大道仙种",
+    "label": 1,
+    "genre": "武侠仙侠",
+    "dlg": 0.2628,
+    "emo_d": 0.5648,
+    "group": "E"
+   },
+   {
+    "book": "太清天机镜",
+    "label": 1,
+    "genre": "武侠仙侠",
+    "dlg": 0.2311,
+    "emo_d": 0.2885,
+    "group": "E"
+   },
+   {
+    "book": "妖魔乱世：从伺鬼法开始左道成仙",
+    "label": 1,
+    "genre": "武侠仙侠",
+    "dlg": 0.1871,
+    "emo_d": 0.7179,
+    "group": "E"
+   },
+   {
+    "book": "官海浮沉：从选调生到权势之巅",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.4131,
+    "emo_d": 0.9533,
+    "group": "E"
+   },
+   {
+    "book": "寒门大首辅",
+    "label": 1,
+    "genre": "历史",
+    "dlg": 0.1735,
+    "emo_d": 0.6316,
+    "group": "E"
+   },
+   {
+    "book": "布衣首辅",
+    "label": 1,
+    "genre": "历史",
+    "dlg": 0.4536,
+    "emo_d": 0.6409,
+    "group": "E"
+   },
+   {
+    "book": "师叔，你的法宝太不正经了",
+    "label": 1,
+    "genre": "武侠仙侠",
+    "dlg": 0.3507,
+    "emo_d": 0.4574,
+    "group": "E"
+   },
+   {
+    "book": "开局丹田被废，我靠炼丹杀疯了",
+    "label": 1,
+    "genre": "武侠仙侠",
+    "dlg": 0.3286,
+    "emo_d": 0.4194,
+    "group": "E"
+   },
+   {
+    "book": "开局捡到姐姐闺蜜，她竟是病娇女教授",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.325,
+    "emo_d": 0.6462,
+    "group": "E"
+   },
+   {
+    "book": "开局释放罪女，她们反手把我推上王位",
+    "label": 1,
+    "genre": "历史",
+    "dlg": 0.314,
+    "emo_d": 0.3529,
+    "group": "E"
+   },
+   {
+    "book": "徒儿你已无敌，下山找你未婚妻去吧",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.4169,
+    "emo_d": 0.7832,
+    "group": "E"
+   },
+   {
+    "book": "我一小司机，美女总裁急哭了",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.4739,
+    "emo_d": 0.3655,
+    "group": "E"
+   },
+   {
+    "book": "我医武双绝，美女总裁赖上我",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.3831,
+    "emo_d": 0.9632,
+    "group": "E"
+   },
+   {
+    "book": "我和软萌女友的恋爱日常",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.3538,
+    "emo_d": 0.4348,
+    "group": "E"
+   },
+   {
+    "book": "我有一座随身农场",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.3205,
+    "emo_d": 0.04,
+    "group": "C"
+   },
+   {
+    "book": "我的极品大保安",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.4158,
+    "emo_d": 0.8678,
+    "group": "E"
+   },
+   {
+    "book": "拳镇山河，武炼成神",
+    "label": 1,
+    "genre": "历史",
+    "dlg": 0.3199,
+    "emo_d": 0.7158,
+    "group": "E"
+   },
+   {
+    "book": "捕天图录",
+    "label": 1,
+    "genre": "玄幻奇幻",
+    "dlg": 0.5,
+    "emo_d": 0.3182,
+    "group": "E"
+   },
+   {
+    "book": "斗罗V：开局上交系统，全宗为我抢亲",
+    "label": 1,
+    "genre": "玄幻奇幻",
+    "dlg": 0.3181,
+    "emo_d": 0.4315,
+    "group": "E"
+   },
+   {
+    "book": "无敌刽子手，开局签到十年功力",
+    "label": 1,
+    "genre": "玄幻奇幻",
+    "dlg": 0.293,
+    "emo_d": 0.6731,
+    "group": "E"
+   },
+   {
+    "book": "景朝：我是大魔神，我摊牌了",
+    "label": 1,
+    "genre": "历史",
+    "dlg": 0.5944,
+    "emo_d": 0.4673,
+    "group": "E"
+   },
+   {
+    "book": "本公子只想躺平，虎爹何故造反啊？",
+    "label": 1,
+    "genre": "历史",
+    "dlg": 0.3792,
+    "emo_d": 0.4222,
+    "group": "E"
+   },
+   {
+    "book": "极阳玄尊",
+    "label": 1,
+    "genre": "玄幻奇幻",
+    "dlg": 0.3323,
+    "emo_d": 0.4667,
+    "group": "E"
+   },
+   {
+    "book": "满门武夫大字不识，逼我成状元",
+    "label": 1,
+    "genre": "历史",
+    "dlg": 0.5587,
+    "emo_d": 0.4601,
+    "group": "E"
+   },
+   {
+    "book": "百岁修仙：我靠生命掠夺系统养羊长生！",
+    "label": 1,
+    "genre": "武侠仙侠",
+    "dlg": 0.1789,
+    "emo_d": 0.5686,
+    "group": "E"
+   },
+   {
+    "book": "百岁携葫入仙门，薄情仙妻悔疯了",
+    "label": 1,
+    "genre": "武侠仙侠",
+    "dlg": 0.2909,
+    "emo_d": 0.2893,
+    "group": "E"
+   },
+   {
+    "book": "穿成乱世龟公，率八大花魁成就霸业！",
+    "label": 1,
+    "genre": "历史",
+    "dlg": 0.3271,
+    "emo_d": 0.5714,
+    "group": "E"
+   },
+   {
+    "book": "穿成妖女灵奴？我反手上交修真界",
+    "label": 1,
+    "genre": "武侠仙侠",
+    "dlg": 0.3765,
+    "emo_d": 0.376,
+    "group": "E"
+   },
+   {
+    "book": "穿成资本家少爷，掏空亿万家产去下乡",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.3156,
+    "emo_d": 0.5775,
+    "group": "E"
+   },
+   {
+    "book": "穿越贱籍奴仆，开局拿捏冷艳主母！",
+    "label": 1,
+    "genre": "玄幻奇幻",
+    "dlg": 0.309,
+    "emo_d": 0.4944,
+    "group": "E"
+   },
+   {
+    "book": "网恋清冷校花？阿姨你别冲动！",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.2226,
+    "emo_d": 0.5942,
+    "group": "E"
+   },
+   {
+    "book": "老人修仙传，从助师姐修炼开始！",
+    "label": 1,
+    "genre": "玄幻奇幻",
+    "dlg": 0.2448,
+    "emo_d": 0.7073,
+    "group": "E"
+   },
+   {
+    "book": "老实人逆袭2003",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.3724,
+    "emo_d": 0.6067,
+    "group": "E"
+   },
+   {
+    "book": "葬神墓",
+    "label": 1,
+    "genre": "玄幻奇幻",
+    "dlg": 0.2766,
+    "emo_d": 0.6496,
+    "group": "E"
+   },
+   {
+    "book": "让你当世子替身，你咋成天下共主了",
+    "label": 1,
+    "genre": "历史",
+    "dlg": 0.4695,
+    "emo_d": 0.6992,
+    "group": "E"
+   },
+   {
+    "book": "轮回修仙：从洞房冲喜到万业仙帝",
+    "label": 1,
+    "genre": "武侠仙侠",
+    "dlg": 0.2215,
+    "emo_d": 0.5156,
+    "group": "E"
+   },
+   {
+    "book": "边塞狂徒",
+    "label": 1,
+    "genre": "历史",
+    "dlg": 0.36,
+    "emo_d": 0.381,
+    "group": "E"
+   },
+   {
+    "book": "逆流年代：从1970开始种田养家",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.2595,
+    "emo_d": 0.6458,
+    "group": "E"
+   },
+   {
+    "book": "重回1973：赶山打猎养娇妻",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.1124,
+    "emo_d": 0.7667,
+    "group": "E"
+   },
+   {
+    "book": "重生1980：空间在手天下我有",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.3554,
+    "emo_d": 0.3605,
+    "group": "E"
+   },
+   {
+    "book": "重生九七：小姨子代嫁，我赶海暴富",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.3017,
+    "emo_d": 0.4658,
+    "group": "E"
+   },
+   {
+    "book": "重生资本家少爷，搬空亿万家产做科研",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.3525,
+    "emo_d": 0.8023,
+    "group": "E"
+   },
+   {
+    "book": "重生：代娶丰腴美人，赶海打渔养娇妻",
+    "label": 1,
+    "genre": "都市",
+    "dlg": 0.3717,
+    "emo_d": 0.554,
+    "group": "E"
+   },
+   {
+    "book": "12VB",
+    "label": 0,
+    "genre": "历史",
+    "dlg": 0.1031,
+    "emo_d": 0.18,
+    "group": "C"
+   },
+   {
+    "book": "万界仙缘录",
+    "label": 0,
+    "genre": "玄幻奇幻",
+    "dlg": 0.2481,
+    "emo_d": 0.2618,
+    "group": "C"
+   },
+   {
+    "book": "万身证道",
+    "label": 0,
+    "genre": "武侠仙侠",
+    "dlg": 0.0296,
+    "emo_d": 0.1667,
+    "group": "B"
+   },
+   {
+    "book": "三年隐忍全村跪求我原谅",
+    "label": 0,
+    "genre": "都市",
+    "dlg": 0.4114,
+    "emo_d": 0.2308,
+    "group": "C"
+   },
+   {
+    "book": "九劫归元",
+    "label": 0,
+    "genre": "武侠仙侠",
+    "dlg": 0.5,
+    "emo_d": 0.0,
+    "group": "C"
+   },
+   {
+    "book": "五圣归宗",
+    "label": 0,
+    "genre": "武侠仙侠",
+    "dlg": 0.3488,
+    "emo_d": 0.419,
+    "group": "E"
+   },
+   {
+    "book": "仙路：海香",
+    "label": 0,
+    "genre": "玄幻奇幻",
+    "dlg": 0.4353,
+    "emo_d": 0.2899,
+    "group": "E"
+   },
+   {
+    "book": "傀儡戏之采花大盗",
+    "label": 0,
+    "genre": "武侠仙侠",
+    "dlg": 0.6135,
+    "emo_d": 0.74,
+    "group": "A"
+   },
+   {
+    "book": "元末：我携奇技建大汉",
+    "label": 0,
+    "genre": "历史",
+    "dlg": 0.3732,
+    "emo_d": 0.4528,
+    "group": "E"
+   },
+   {
+    "book": "午后食铺：一碗热食解心结",
+    "label": 0,
+    "genre": "都市",
+    "dlg": 0.156,
+    "emo_d": 0.1538,
+    "group": "C"
+   },
+   {
+    "book": "双极破苍穹",
+    "label": 0,
+    "genre": "玄幻奇幻",
+    "dlg": 0.3455,
+    "emo_d": 0.2632,
+    "group": "C"
+   },
+   {
+    "book": "古冢传奇",
+    "label": 0,
+    "genre": "武侠仙侠",
+    "dlg": 0.375,
+    "emo_d": 0.3526,
+    "group": "E"
+   },
+   {
+    "book": "商战三十六局",
+    "label": 0,
+    "genre": "都市",
+    "dlg": 0.7167,
+    "emo_d": 0.3162,
+    "group": "A"
+   },
+   {
+    "book": "国货崛起：碾压海外财阀",
+    "label": 0,
+    "genre": "都市",
+    "dlg": 0.2038,
+    "emo_d": 0.375,
+    "group": "E"
+   },
+   {
+    "book": "外卖员坏了规矩",
+    "label": 0,
+    "genre": "都市",
+    "dlg": 0.6019,
+    "emo_d": 0.3068,
+    "group": "A"
+   },
+   {
+    "book": "大秦帝尊：我嬴政镇守万古星河",
+    "label": 0,
+    "genre": "历史",
+    "dlg": 0.2612,
+    "emo_d": 0.7286,
+    "group": "E"
+   },
+   {
+    "book": "大秦：扶苏别死，我来当那个逆子",
+    "label": 0,
+    "genre": "历史",
+    "dlg": 0.433,
+    "emo_d": 0.2526,
+    "group": "C"
+   },
+   {
+    "book": "天穹降临：开局满级的我只能横推",
+    "label": 0,
+    "genre": "游戏",
+    "dlg": 0.3737,
+    "emo_d": 0.352,
+    "group": "E"
+   },
+   {
+    "book": "子贡救鲁",
+    "label": 0,
+    "genre": "历史",
+    "dlg": 0.4103,
+    "emo_d": 0.4688,
+    "group": "E"
+   },
+   {
+    "book": "寂城",
+    "label": 0,
+    "genre": "都市",
+    "dlg": 0.3014,
+    "emo_d": 0.1364,
+    "group": "C"
+   },
+   {
+    "book": "布衣天师历红尘",
+    "label": 0,
+    "genre": "都市",
+    "dlg": 0.314,
+    "emo_d": 0.3684,
+    "group": "E"
+   },
+   {
+    "book": "帝轮：我的前世是雍正",
+    "label": 0,
+    "genre": "历史",
+    "dlg": 0.4519,
+    "emo_d": 0.3194,
+    "group": "E"
+   },
+   {
+    "book": "开局撞破女神劈腿，我转身日入十万",
+    "label": 0,
+    "genre": "都市",
+    "dlg": 0.4661,
+    "emo_d": 0.3545,
+    "group": "E"
+   },
+   {
+    "book": "异相禁区",
+    "label": 0,
+    "genre": "玄幻奇幻",
+    "dlg": 0.5091,
+    "emo_d": 0.2857,
+    "group": "E"
+   },
+   {
+    "book": "归墟烬",
+    "label": 0,
+    "genre": "玄幻奇幻",
+    "dlg": 0.196,
+    "emo_d": 0.4359,
+    "group": "E"
+   },
+   {
+    "book": "悟空尘世游",
+    "label": 0,
+    "genre": "武侠仙侠",
+    "dlg": 0.4195,
+    "emo_d": 0.3225,
+    "group": "E"
+   },
+   {
+    "book": "我在诡异世界肝熟练度",
+    "label": 0,
+    "genre": "玄幻奇幻",
+    "dlg": 0.2496,
+    "emo_d": 0.5455,
+    "group": "E"
+   },
+   {
+    "book": "我明明很弱，怎么又给怪秒了",
+    "label": 0,
+    "genre": "武侠仙侠",
+    "dlg": 0.2762,
+    "emo_d": 0.48,
+    "group": "E"
+   },
+   {
+    "book": "我的五朝兵涯",
+    "label": 0,
+    "genre": "历史",
+    "dlg": 0.3247,
+    "emo_d": 0.2,
+    "group": "C"
+   },
+   {
+    "book": "收据",
+    "label": 0,
+    "genre": "都市",
+    "dlg": 0.6242,
+    "emo_d": 0.3665,
+    "group": "A"
+   },
+   {
+    "book": "方舟三号冒险",
+    "label": 0,
+    "genre": "科幻",
+    "dlg": 0.393,
+    "emo_d": 0.3541,
+    "group": "E"
+   },
+   {
+    "book": "明朝的东林天下",
+    "label": 0,
+    "genre": "历史",
+    "dlg": 0.2468,
+    "emo_d": 0.3377,
+    "group": "E"
+   },
+   {
+    "book": "明末：我的基地通万界",
+    "label": 0,
+    "genre": "历史",
+    "dlg": 0.7168,
+    "emo_d": 0.5432,
+    "group": "A"
+   },
+   {
+    "book": "木生于野",
+    "label": 0,
+    "genre": "武侠仙侠",
+    "dlg": 0.2451,
+    "emo_d": 0.1593,
+    "group": "C"
+   },
+   {
+    "book": "洪荒：开局替盘古收尸",
+    "label": 0,
+    "genre": "历史",
+    "dlg": 0.072,
+    "emo_d": 0.0556,
+    "group": "B"
+   },
+   {
+    "book": "港城新秩序：非洲尊业",
+    "label": 0,
+    "genre": "都市",
+    "dlg": 0.2661,
+    "emo_d": 0.2121,
+    "group": "C"
+   },
+   {
+    "book": "灵葫助我成仙",
+    "label": 0,
+    "genre": "武侠仙侠",
+    "dlg": 0.3125,
+    "emo_d": 0.25,
+    "group": "C"
+   },
+   {
+    "book": "烬海缘生：珍殇九万里",
+    "label": 0,
+    "genre": "武侠仙侠",
+    "dlg": 0.1716,
+    "emo_d": 0.4,
+    "group": "E"
+   },
+   {
+    "book": "焚日凌霄",
+    "label": 0,
+    "genre": "武侠仙侠",
+    "dlg": 0.2903,
+    "emo_d": 0.2716,
+    "group": "C"
+   },
+   {
+    "book": "盐骨经",
+    "label": 0,
+    "genre": "奇闻异事",
+    "dlg": 0.3735,
+    "emo_d": 0.0645,
+    "group": "C"
+   },
+   {
+    "book": "看透江湖虚伪后我杀伐无敌",
+    "label": 0,
+    "genre": "武侠仙侠",
+    "dlg": 0.3622,
+    "emo_d": 0.4104,
+    "group": "E"
+   },
+   {
+    "book": "碑生墓亡",
+    "label": 0,
+    "genre": "都市",
+    "dlg": 0.6116,
+    "emo_d": 0.3649,
+    "group": "A"
+   },
+   {
+    "book": "穿越地狱成黑无常",
+    "label": 0,
+    "genre": "武侠仙侠",
+    "dlg": 0.1442,
+    "emo_d": 0.5333,
+    "group": "E"
+   },
+   {
+    "book": "第一谋士",
+    "label": 0,
+    "genre": "历史",
+    "dlg": 0.3167,
+    "emo_d": 0.2258,
+    "group": "C"
+   },
+   {
+    "book": "绝色升仙",
+    "label": 0,
+    "genre": "玄幻奇幻",
+    "dlg": 0.5831,
+    "emo_d": 0.403,
+    "group": "E"
+   },
+   {
+    "book": "缝尸人",
+    "label": 0,
+    "genre": "奇闻异事",
+    "dlg": 0.5314,
+    "emo_d": 0.4194,
+    "group": "E"
+   },
+   {
+    "book": "脑端失忆症",
+    "label": 0,
+    "genre": "科幻",
+    "dlg": 0.0593,
+    "emo_d": 0.0,
+    "group": "B"
+   },
+   {
+    "book": "腊月桃李四月梅",
+    "label": 0,
+    "genre": "都市",
+    "dlg": 0.0909,
+    "emo_d": 0.0,
+    "group": "B"
+   },
+   {
+    "book": "蓝星作曲家：藏着地球万首歌",
+    "label": 0,
+    "genre": "都市",
+    "dlg": 0.2247,
+    "emo_d": 0.4286,
+    "group": "E"
+   },
+   {
+    "book": "薛福成传",
+    "label": 0,
+    "genre": "历史",
+    "dlg": 0.4809,
+    "emo_d": 0.4286,
+    "group": "E"
+   },
+   {
+    "book": "藏秦",
+    "label": 0,
+    "genre": "历史",
+    "dlg": 0.0127,
+    "emo_d": 0.0,
+    "group": "B"
+   },
+   {
+    "book": "规则怪谈，带系统的主角",
+    "label": 0,
+    "genre": "玄幻奇幻",
+    "dlg": 0.2067,
+    "emo_d": 0.4853,
+    "group": "E"
+   },
+   {
+    "book": "说好种地养老，你让国家抢着收编？",
+    "label": 0,
+    "genre": "都市",
+    "dlg": 0.125,
+    "emo_d": 0.2308,
+    "group": "C"
+   },
+   {
+    "book": "遮涛",
+    "label": 0,
+    "genre": "玄幻奇幻",
+    "dlg": 0.5047,
+    "emo_d": 0.2873,
+    "group": "E"
+   },
+   {
+    "book": "重回九零：我只想好好活着",
+    "label": 0,
+    "genre": "都市",
+    "dlg": 0.0837,
+    "emo_d": 0.2353,
+    "group": "B"
+   },
+   {
+    "book": "重生武大郎，这生不喝砒霜",
+    "label": 0,
+    "genre": "历史",
+    "dlg": 0.3486,
+    "emo_d": 0.4079,
+    "group": "E"
+   },
+   {
+    "book": "钱塘苟安录",
+    "label": 0,
+    "genre": "历史",
+    "dlg": 0.1869,
+    "emo_d": 0.45,
+    "group": "E"
+   }
+  ],
+  "note": "配对检验 = 同框同题材的签约书 vs 未签书（不是同书前后）。两种留一口径都必须过：逐本留一（换一本书）与留一题材（换一批题材）。分位数区间在逐本留一里更准，但留一题材误伤翻倍，故不采用。"
+ },
+ "excluded_books": [
+  "12VB",
+  "一键升级，我靠加点成为无敌剑仙",
+  "万世独尊",
+  "万界仙缘录",
+  "不当官人当中医，美女总裁赖上我",
+  "九劫归元",
+  "乱世第一寨主，从穿越成新郎官开始",
+  "从赘婿到大夏国师",
+  "仙路：海香",
+  "修仙：篡改他人过往，兄弟咱是自己人啊",
+  "傀儡戏之采花大盗",
+  "凡人修仙：从提纯万物开始",
+  "午后食铺：一碗热食解心结",
+  "双极破苍穹",
+  "大周第一纨绔：我娶妻就能变强！",
+  "妖魔乱世：从伺鬼法开始左道成仙",
+  "官海浮沉：从选调生到权势之巅",
+  "寒门大首辅",
+  "师叔，你的法宝太不正经了",
+  "帝轮：我的前世是雍正",
+  "开局丹田被废，我靠炼丹杀疯了",
+  "开局捡到姐姐闺蜜，她竟是病娇女教授",
+  "开局撞破女神劈腿，我转身日入十万",
+  "开局释放罪女，她们反手把我推上王位",
+  "异相禁区",
+  "悟空尘世游",
+  "我一小司机，美女总裁急哭了",
+  "我在诡异世界肝熟练度",
+  "我明明很弱，怎么又给怪秒了",
+  "我有一座随身农场",
+  "我的五朝兵涯",
+  "我的极品大保安",
+  "拳镇山河，武炼成神",
+  "捕天图录",
+  "收据",
+  "斗罗V：开局上交系统，全宗为我抢亲",
+  "无敌刽子手，开局签到十年功力",
+  "明朝的东林天下",
+  "明末：我的基地通万界",
+  "景朝：我是大魔神，我摊牌了",
+  "木生于野",
+  "极阳玄尊",
+  "满门武夫大字不识，逼我成状元",
+  "焚日凌霄",
+  "百岁携葫入仙门，薄情仙妻悔疯了",
+  "看透江湖虚伪后我杀伐无敌",
+  "穿成乱世龟公，率八大花魁成就霸业！",
+  "穿成妖女灵奴？我反手上交修真界",
+  "穿越地狱成黑无常",
+  "第一谋士",
+  "网恋清冷校花？阿姨你别冲动！",
+  "老人修仙传，从助师姐修炼开始！",
+  "腊月桃李四月梅",
+  "蓝星作曲家：藏着地球万首歌",
+  "规则怪谈，带系统的主角",
+  "让你当世子替身，你咋成天下共主了",
+  "说好种地养老，你让国家抢着收编？",
+  "轮回修仙：从洞房冲喜到万业仙帝",
+  "边塞狂徒",
+  "重回1973：赶山打猎养娇妻",
+  "重生1980：空间在手天下我有",
+  "重生九七：小姨子代嫁，我赶海暴富",
+  "重生武大郎，这生不喝砒霜",
+  "钱塘苟安录"
+ ],
+ "delta_genre_fp_rate": -0.0722
+}

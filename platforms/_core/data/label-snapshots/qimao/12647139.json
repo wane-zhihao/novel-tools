@@ -1,0 +1,18 @@
+{
+ "platform": "qimao",
+ "book_id": "12647139",
+ "url": "https://www.qimao.com/shuku/12647139/",
+ "fetched": "2026-11-08",
+ "html_sha256": "839975370b14dc91653456625a3c4e23335d5d87ed7a3fc805f2cac48791e6da",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "platform": "qimao",
+  "signed_label": true,
+  "signed_evidence_text": "签约作品",
+  "is_original_raw": "c",
+  "is_original_resolved": null,
+  "title": "让你当个替身，你咋君临天下免费阅读-林玄-免费小说全文-作者-骑着蜗牛追奔驰作品-七猫中文网",
+  "cross_check": "UNKNOWN",
+  "parse_note": "is_sign/status 不采信（IIFE 形参引用，未签约书亦可能为 1）"
+ }
+}

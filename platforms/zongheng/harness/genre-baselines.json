@@ -1,0 +1,153 @@
+{
+ "platform": "zongheng",
+ "version": "1.0.0",
+ "updated": "2026-10-25",
+ "purpose": "纵横中文网有限已签约样本的文本描述统计（42 章）",
+ "reason": "纵横与七猫分别维护规则和样本；平台定位不能由这批文本统计概括，任何平台要求按各自当前官方材料核验。",
+ "sample": "14 本 × 前 3 个免费章 = 42 章（本地样本：都市 8 本 / 玄幻 3 本 / 历史 3 本）",
+ "caveat": "样本以已签约文本为主，缺少配对拒稿样本；区间只描述这些文本，不构成质量边界、平台门槛或签约预测。", 
+ "baselines": {
+  "dushi": {
+   "label": "都市（本地样本）",
+   "n": 24,
+   "paragraphs_per_1000": [
+    24.79,
+    74.78
+   ],
+   "sent_len_median": [
+    10.0,
+    33.77
+   ],
+   "dialog_ratio": [
+    0.04,
+    0.42
+   ],
+   "causal_per_1000": [
+    0.05,
+    7.49
+   ],
+   "narration_action_density": [
+    12.83,
+    46.53
+   ],
+   "question_per_1000": [
+    1.16,
+    12.9
+   ],
+   "action_chain_max": [
+    2.0,
+    5.0
+   ],
+   "visible_chars": [
+    1665.15,
+    2718.65
+   ]
+  },
+  "xuanhuan": {
+   "label": "玄幻",
+   "n": 9,
+   "paragraphs_per_1000": [
+    46.78,
+    56.74
+   ],
+   "sent_len_median": [
+    16.0,
+    19.6
+   ],
+   "dialog_ratio": [
+    0.15,
+    0.45
+   ],
+   "causal_per_1000": [
+    0.98,
+    6.61
+   ],
+   "narration_action_density": [
+    19.48,
+    40.38
+   ],
+   "question_per_1000": [
+    3.75,
+    7.42
+   ],
+   "action_chain_max": [
+    2.4,
+    5.4
+   ],
+   "visible_chars": [
+    1853.6,
+    2548.6
+   ]
+  },
+  "lishi": {
+   "label": "历史",
+   "n": 9,
+   "paragraphs_per_1000": [
+    33.64,
+    68.04
+   ],
+   "sent_len_median": [
+    9.0,
+    20.8
+   ],
+   "dialog_ratio": [
+    0.22,
+    0.51
+   ],
+   "causal_per_1000": [
+    1.18,
+    3.23
+   ],
+   "narration_action_density": [
+    21.17,
+    39.29
+   ],
+   "question_per_1000": [
+    4.95,
+    22.47
+   ],
+   "action_chain_max": [
+    0.8,
+    5.4
+   ],
+   "visible_chars": [
+    1798.0,
+    2386.8
+   ]
+  }
+ },
+ "union_range": {
+  "paragraphs_per_1000": [
+   26.75,
+   70.19
+  ],
+  "sent_len_median": [
+   10.0,
+   32.17
+  ],
+  "dialog_ratio": [
+   0.04,
+   0.49
+  ],
+  "causal_per_1000": [
+   0.32,
+   7.25
+  ],
+  "narration_action_density": [
+   13.47,
+   45.6
+  ],
+  "question_per_1000": [
+   1.43,
+   12.93
+  ],
+  "action_chain_max": [
+   2.0,
+   6.9
+  ],
+  "visible_chars": [
+   1701.25,
+   2557.7
+  ]
+ }
+}

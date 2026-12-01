@@ -1,0 +1,113 @@
+{
+ "date": "2026-11-11",
+ "n_books": 114,
+ "combos": {
+  "仅 emo_d（现行）": {
+   "keys": [
+    "emo_d"
+   ],
+   "loo_auc": 0.8126,
+   "sign_stability": {
+    "emo_d": 1.0
+   }
+  },
+  "仅 emo_c（长度归一）": {
+   "keys": [
+    "emo_c"
+   ],
+   "loo_auc": 0.8228,
+   "sign_stability": {
+    "emo_c": 1.0
+   }
+  },
+  "仅 dlg_len（对白段均长）": {
+   "keys": [
+    "dlg_len"
+   ],
+   "loo_auc": 0.739,
+   "sign_stability": {
+    "dlg_len": 1.0
+   }
+  },
+  "仅 dlg": {
+   "keys": [
+    "dlg"
+   ],
+   "loo_auc": 0.4185,
+   "sign_stability": {
+    "dlg": 1.0
+   }
+  },
+  "emo_d + dlg_len": {
+   "keys": [
+    "emo_d",
+    "dlg_len"
+   ],
+   "loo_auc": 0.861,
+   "sign_stability": {
+    "emo_d": 1.0,
+    "dlg_len": 1.0
+   }
+  },
+  "emo_c + dlg_len": {
+   "keys": [
+    "emo_c",
+    "dlg_len"
+   ],
+   "loo_auc": 0.8151,
+   "sign_stability": {
+    "emo_c": 1.0,
+    "dlg_len": 1.0
+   }
+  },
+  "emo_d + dlg": {
+   "keys": [
+    "emo_d",
+    "dlg"
+   ],
+   "loo_auc": 0.7492,
+   "sign_stability": {
+    "emo_d": 1.0,
+    "dlg": 1.0
+   }
+  },
+  "emo_d + dlg_len + dlg": {
+   "keys": [
+    "emo_d",
+    "dlg_len",
+    "dlg"
+   ],
+   "loo_auc": 0.8416,
+   "sign_stability": {
+    "emo_d": 1.0,
+    "dlg_len": 1.0,
+    "dlg": 1.0
+   }
+  }
+ },
+ "permutation": {
+  "仅 emo_d（现行）": {
+   "loo_auc": 0.8126,
+   "permutation_p": 0.15384615384615385
+  },
+  "仅 dlg_len（对白段均长）": {
+   "loo_auc": 0.739,
+   "permutation_p": 0.23076923076923078
+  },
+  "emo_d + dlg_len": {
+   "loo_auc": 0.861,
+   "permutation_p": 0.07692307692307693
+  }
+ },
+ "best_single": {
+  "label": "仅 emo_c（长度归一）",
+  "loo_auc": 0.8228
+ },
+ "best_any": {
+  "label": "emo_d + dlg_len",
+  "loo_auc": 0.861
+ },
+ "gain_over_best_single": 0.0382,
+ "note": "全部用留一书权重（每本书的分数由没见过它的模型给出）。组合要成立必须**显著超过**最佳单维度，且各维系数符号在折之间稳定（方向不稳 = 噪声维度）。",
+ "n_perm": 12
+}

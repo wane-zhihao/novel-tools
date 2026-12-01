@@ -1,0 +1,18 @@
+{
+ "platform": "qimao",
+ "book_id": "1952077",
+ "url": "https://www.qimao.com/shuku/1952077/",
+ "fetched": "2026-11-08",
+ "html_sha256": "e4a02a84de67d63a939f6eb39fdfd10a6beb3ff616e4800e46f023bd75c31a4d",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "platform": "qimao",
+  "signed_label": true,
+  "signed_evidence_text": "签约作品",
+  "is_original_raw": "b",
+  "is_original_resolved": null,
+  "title": "小娇媳要随军，禁欲指挥官心慌慌免费阅读-许长夏,江耀-免费小说全文-作者-望南云慢作品-七猫中文网",
+  "cross_check": "UNKNOWN",
+  "parse_note": "is_sign/status 不采信（IIFE 形参引用，未签约书亦可能为 1）"
+ }
+}

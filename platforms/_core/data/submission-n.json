@@ -1,0 +1,39 @@
+{
+ "tool": "submission_n_requirement.py",
+ "alpha": 0.05,
+ "target": 0.9,
+ "all_success": {
+  "n": 29,
+  "lower_bound": 0.9019
+ },
+ "with_1_failure": {
+  "n": 46,
+  "lower_bound": 0.901
+ },
+ "with_2_failure": {
+  "n": 61,
+  "lower_bound": 0.9004
+ },
+ "with_5_failure": {
+  "n": 103,
+  "lower_bound": 0.9006
+ },
+ "observed_92": {
+  "n": 650,
+  "k": 598,
+  "lower_bound": 0.9003
+ },
+ "observed_95": {
+  "n": 120,
+  "k": 114,
+  "lower_bound": 0.9037
+ },
+ "observed_98": {
+  "n": 50,
+  "k": 49,
+  "lower_bound": 0.9086
+ },
+ "power_90_vs_70": {
+  "n": 62
+ }
+}

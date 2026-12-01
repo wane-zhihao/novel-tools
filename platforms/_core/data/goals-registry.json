@@ -1,0 +1,3794 @@
+{
+ "tool": "goals_registry.py",
+ "version": 1,
+ "scope_note": "本表是「可进入改稿目标的指标/标准/复核项」的唯一事实源。eligible 判定式见文件头 docstring；hard_format 投稿规范不在本表（它不是改稿目标）。文档与 agent 提示词只允许引用本表，不允许各自硬编码「空集/未定义」。",
+ "based_on": {
+  "qimao": {
+   "discrimination": {
+    "sha256": "179b0ae252b7840de0eb8c55fa2ae4236024ac43243fc80a26d035fbed228d1a",
+    "inputs_fingerprint": "db69601c4e24b6f8b67077e8a1e3e1e8a563b8697aef8f09f5ae70bee3329c89"
+   },
+   "criteria": {
+    "sha256": "2378a614ce08af081eeccb5fb012db7dcad55bb25873047b744d2ec0cd2bc2f0",
+    "inputs_fingerprint": "db69601c4e24b6f8b67077e8a1e3e1e8a563b8697aef8f09f5ae70bee3329c89"
+   },
+   "agent_calibration": {
+    "sha256": "970842f65ebb575007103ed1a0cc55fb3560d6a301b6f84459859b72db04844b"
+   }
+  },
+  "fanqie": {
+   "discrimination": {
+    "sha256": "dd12fe515cc29e90f375b42abbf13cbab5dfd8fd14ed3365c4b00f1abccde875",
+    "inputs_fingerprint": "560c6581879f876e7491bd2a64863761ebf0c39b3d1c0dba3a3d908c8e37e267"
+   },
+   "criteria": {
+    "sha256": "0064e3b8d696e063ad91e3ff4a4d67c2d66e567f156f45a2b94750f7ac68cffe",
+    "inputs_fingerprint": "560c6581879f876e7491bd2a64863761ebf0c39b3d1c0dba3a3d908c8e37e267"
+   },
+   "agent_calibration": {
+    "sha256": "57675f2c7883940026bc5c58665b98c5d16458950b931057b5dd6999ae885a53"
+   }
+  },
+  "zongheng": {
+   "discrimination": {
+    "sha256": "02ecccd0a3e9371b680041686df93cc0f765c8afe838466f01145323d62cd088",
+    "inputs_fingerprint": "606c32ab88e2105cb363a80cc4e1180768d58fb8c9e44f3a4e3e9afa6d6584ce"
+   },
+   "criteria": {
+    "sha256": "9f92c7a9b1c62ab6957c5b557cf334f0d4a5e16fa7aaa66eea5392e0b03046ff",
+    "inputs_fingerprint": "606c32ab88e2105cb363a80cc4e1180768d58fb8c9e44f3a4e3e9afa6d6584ce"
+   },
+   "agent_calibration": {
+    "sha256": "a7ff3cd238ad8f6b5b23ecdea5c8bb4ab7f1fc7b2d81dc3090874e63e893db37"
+   }
+  }
+ },
+ "approvals_file": "platforms/_core/data/goals-approvals.json（人工所有；脚本永不写入）",
+ "contract_adjacent_definition": {
+  "formula": "本表全部 eligible 项达标 + 人工语义复核",
+  "eligible_count": 0,
+  "state": "UNDEFINED_EMPTY_SET（等待配对样本与验证；非「宽松」也非「靠感觉补」）"
+ },
+ "entries": [
+  {
+   "id": "qimao:gate:G2-a/paragraphs_per_1000",
+   "platform": "qimao",
+   "class": "gate",
+   "name": "paragraphs_per_1000",
+   "gate_id": "G2-a",
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 1.0,
+    "outer_false_kill_rate": 0.643
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 48.55,
+     "tpr": 0.857,
+     "fpr": 0.667,
+     "fpr_upper95": 0.79
+    },
+    "direction": "neg_lower"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:gate:G3-a/sent_len_median",
+   "platform": "qimao",
+   "class": "gate",
+   "name": "sent_len_median",
+   "gate_id": "G3-a",
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.333,
+    "outer_false_kill_rate": 1.0
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 20.5,
+     "tpr": 0.821,
+     "fpr": 0.905,
+     "fpr_upper95": 0.962
+    },
+    "direction": "neg_lower"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:gate:G3-b/dialog_ratio",
+   "platform": "qimao",
+   "class": "gate",
+   "name": "dialog_ratio",
+   "gate_id": "G3-b",
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.333,
+    "outer_false_kill_rate": 0.643
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 0.182,
+     "tpr": 0.821,
+     "fpr": 0.667,
+     "fpr_upper95": 0.79
+    },
+    "direction": "neg_higher"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:gate:G3-c/c_short_chain_max",
+   "platform": "qimao",
+   "class": "gate",
+   "name": "c_short_chain_max",
+   "gate_id": "G3-c",
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 1.0,
+    "outer_false_kill_rate": 0.643
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 2.5,
+     "tpr": 0.821,
+     "fpr": 0.619,
+     "fpr_upper95": 0.75
+    },
+    "direction": "neg_higher"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:gate:G6-a/visible_chars",
+   "platform": "qimao",
+   "class": "gate",
+   "name": "visible_chars",
+   "gate_id": "G6-a",
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.667,
+    "outer_false_kill_rate": 0.357
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 1925.5,
+     "tpr": 0.821,
+     "fpr": 0.405,
+     "fpr_upper95": 0.555
+    },
+    "direction": "neg_higher"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:gate:G8/causal_per_1000",
+   "platform": "qimao",
+   "class": "gate",
+   "name": "causal_per_1000",
+   "gate_id": "G8",
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.667,
+    "outer_false_kill_rate": 0.429
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 2.225,
+     "tpr": 0.821,
+     "fpr": 0.452,
+     "fpr_upper95": 0.601
+    },
+    "direction": "neg_lower"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:gate:G9/narration_action_density",
+   "platform": "qimao",
+   "class": "gate",
+   "name": "narration_action_density",
+   "gate_id": "G9",
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.333,
+    "outer_false_kill_rate": 1.0
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 11.065,
+     "tpr": 0.929,
+     "fpr": 0.952,
+     "fpr_upper95": 0.987
+    },
+    "direction": "neg_higher"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:gate:G11/question_per_1000",
+   "platform": "qimao",
+   "class": "gate",
+   "name": "question_per_1000",
+   "gate_id": "G11",
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.667,
+    "outer_false_kill_rate": 0.929
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 9.88,
+     "tpr": 0.821,
+     "fpr": 0.81,
+     "fpr_upper95": 0.9
+    },
+    "direction": "neg_lower"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:gate:G9-b/action_chain_max",
+   "platform": "qimao",
+   "class": "gate",
+   "name": "action_chain_max",
+   "gate_id": "G9-b",
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.5,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:emotion_intensity_percent",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "emotion_intensity_percent",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.667,
+    "outer_false_kill_rate": 1.0
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 64.6,
+     "tpr": 0.821,
+     "fpr": 0.929,
+     "fpr_upper95": 0.975
+    },
+    "direction": "neg_lower"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:tail_burst",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "tail_burst",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.667,
+    "outer_false_kill_rate": 0.571
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 5.5,
+     "tpr": 0.857,
+     "fpr": 0.5,
+     "fpr_upper95": 0.645
+    },
+    "direction": "neg_lower"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:rhetorical_questions",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "rhetorical_questions",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": "neg_higher"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:short_ratio_at_chapter_end",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "short_ratio_at_chapter_end",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 1.0,
+    "outer_false_kill_rate": 0.643
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 19.85,
+     "tpr": 0.821,
+     "fpr": 0.595,
+     "fpr_upper95": 0.73
+    },
+    "direction": "neg_higher"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:strong_pattern_match_count",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "strong_pattern_match_count",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:weak_signal_count",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "weak_signal_count",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:psych_tell_per_1000",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "psych_tell_per_1000",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.667,
+    "outer_false_kill_rate": 0.214
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 4.72,
+     "tpr": 0.857,
+     "fpr": 0.286,
+     "fpr_upper95": 0.436
+    },
+    "direction": "neg_lower"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:speech_tag_ratio",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "speech_tag_ratio",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.667,
+    "outer_false_kill_rate": 0.5
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 0.136,
+     "tpr": 0.821,
+     "fpr": 0.452,
+     "fpr_upper95": 0.601
+    },
+    "direction": "neg_lower"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:bare_speech_tag_ratio",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "bare_speech_tag_ratio",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:action_beat_per_1000",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "action_beat_per_1000",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.667,
+    "outer_false_kill_rate": 0.571
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 75.285,
+     "tpr": 0.821,
+     "fpr": 0.5,
+     "fpr_upper95": 0.645
+    },
+    "direction": "neg_higher"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:simile_per_1000",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "simile_per_1000",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 1.0,
+    "outer_false_kill_rate": 0.917
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 16.96,
+     "tpr": 0.893,
+     "fpr": 0.667,
+     "fpr_upper95": 0.79
+    },
+    "direction": "neg_lower"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:abstract_per_1000",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "abstract_per_1000",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.667,
+    "outer_false_kill_rate": 0.429
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 5.085,
+     "tpr": 0.821,
+     "fpr": 0.5,
+     "fpr_upper95": 0.645
+    },
+    "direction": "neg_lower"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:para_len_cv",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "para_len_cv",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 1.0,
+    "outer_false_kill_rate": 1.0
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 0.72,
+     "tpr": 0.821,
+     "fpr": 0.857,
+     "fpr_upper95": 0.933
+    },
+    "direction": "neg_lower"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:sent_len_cv",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "sent_len_cv",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 1.0,
+    "outer_false_kill_rate": 0.357
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 0.657,
+     "tpr": 0.857,
+     "fpr": 0.405,
+     "fpr_upper95": 0.555
+    },
+    "direction": "neg_lower"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:dash_per_10k",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "dash_per_10k",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:de_very_adj_per_10k",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "de_very_adj_per_10k",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:body_part_per_10k",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "body_part_per_10k",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": "neg_higher"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:vague_simile_per_10k",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "vague_simile_per_10k",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:sensory_inward_per_10k",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "sensory_inward_per_10k",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:slop_adverb_per_10k",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "slop_adverb_per_10k",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.0,
+    "outer_false_kill_rate": 1.0
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 31.075,
+     "tpr": 0.821,
+     "fpr": 1.0,
+     "fpr_upper95": 1.0
+    },
+    "direction": "neg_lower"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:sound_rhetoric_per_10k",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "sound_rhetoric_per_10k",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:ai_default_name_per_10k",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "ai_default_name_per_10k",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:sentence_len_sd",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "sentence_len_sd",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.667,
+    "outer_false_kill_rate": 0.357
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 11.83,
+     "tpr": 0.821,
+     "fpr": 0.31,
+     "fpr_upper95": 0.46
+    },
+    "direction": "neg_lower"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:opening_char_to_name",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "opening_char_to_name",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 1.0,
+    "outer_false_kill_rate": 0.714
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 9.0,
+     "tpr": 0.857,
+     "fpr": 0.619,
+     "fpr_upper95": 0.75
+    },
+    "direction": "neg_higher"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:opening_char_to_event",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "opening_char_to_event",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 1.0,
+    "outer_false_kill_rate": 0.929
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 79.5,
+     "tpr": 0.808,
+     "fpr": 0.81,
+     "fpr_upper95": 0.9
+    },
+    "direction": "neg_higher"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:first_conflict_sent_idx",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "first_conflict_sent_idx",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 1.0,
+    "outer_false_kill_rate": 0.929
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 1.5,
+     "tpr": 0.962,
+     "fpr": 0.857,
+     "fpr_upper95": 0.933
+    },
+    "direction": "neg_higher"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:first_sentence_action",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "first_sentence_action",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": 1.0
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:opening_dialog_ratio",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "opening_dialog_ratio",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 1.0,
+    "outer_false_kill_rate": 0.857
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 0.092,
+     "tpr": 0.857,
+     "fpr": 0.857,
+     "fpr_upper95": 0.933
+    },
+    "direction": "neg_higher"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:probe:setup_only_run",
+   "platform": "qimao",
+   "class": "probe",
+   "name": "setup_only_run",
+   "gate_id": null,
+   "source_report": "platforms/qimao/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 1.0,
+    "outer_false_kill_rate": 1.0
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:criterion:C3-paragraph-wall",
+   "platform": "qimao",
+   "class": "criterion",
+   "name": "C3-paragraph-wall",
+   "source_report": "platforms/qimao/harness/criteria-calibration-report.json",
+   "verdict": "MEASURED_ONLY",
+   "necessity_compliance_pos": null,
+   "ledger_consistency": {
+    "status": "NOT_APPLICABLE",
+    "books_hit": 0,
+    "books_checked": 0
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "无合规方向（编辑措辞为倾向建议）",
+    "ledger=NOT_APPLICABLE",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:criterion:C5-event-in-first-10k",
+   "platform": "qimao",
+   "class": "criterion",
+   "name": "C5-event-in-first-10k",
+   "source_report": "platforms/qimao/harness/criteria-calibration-report.json",
+   "verdict": "EXTERNAL_NORM_PENDING_DISCRIMINATION",
+   "necessity_compliance_pos": 1.0,
+   "ledger_consistency": {
+    "status": "INCONSISTENT",
+    "books_hit": 0,
+    "books_checked": 3
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "ledger=INCONSISTENT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:criterion:C6-setup-two-k",
+   "platform": "qimao",
+   "class": "criterion",
+   "name": "C6-setup-two-k",
+   "source_report": "platforms/qimao/harness/criteria-calibration-report.json",
+   "verdict": "EXTERNAL_NORM_PENDING_DISCRIMINATION",
+   "necessity_compliance_pos": 1.0,
+   "ledger_consistency": {
+    "status": "INCONSISTENT",
+    "books_hit": 0,
+    "books_checked": 3
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "ledger=INCONSISTENT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:criterion:C7-opening-conflict",
+   "platform": "qimao",
+   "class": "criterion",
+   "name": "C7-opening-conflict",
+   "source_report": "platforms/qimao/harness/criteria-calibration-report.json",
+   "verdict": "OBSERVATION_DOWNGRADED",
+   "necessity_compliance_pos": 0.643,
+   "ledger_consistency": {
+    "status": "INCONSISTENT",
+    "books_hit": 1,
+    "books_checked": 3
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "必要符合率 0.643 < 0.80，已降级",
+    "ledger=INCONSISTENT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:criterion:C8-many-names-opening",
+   "platform": "qimao",
+   "class": "criterion",
+   "name": "C8-many-names-opening",
+   "source_report": "platforms/qimao/harness/criteria-calibration-report.json",
+   "verdict": "MEASURED_ONLY",
+   "necessity_compliance_pos": null,
+   "ledger_consistency": {
+    "status": "NOT_APPLICABLE",
+    "books_hit": 0,
+    "books_checked": 0
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "无合规方向（编辑措辞为倾向建议）",
+    "ledger=NOT_APPLICABLE",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:criterion:C9-description-presence",
+   "platform": "qimao",
+   "class": "criterion",
+   "name": "C9-description-presence",
+   "source_report": "platforms/qimao/harness/criteria-calibration-report.json",
+   "verdict": "MEASURED_ONLY",
+   "necessity_compliance_pos": null,
+   "ledger_consistency": {
+    "status": "NOT_APPLICABLE",
+    "books_hit": 0,
+    "books_checked": 0
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "无合规方向（编辑措辞为倾向建议）",
+    "ledger=NOT_APPLICABLE",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:agent_review:fluency-reviewer",
+   "platform": "qimao",
+   "class": "agent_review",
+   "name": "fluency-reviewer",
+   "source_report": "platforms/qimao/harness/agent-calibration-report.json",
+   "verdict": "UNVERIFIED_INSUFFICIENT_INDEPENDENCE",
+   "provenance": "platform_agent",
+   "ledger_consistency": {
+    "status": "PENDING_HUMAN_ALIGNMENT",
+    "detail": "尚无拒稿书复核的人工确认（签约书确认不计入）"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=UNVERIFIED_INSUFFICIENT_INDEPENDENCE",
+    "ledger=PENDING_HUMAN_ALIGNMENT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "qimao:agent_review:pipeline-judge(historical)",
+   "platform": "qimao",
+   "class": "agent_review",
+   "name": "pipeline-judge(historical)",
+   "source_report": "platforms/qimao/harness/agent-calibration-report.json",
+   "verdict": "STRUCTURAL_REFERENCE_ONLY",
+   "provenance": "pipeline_historical",
+   "ledger_consistency": {
+    "status": "PENDING_HUMAN_ALIGNMENT",
+    "detail": "尚无拒稿书复核的人工确认（签约书确认不计入）"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=STRUCTURAL_REFERENCE_ONLY",
+    "provenance=pipeline_historical",
+    "ledger=PENDING_HUMAN_ALIGNMENT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:gate:G2-a/paragraphs_per_1000",
+   "platform": "fanqie",
+   "class": "gate",
+   "name": "paragraphs_per_1000",
+   "gate_id": "G2-a",
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:gate:G3-a/sent_len_median",
+   "platform": "fanqie",
+   "class": "gate",
+   "name": "sent_len_median",
+   "gate_id": "G3-a",
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:gate:G3-b/dialog_ratio",
+   "platform": "fanqie",
+   "class": "gate",
+   "name": "dialog_ratio",
+   "gate_id": "G3-b",
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:gate:G3-c/c_short_chain_max",
+   "platform": "fanqie",
+   "class": "gate",
+   "name": "c_short_chain_max",
+   "gate_id": "G3-c",
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:gate:G6-a/visible_chars",
+   "platform": "fanqie",
+   "class": "gate",
+   "name": "visible_chars",
+   "gate_id": "G6-a",
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:emotion_intensity_percent",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "emotion_intensity_percent",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:tail_burst",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "tail_burst",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:rhetorical_questions",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "rhetorical_questions",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:short_ratio_at_chapter_end",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "short_ratio_at_chapter_end",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:strong_pattern_match_count",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "strong_pattern_match_count",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:weak_signal_count",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "weak_signal_count",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:psych_tell_per_1000",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "psych_tell_per_1000",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:speech_tag_ratio",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "speech_tag_ratio",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:bare_speech_tag_ratio",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "bare_speech_tag_ratio",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:action_beat_per_1000",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "action_beat_per_1000",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:simile_per_1000",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "simile_per_1000",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:abstract_per_1000",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "abstract_per_1000",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:para_len_cv",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "para_len_cv",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:sent_len_cv",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "sent_len_cv",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:dash_per_10k",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "dash_per_10k",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:de_very_adj_per_10k",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "de_very_adj_per_10k",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:body_part_per_10k",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "body_part_per_10k",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:vague_simile_per_10k",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "vague_simile_per_10k",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:sensory_inward_per_10k",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "sensory_inward_per_10k",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:slop_adverb_per_10k",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "slop_adverb_per_10k",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:sound_rhetoric_per_10k",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "sound_rhetoric_per_10k",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:ai_default_name_per_10k",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "ai_default_name_per_10k",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:sentence_len_sd",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "sentence_len_sd",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:opening_char_to_name",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "opening_char_to_name",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:opening_char_to_event",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "opening_char_to_event",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:first_conflict_sent_idx",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "first_conflict_sent_idx",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:first_sentence_action",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "first_sentence_action",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:opening_dialog_ratio",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "opening_dialog_ratio",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:probe:setup_only_run",
+   "platform": "fanqie",
+   "class": "probe",
+   "name": "setup_only_run",
+   "gate_id": null,
+   "source_report": "platforms/fanqie/harness/discrimination-report.json",
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": null,
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NOT_COMPUTABLE_NO_SAMPLES",
+    "lobo=None",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "fanqie:criterion:C4-sentence-50",
+   "platform": "fanqie",
+   "class": "criterion",
+   "name": "C4-sentence-50",
+   "source_report": "platforms/fanqie/harness/criteria-calibration-report.json",
+   "verdict": "MEASURED_ONLY",
+   "necessity_compliance_pos": null,
+   "ledger_consistency": {
+    "status": "NO_NEGATIVES",
+    "books_hit": 0,
+    "books_checked": 0
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "无合规方向（编辑措辞为倾向建议）",
+    "ledger=NO_NEGATIVES",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:gate:ZH-PARA/paragraphs_per_1000",
+   "platform": "zongheng",
+   "class": "gate",
+   "name": "paragraphs_per_1000",
+   "gate_id": "ZH-PARA",
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.825,
+    "outer_false_kill_rate": 0.475
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 45.1,
+     "tpr": 0.801,
+     "fpr": 0.435,
+     "fpr_upper95": 0.509
+    },
+    "direction": "neg_lower"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:gate:ZH-SENT/sent_len_median",
+   "platform": "zongheng",
+   "class": "gate",
+   "name": "sent_len_median",
+   "gate_id": "ZH-SENT",
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.807,
+    "outer_false_kill_rate": 0.881
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 23.75,
+     "tpr": 0.801,
+     "fpr": 0.881,
+     "fpr_upper95": 0.921
+    },
+    "direction": "neg_lower"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:gate:ZH-DIALOG/dialog_ratio",
+   "platform": "zongheng",
+   "class": "gate",
+   "name": "dialog_ratio",
+   "gate_id": "ZH-DIALOG",
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.877,
+    "outer_false_kill_rate": 0.695
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 0.309,
+     "tpr": 0.801,
+     "fpr": 0.701,
+     "fpr_upper95": 0.763
+    },
+    "direction": "neg_lower"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:gate:ZH-CAUSAL/causal_per_1000",
+   "platform": "zongheng",
+   "class": "gate",
+   "name": "causal_per_1000",
+   "gate_id": "ZH-CAUSAL",
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.825,
+    "outer_false_kill_rate": 0.492
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 2.195,
+     "tpr": 0.807,
+     "fpr": 0.475,
+     "fpr_upper95": 0.548
+    },
+    "direction": "neg_lower"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:gate:ZH-LENGTH/visible_chars",
+   "platform": "zongheng",
+   "class": "gate",
+   "name": "visible_chars",
+   "gate_id": "ZH-LENGTH",
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.789,
+    "outer_false_kill_rate": 1.0
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 1473.0,
+     "tpr": 0.801,
+     "fpr": 0.989,
+     "fpr_upper95": 0.997
+    },
+    "direction": "neg_higher"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:emotion_intensity_percent",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "emotion_intensity_percent",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.825,
+    "outer_false_kill_rate": 0.322
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 41.85,
+     "tpr": 0.807,
+     "fpr": 0.322,
+     "fpr_upper95": 0.394
+    },
+    "direction": "neg_lower"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:tail_burst",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "tail_burst",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:rhetorical_questions",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "rhetorical_questions",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.93,
+    "outer_false_kill_rate": 0.78
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 1.5,
+     "tpr": 0.865,
+     "fpr": 0.723,
+     "fpr_upper95": 0.784
+    },
+    "direction": "neg_lower"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:short_ratio_at_chapter_end",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "short_ratio_at_chapter_end",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.842,
+    "outer_false_kill_rate": 0.661
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 18.35,
+     "tpr": 0.801,
+     "fpr": 0.638,
+     "fpr_upper95": 0.706
+    },
+    "direction": "neg_higher"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:strong_pattern_match_count",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "strong_pattern_match_count",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:weak_signal_count",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "weak_signal_count",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:psych_tell_per_1000",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "psych_tell_per_1000",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.825,
+    "outer_false_kill_rate": 0.78
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 16.02,
+     "tpr": 0.801,
+     "fpr": 0.74,
+     "fpr_upper95": 0.799
+    },
+    "direction": "neg_lower"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:speech_tag_ratio",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "speech_tag_ratio",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": "neg_higher"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:bare_speech_tag_ratio",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "bare_speech_tag_ratio",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:action_beat_per_1000",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "action_beat_per_1000",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.825,
+    "outer_false_kill_rate": 0.78
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 67.075,
+     "tpr": 0.807,
+     "fpr": 0.768,
+     "fpr_upper95": 0.824
+    },
+    "direction": "neg_higher"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:simile_per_1000",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "simile_per_1000",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.825,
+    "outer_false_kill_rate": 0.627
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 5.555,
+     "tpr": 0.801,
+     "fpr": 0.616,
+     "fpr_upper95": 0.684
+    },
+    "direction": "neg_higher"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:abstract_per_1000",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "abstract_per_1000",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.807,
+    "outer_false_kill_rate": 0.881
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 12.115,
+     "tpr": 0.813,
+     "fpr": 0.808,
+     "fpr_upper95": 0.859
+    },
+    "direction": "neg_lower"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:para_len_cv",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "para_len_cv",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.842,
+    "outer_false_kill_rate": 0.458
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 0.56,
+     "tpr": 0.807,
+     "fpr": 0.508,
+     "fpr_upper95": 0.581
+    },
+    "direction": "neg_higher"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:sent_len_cv",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "sent_len_cv",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.807,
+    "outer_false_kill_rate": 0.949
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 0.526,
+     "tpr": 0.801,
+     "fpr": 0.887,
+     "fpr_upper95": 0.926
+    },
+    "direction": "neg_higher"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:dash_per_10k",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "dash_per_10k",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": "neg_higher"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:de_very_adj_per_10k",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "de_very_adj_per_10k",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:body_part_per_10k",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "body_part_per_10k",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": "neg_higher"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:vague_simile_per_10k",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "vague_simile_per_10k",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:sensory_inward_per_10k",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "sensory_inward_per_10k",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:slop_adverb_per_10k",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "slop_adverb_per_10k",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": "neg_higher"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:sound_rhetoric_per_10k",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "sound_rhetoric_per_10k",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:ai_default_name_per_10k",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "ai_default_name_per_10k",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:sentence_len_sd",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "sentence_len_sd",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.807,
+    "outer_false_kill_rate": 0.797
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 9.955,
+     "tpr": 0.825,
+     "fpr": 0.768,
+     "fpr_upper95": 0.824
+    },
+    "direction": "neg_higher"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:opening_char_to_name",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "opening_char_to_name",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.807,
+    "outer_false_kill_rate": 0.746
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 7.5,
+     "tpr": 0.812,
+     "fpr": 0.718,
+     "fpr_upper95": 0.779
+    },
+    "direction": "neg_higher"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:opening_char_to_event",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "opening_char_to_event",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.912,
+    "outer_false_kill_rate": 0.61
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 242.5,
+     "tpr": 0.81,
+     "fpr": 0.603,
+     "fpr_upper95": 0.673
+    },
+    "direction": "neg_higher"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:first_conflict_sent_idx",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "first_conflict_sent_idx",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.877,
+    "outer_false_kill_rate": 0.763
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 6.5,
+     "tpr": 0.823,
+     "fpr": 0.73,
+     "fpr_upper95": 0.79
+    },
+    "direction": "neg_higher"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:first_sentence_action",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "first_sentence_action",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:opening_dialog_ratio",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "opening_dialog_ratio",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": 0.825,
+    "outer_false_kill_rate": 0.525
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": {
+     "threshold": 0.209,
+     "tpr": 0.801,
+     "fpr": 0.503,
+     "fpr_upper95": 0.576
+    },
+    "direction": "neg_lower"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:setup_only_run",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "setup_only_run",
+   "gate_id": null,
+   "source_report": "platforms/zongheng/harness/discrimination-report.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": true,
+   "same_frame": "zongheng_store_c0",
+   "lobo": {
+    "status": "OK",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_VALID_OPERATING_POINT",
+    "books_hit": 0,
+    "books_checked": 0,
+    "strict_point": null,
+    "direction": null
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION（同框子集）",
+    "lobo=OK",
+    "ledger=NO_VALID_OPERATING_POINT",
+    "未获人工批准"
+   ]
+  },
+  {
+   "id": "zongheng:probe:emo_d",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "emo_d",
+   "gate_id": "density-gate",
+   "source_report": "platforms/_core/data/gate-ladder-audit.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "NOT_RUN",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_NEGATIVES"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "fpr_upper95=0.378> 门槛0.25"
+   ],
+   "note": "2026-11-12 对抗评审后补登记：该指标未过项目自己的判别力阶梯，**不得**写成「已达成」。"
+  },
+  {
+   "id": "zongheng:probe:dlg",
+   "platform": "zongheng",
+   "class": "probe",
+   "name": "dlg",
+   "gate_id": "density-gate",
+   "source_report": "platforms/_core/data/gate-ladder-audit.json",
+   "verdict": "NO_SEPARATION",
+   "same_frame_applied": false,
+   "same_frame": null,
+   "lobo": {
+    "status": "NOT_RUN",
+    "outer_hit_rate": null,
+    "outer_false_kill_rate": null
+   },
+   "ledger_consistency": {
+    "status": "NO_NEGATIVES"
+   },
+   "approved_by_human": false,
+   "eligible": false,
+   "blockers": [
+    "verdict=NO_SEPARATION",
+    "fpr_upper95=0.973> 门槛0.25"
+   ],
+   "note": "2026-11-12 对抗评审后补登记：该指标未过项目自己的判别力阶梯，**不得**写成「已达成」。"
+  }
+ ],
+ "demotions": []
+}

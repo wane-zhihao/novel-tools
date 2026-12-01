@@ -1,0 +1,18 @@
+{
+ "platform": "qimao",
+ "book_id": "12792057",
+ "url": "https://www.qimao.com/shuku/12792057/",
+ "fetched": "2026-11-08",
+ "html_sha256": "b60f093cfff95dc0795f93e8c737b2d211aa7a34af609292ed11e2b465808232",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "platform": "qimao",
+  "signed_label": true,
+  "signed_evidence_text": "签约作品",
+  "is_original_raw": "c",
+  "is_original_resolved": null,
+  "title": "错嫁随军：新婚夜冷面军少沦陷了免费阅读-姜珍霓,周厉骁-免费小说全文-作者-桃三月作品-七猫中文网",
+  "cross_check": "UNKNOWN",
+  "parse_note": "is_sign/status 不采信（IIFE 形参引用，未签约书亦可能为 1）"
+ }
+}

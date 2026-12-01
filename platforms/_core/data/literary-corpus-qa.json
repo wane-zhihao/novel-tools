@@ -1,0 +1,43 @@
+{
+ "root": "F:\\小说\\platforms\\_core\\corpus\\literary_pd_release",
+ "passed": true,
+ "summary": {
+  "books": 16,
+  "works": 122,
+  "cjk_chars": 553165,
+  "blocked": 0,
+  "authors": 13,
+  "forms": {
+   "fiction": 11,
+   "prose": 5
+  },
+  "max_author_cjk_share": 0.2942
+ },
+ "findings": [],
+ "note": "PUBLIC_DOMAIN_LITERARY 仅作工艺参照，绝不是签约正例。",
+ "coverage": {
+  "passed": true,
+  "failed": [],
+  "thresholds": {
+   "authors": 10,
+   "works": 100,
+   "cjk_chars": 500000,
+   "forms": [
+    "fiction",
+    "prose"
+   ],
+   "max_author_cjk_share": 0.35
+  },
+  "observed": {
+   "authors": 13,
+   "works": 122,
+   "cjk_chars": 553165,
+   "forms": [
+    "fiction",
+    "prose"
+   ],
+   "max_author_cjk_share": 0.2942
+  },
+  "note": "覆盖门槛只说明「样本框够不够宽」，不说明选材文学质量；文学参照组永远不是签约标签。"
+ }
+}

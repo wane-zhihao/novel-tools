@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1587467",
+ "url": "https://book.zongheng.com/book/1587467.html",
+ "fetched": "2026-11-11",
+ "html_sha256": "0532d6227456d4128858b77b57887fa7e4af4b0e6f020a3ec711f9d5604c001a",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": true,
+  "status": "已完结",
+  "author": "青云图",
+  "category": "都市",
+  "title": "官海浮沉：从选调生到权势之巅"
+ }
+}

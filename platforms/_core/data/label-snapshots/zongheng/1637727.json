@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1637727",
+ "url": "https://book.zongheng.com/book/1637727.html",
+ "fetched": "2026-11-09",
+ "html_sha256": "cbf1b3b27a2c39f74c9e6f7bf2d46ea4ed357ae7d63251398838e6aedb3f5fe2",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": false,
+  "status": "已完结",
+  "author": "龙腾帝",
+  "category": "科幻",
+  "title": "方舟三号冒险"
+ }
+}

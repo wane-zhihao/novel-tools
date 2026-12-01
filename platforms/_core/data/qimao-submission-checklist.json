@@ -1,0 +1,277 @@
+{
+  "version": 2,
+  "updated": "2026-11-06",
+  "platform": "qimao",
+  "note": "七猫投稿前检查标准库。每条必须附编辑原文出处（文件+行号），无出处的不得收录。分三档：BLOCK=编辑明说的直接拒稿项；WARN=编辑点名的内容问题（改稿方向，需人判断）；INFO=需要人判断的匹配性提示。三档都不做平台达标判定。",
+  "scope_note": "本库只覆盖「编辑公开写过的口径」，不覆盖编辑未公开的主观判断。编辑原话里未给数字阈值的条目，只报测量值不给合格线。",
+  "submission_rules": {
+    "source": {
+      "file": "platforms/qimao/corpus/005__第三讲｜投稿签约方式：网站直投VS邮箱投稿-七猫作家交流区.md",
+      "quotes": [
+        "七猫、奇妙站点：需上传 2万字 正文。",
+        "开篇 1万字 正文。完整的 作品大纲",
+        "编辑会在收到投稿后进行审阅，通常需要等待 3-5个工作日 会收到编辑的反馈结果。"
+      ]
+    },
+    "min_cjk_zhitu": 20000,
+    "min_cjk_neitou": 10000,
+    "outline_required": false,
+    "outline_note": "官方原文「非必选，有大纲可加快审核速度和过稿率」——大纲是加速项不是门槛。"
+  },
+  "criteria": [
+    {
+      "id": "Q01-wordcount",
+      "tier": "BLOCK",
+      "name": "正文字数门槛",
+      "test": "正文累计汉字数 ≥ 20000（直投）或 ≥ 10000（内投）",
+      "basis": "官方课程明文要求",
+      "source": {
+        "file": "platforms/qimao/corpus/005__第三讲｜投稿签约方式：网站直投VS邮箱投稿-七猫作家交流区.md",
+        "quote": "七猫、奇妙站点：需上传 2万字 正文。",
+        "quote_type": "verbatim"
+      }
+    },
+    {
+      "id": "Q02-scattered-submission",
+      "tier": "BLOCK",
+      "name": "禁止散投",
+      "test": "投稿必须是单个整合文档；不得一章一封、每封几百字",
+      "basis": "编辑列为「投递格式有问题」，直接导致关闭",
+      "source": {
+        "file": "platforms/qimao/corpus/017__新人必看！什么样的稿子会被一眼拒！！-七猫作家交流区.md",
+        "quote": "文档零散投递\n一章发一个邮件，一篇文拆成十几二十封邮件发给编辑，每封邮件点进去只有几百字。",
+        "quote_type": "verbatim"
+      }
+    },
+    {
+      "id": "Q03-one-editor",
+      "tier": "BLOCK",
+      "name": "一稿一投、只投一位编辑",
+      "test": "只投一位编辑；不得同时投多家或全体编辑",
+      "basis": "编辑列为「投递格式有问题」",
+      "source": {
+        "file": "platforms/qimao/corpus/017__新人必看！什么样的稿子会被一眼拒！！-七猫作家交流区.md",
+        "quote": "收件人显示多个编辑，不仅同时投多家网站，还把七猫男女频全体编辑都投一遍。",
+        "quote_type": "verbatim"
+      }
+    },
+    {
+      "id": "Q04-original-first-post",
+      "tier": "BLOCK",
+      "name": "非原创首发",
+      "test": "非抄袭、非中译中、未在外站发布过；无明显融梗",
+      "basis": "编辑列为「非原创首发」，不接收此类作品",
+      "source": {
+        "file": "platforms/qimao/corpus/017__新人必看！什么样的稿子会被一眼拒！！-七猫作家交流区.md",
+        "quote": "已经在外站发布过的作品，再往七猫投递，编辑不接收此类作品。",
+        "quote_type": "verbatim"
+      }
+    },
+    {
+      "id": "Q05-format-paragraph",
+      "tier": "BLOCK",
+      "name": "段落不可粘连",
+      "test": "单段汉字数 ≤ 150（实证：七猫签约语料 4159 段中位 19、p95=47、最长 122，0 段超 150）",
+      "basis": "编辑列为「不遵守基本的写作规范」；阈值由签约语料段落分布实测确定",
+      "source": {
+        "file": "platforms/qimao/corpus/017__新人必看！什么样的稿子会被一眼拒！！-七猫作家交流区.md",
+        "quote": "不分段，所有段落挤在一起，毫无排版。",
+        "quote_type": "verbatim"
+      },
+      "threshold_cjk": 150,
+      "measurement": "platforms/qimao/corpus/positive* 全部章节正文段落（4159 段）：max=122, p99=62, p95=47, median=19"
+    },
+    {
+      "id": "Q06-format-punctuation",
+      "tier": "BLOCK",
+      "name": "标点规范",
+      "test": "逗号/句号/感叹号/问号/引号配对正确，无半角误用",
+      "basis": "编辑列为「不遵守基本的写作规范」",
+      "source": {
+        "file": "platforms/qimao/corpus/017__新人必看！什么样的稿子会被一眼拒！！-七猫作家交流区.md",
+        "quote": "标点符号胡乱使用，不知道如何合理使用逗号、句号、感叹号、问号、引号等，导致文章无法卒读。",
+        "quote_type": "verbatim"
+      }
+    },
+    {
+      "id": "Q07-typo",
+      "tier": "BLOCK",
+      "name": "错别字",
+      "test": "错别字不得影响阅读（人眼抽查为主）",
+      "basis": "编辑列为「不遵守基本的写作规范」",
+      "source": {
+        "file": "platforms/qimao/corpus/017__新人必看！什么样的稿子会被一眼拒！！-七猫作家交流区.md",
+        "quote": "错别字过多，可能是手打之后不检查，也可能是语音输入，同音错别字多到影响阅读。",
+        "quote_type": "verbatim"
+      }
+    },
+    {
+      "id": "Q08-name-consistency",
+      "tier": "BLOCK",
+      "name": "人名不得错乱",
+      "test": "同一人名在全书不得出现两种写法",
+      "basis": "编辑列为「不遵守基本的写作规范」",
+      "source": {
+        "file": "platforms/qimao/corpus/017__新人必看！什么样的稿子会被一眼拒！！-七猫作家交流区.md",
+        "quote": "人名错乱，主角一会儿叫这个名字，一会儿叫那个名字。",
+        "quote_type": "verbatim"
+      }
+    },
+    {
+      "id": "Q09-content-harm",
+      "tier": "BLOCK",
+      "name": "题材内容合规",
+      "test": "涉军涉政导向、擦边低俗、暴力血腥、校园霸凌、未成年人负面、三观崩坏等不得出现（需人工过一遍）",
+      "basis": "编辑列为「题材内容有害」，直接不合规",
+      "source": {
+        "file": "platforms/qimao/corpus/017__新人必看！什么样的稿子会被一眼拒！！-七猫作家交流区.md",
+        "quote": "题材内容有害\n涉军涉政、导向不正的，有违道德、有悖伦理、涉及法规的，违反审核要求的。\n辱骂编辑的，举报其他作者的，为了个人情绪排泄，",
+        "quote_type": "verbatim"
+      }
+    },
+    {
+      "id": "Q10-no-ai-dump",
+      "tier": "BLOCK",
+      "name": "AI 代写过多",
+      "test": "不得出现大篇幅水文、逻辑不清晰、前文没出现的人物、场景脱节、段落重复、情节复制粘贴（人眼抽查）",
+      "basis": "编辑单列一条「AI辅助创作过多」",
+      "source": {
+        "file": "platforms/qimao/corpus/017__新人必看！什么样的稿子会被一眼拒！！-七猫作家交流区.md",
+        "quote": "大篇幅水文、逻辑不清晰、前言不搭后语、出现前文没有的人物、转折过于生硬、场景严重脱节、前后题材风格不一致、段落重复、情节复制粘贴等。",
+        "quote_type": "verbatim"
+      }
+    },
+    {
+      "id": "Q11-format-file",
+      "tier": "BLOCK",
+      "name": "投稿文件可打开",
+      "test": "不得是乱码 txt、压缩包、加密文档、限时链接；须为正常 word 文档",
+      "basis": "编辑列为「投递格式有问题」，直接打不开",
+      "source": {
+        "file": "platforms/qimao/corpus/017__新人必看！什么样的稿子会被一眼拒！！-七猫作家交流区.md",
+        "quote": "上传分章节压缩包、全是乱码的txt、加密的word文档、有分享时效的小程序文档链接。",
+        "quote_type": "verbatim"
+      }
+    },
+    {
+      "id": "Q12-event-in-first-10k",
+      "tier": "WARN",
+      "name": "前 1 万字必须有实质剧情",
+      "test": "前 1 万字内出现实质剧情推进（首个事件/冲突的字位）——自动判据只作提示，需人读",
+      "basis": "编辑列为「未达到一定的网文写作水平」；未给数字阈值，故只作 WARN",
+      "source": {
+        "file": "platforms/qimao/corpus/017__新人必看！什么样的稿子会被一眼拒！！-七猫作家交流区.md",
+        "quote": "⑤节奏过慢，前1w字都在交代背景架构，没有任何实质性剧情。",
+        "quote_type": "verbatim"
+      }
+    },
+    {
+      "id": "Q13-no-background-dump",
+      "tier": "WARN",
+      "name": "开篇不得大段铺设定",
+      "test": "开篇不得以大段背景/设定铺陈开场（事件应在前）",
+      "basis": "编辑列为「写作能力硬伤」",
+      "source": {
+        "file": "platforms/qimao/corpus/017__新人必看！什么样的稿子会被一眼拒！！-七猫作家交流区.md",
+        "quote": "②开篇设定过于复杂，大篇幅硬铺背景，不推剧情。",
+        "quote_type": "verbatim"
+      }
+    },
+    {
+      "id": "Q14-hook-in-first-chapter",
+      "tier": "WARN",
+      "name": "第一章要有冲突与情绪",
+      "test": "第一章应有矛盾冲突并调动情绪（不得以设定铺陈开场）",
+      "basis": "编辑开篇教学原文",
+      "source": {
+        "file": "platforms/qimao/corpus/014__【七猫五星作家分享】还不会在七猫写开篇？简单3步让读者眼前一亮！-七猫作家交流区.md",
+        "quote": "要有矛盾冲突\n这也是最重要的一点。\n何为矛盾冲突？\n例如：\n女主要吃饭，有人要掀桌。\n渣男在",
+        "quote_type": "verbatim"
+      }
+    },
+    {
+      "id": "Q15-mainline-clear",
+      "tier": "WARN",
+      "name": "主线须可辨",
+      "test": "读者能说出主角要做什么（主线不清＝剧情混乱）",
+      "basis": "编辑列为「写作能力硬伤」",
+      "source": {
+        "file": "platforms/qimao/corpus/017__新人必看！什么样的稿子会被一眼拒！！-七猫作家交流区.md",
+        "quote": "①剧情非常混乱，通篇看下来不知道作者要表达什么，找不到剧情主线，人物没有行事动机。",
+        "quote_type": "verbatim"
+      }
+    },
+    {
+      "id": "Q16-payoff-present",
+      "tier": "WARN",
+      "name": "须有看点与钩子",
+      "test": "存在明确看点（核心梗/冲突），且章节间有牵引",
+      "basis": "编辑列为「未达到一定的网文写作水平」",
+      "source": {
+        "file": "platforms/qimao/corpus/017__新人必看！什么样的稿子会被一眼拒！！-七猫作家交流区.md",
+        "quote": "故事没有看点，或者核心看点薄弱，平铺直叙，不设置钩子，拉扯感缺失，让人没有看下去的欲望。",
+        "quote_type": "verbatim"
+      }
+    },
+    {
+      "id": "Q17-logic-consistent",
+      "tier": "WARN",
+      "name": "逻辑与动机须自洽",
+      "test": "人物行事动机前后不矛盾；设定不割裂；数值不随意",
+      "basis": "编辑列为「写作能力硬伤」",
+      "source": {
+        "file": "platforms/qimao/corpus/017__新人必看！什么样的稿子会被一眼拒！！-七猫作家交流区.md",
+        "quote": "⑥行文逻辑较弱，人物行事动机前后有出入，作者无法自圆其说，让读者感到降智。",
+        "quote_type": "verbatim"
+      }
+    },
+    {
+      "id": "Q18-immediacy",
+      "tier": "WARN",
+      "name": "代入感与描写",
+      "test": "不能全篇直白推情节；须有人物与心理描写",
+      "basis": "编辑列为「未达到一定的网文写作水平」",
+      "source": {
+        "file": "platforms/qimao/corpus/017__新人必看！什么样的稿子会被一眼拒！！-七猫作家交流区.md",
+        "quote": "④代入感比较差，描写不足，全篇都是直白快速的推情节，没有人物描写和心理描写，转折突兀。",
+        "quote_type": "verbatim"
+      }
+    },
+    {
+      "id": "Q19-viewpoint",
+      "tier": "WARN",
+      "name": "视角与出场因果",
+      "test": "视角不频繁切换；人物出场须有缘由",
+      "basis": "编辑列为「写作能力硬伤」",
+      "source": {
+        "file": "platforms/qimao/corpus/017__新人必看！什么样的稿子会被一眼拒！！-七猫作家交流区.md",
+        "quote": "③叙事顺序杂乱，视角切换频繁，分不清谁是主角，人物出场没有缘由，逻辑跳脱。",
+        "quote_type": "verbatim"
+      }
+    },
+    {
+      "id": "Q20-not-pure-dialogue",
+      "tier": "WARN",
+      "name": "不得纯对话",
+      "test": "不得整章/通篇只有对话而无细节描写",
+      "basis": "编辑列为「不遵守基本的写作规范」",
+      "source": {
+        "file": "platforms/qimao/corpus/017__新人必看！什么样的稿子会被一眼拒！！-七猫作家交流区.md",
+        "quote": "⑤纯对话，把网文当对话写，毫无细节描写。",
+        "quote_type": "verbatim"
+      }
+    },
+    {
+      "id": "Q21-genre-fit",
+      "tier": "INFO",
+      "name": "题材与当期收稿方向匹配",
+      "test": "人工比对当期编辑收稿方向（语料 016 收录 10 位编辑的方向与 48 部参考作品）",
+      "basis": "平台公开的当期收稿方向",
+      "source": {
+        "file": "platforms/qimao/corpus/016__@所有男频作者！12月七猫男频收稿方向来了🎉-七猫作家交流区.md",
+        "quote": "都市文收稿方向：\n常见套路+微创新开篇切入\n有男女情绪和矛盾拉扯\n主收“高手下山”、“年代后悔流”等\n参考作品：\n《离婚后，她放弃白月光",
+        "quote_type": "verbatim"
+      }
+    }
+  ]
+}

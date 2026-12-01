@@ -1,0 +1,1626 @@
+{
+ "n_books": 49,
+ "n_features": 69,
+ "lobo_auc": 0.9672413793103448,
+ "lobo_accuracy": 0.8979591836734694,
+ "permutation_p": 0.047619047619047616,
+ "perms": 20,
+ "top_features": [
+  {
+   "metric": "para_len_cv",
+   "coef": -0.7179
+  },
+  {
+   "metric": "avg_emotion_pct",
+   "coef": 0.5914
+  },
+  {
+   "metric": "prose_para_max",
+   "coef": -0.5378
+  },
+  {
+   "metric": "short_para_ratio",
+   "coef": 0.5373
+  },
+  {
+   "metric": "c_distinct_names",
+   "coef": 0.5327
+  },
+  {
+   "metric": "simile_per_1000",
+   "coef": -0.4841
+  },
+  {
+   "metric": "bare_speech_tag_ratio",
+   "coef": -0.4663
+  },
+  {
+   "metric": "number_per_1000",
+   "coef": 0.4109
+  },
+  {
+   "metric": "causal_per_1000",
+   "coef": 0.3883
+  },
+  {
+   "metric": "ai_default_name_per_10k",
+   "coef": -0.3877
+  },
+  {
+   "metric": "avg_rhetorical_per_chap",
+   "coef": 0.3799
+  },
+  {
+   "metric": "idiom_per_1000",
+   "coef": -0.3788
+  },
+  {
+   "metric": "multi_actor_sent_ratio",
+   "coef": 0.3751
+  },
+  {
+   "metric": "prose_max_dialog_run",
+   "coef": -0.3701
+  },
+  {
+   "metric": "rhetorics",
+   "coef": 0.3693
+  }
+ ],
+ "lobo_feature_importance": [
+  {
+   "feature": "para_len_cv",
+   "feature_index": 43,
+   "mean_coef": -0.71,
+   "mean_abs_coef": 0.71,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "avg_emotion_pct",
+   "feature_index": 6,
+   "mean_coef": 0.5885,
+   "mean_abs_coef": 0.5885,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "prose_para_max",
+   "feature_index": 48,
+   "mean_coef": -0.532,
+   "mean_abs_coef": 0.532,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "short_para_ratio",
+   "feature_index": 61,
+   "mean_coef": 0.5312,
+   "mean_abs_coef": 0.5312,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "c_distinct_names",
+   "feature_index": 13,
+   "mean_coef": 0.5219,
+   "mean_abs_coef": 0.5219,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "simile_per_1000",
+   "feature_index": 62,
+   "mean_coef": -0.4785,
+   "mean_abs_coef": 0.4785,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "bare_speech_tag_ratio",
+   "feature_index": 10,
+   "mean_coef": -0.4593,
+   "mean_abs_coef": 0.4593,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "number_per_1000",
+   "feature_index": 42,
+   "mean_coef": 0.4043,
+   "mean_abs_coef": 0.4043,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "causal_per_1000",
+   "feature_index": 22,
+   "mean_coef": 0.3887,
+   "mean_abs_coef": 0.3887,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "ai_default_name_per_10k",
+   "feature_index": 4,
+   "mean_coef": -0.3814,
+   "mean_abs_coef": 0.3814,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "avg_rhetorical_per_chap",
+   "feature_index": 7,
+   "mean_coef": 0.3742,
+   "mean_abs_coef": 0.3742,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "multi_actor_sent_ratio",
+   "feature_index": 37,
+   "mean_coef": 0.3701,
+   "mean_abs_coef": 0.3701,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "idiom_per_1000",
+   "feature_index": 35,
+   "mean_coef": -0.3698,
+   "mean_abs_coef": 0.3698,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "rhetorics",
+   "feature_index": 54,
+   "mean_coef": 0.3638,
+   "mean_abs_coef": 0.3638,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "prose_max_dialog_run",
+   "feature_index": 47,
+   "mean_coef": -0.3583,
+   "mean_abs_coef": 0.3583,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "paragraphs_per_1000",
+   "feature_index": 45,
+   "mean_coef": 0.3459,
+   "mean_abs_coef": 0.3459,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "question_per_1000",
+   "feature_index": 53,
+   "mean_coef": 0.3329,
+   "mean_abs_coef": 0.3329,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "dialog_sent_mean",
+   "feature_index": 33,
+   "mean_coef": -0.3274,
+   "mean_abs_coef": 0.3274,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "para_len_mean",
+   "feature_index": 44,
+   "mean_coef": -0.3225,
+   "mean_abs_coef": 0.3225,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "de_very_adj_per_10k",
+   "feature_index": 29,
+   "mean_coef": -0.3201,
+   "mean_abs_coef": 0.3201,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "c_attr_lag_median",
+   "feature_index": 12,
+   "mean_coef": 0.3102,
+   "mean_abs_coef": 0.3102,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "slop_adverb_per_10k",
+   "feature_index": 63,
+   "mean_coef": -0.3013,
+   "mean_abs_coef": 0.3013,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "alias_head_ratio",
+   "feature_index": 5,
+   "mean_coef": -0.2676,
+   "mean_abs_coef": 0.2676,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "vague_simile_per_10k",
+   "feature_index": 66,
+   "mean_coef": 0.2506,
+   "mean_abs_coef": 0.2506,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "c_short_chain_max",
+   "feature_index": 21,
+   "mean_coef": -0.2461,
+   "mean_abs_coef": 0.2461,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "dash_per_10k",
+   "feature_index": 27,
+   "mean_coef": -0.2457,
+   "mean_abs_coef": 0.2457,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "dialog_punct_count",
+   "feature_index": 31,
+   "mean_coef": 0.2281,
+   "mean_abs_coef": 0.2281,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "avg_tail_burst",
+   "feature_index": 9,
+   "mean_coef": -0.2186,
+   "mean_abs_coef": 0.2186,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "action_chain_max",
+   "feature_index": 2,
+   "mean_coef": -0.2012,
+   "mean_abs_coef": 0.2012,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "psych_tell_per_1000",
+   "feature_index": 52,
+   "mean_coef": 0.192,
+   "mean_abs_coef": 0.192,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "avg_short_at_end",
+   "feature_index": 8,
+   "mean_coef": -0.1904,
+   "mean_abs_coef": 0.1904,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "c_far_attr_ratio",
+   "feature_index": 14,
+   "mean_coef": 0.1666,
+   "mean_abs_coef": 0.1668,
+   "sign_stability": 0.9796,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "head100_completeness",
+   "feature_index": 34,
+   "mean_coef": -0.1662,
+   "mean_abs_coef": 0.1662,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "prose_dialog_pct",
+   "feature_index": 46,
+   "mean_coef": 0.162,
+   "mean_abs_coef": 0.162,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "sensory_inward_per_10k",
+   "feature_index": 55,
+   "mean_coef": 0.1527,
+   "mean_abs_coef": 0.1527,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "body_part_per_10k",
+   "feature_index": 11,
+   "mean_coef": -0.141,
+   "mean_abs_coef": 0.141,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "sents",
+   "feature_index": 60,
+   "mean_coef": -0.1292,
+   "mean_abs_coef": 0.1292,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "dialog_count",
+   "feature_index": 30,
+   "mean_coef": -0.12,
+   "mean_abs_coef": 0.12,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "action_beat_per_1000",
+   "feature_index": 1,
+   "mean_coef": 0.115,
+   "mean_abs_coef": 0.1152,
+   "sign_stability": 0.9796,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "c_numbers_per_1000",
+   "feature_index": 15,
+   "mean_coef": -0.1131,
+   "mean_abs_coef": 0.1131,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "sound_rhetoric_per_10k",
+   "feature_index": 64,
+   "mean_coef": 0.108,
+   "mean_abs_coef": 0.108,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "c_pron_start_ratio",
+   "feature_index": 16,
+   "mean_coef": -0.1035,
+   "mean_abs_coef": 0.1035,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "classical_per_1000",
+   "feature_index": 26,
+   "mean_coef": 0.1014,
+   "mean_abs_coef": 0.1014,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "c_quote_paras",
+   "feature_index": 17,
+   "mean_coef": -0.0892,
+   "mean_abs_coef": 0.0892,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "de_per_1000",
+   "feature_index": 28,
+   "mean_coef": 0.0884,
+   "mean_abs_coef": 0.0889,
+   "sign_stability": 0.9592,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "dialog_ratio",
+   "feature_index": 32,
+   "mean_coef": 0.0771,
+   "mean_abs_coef": 0.0771,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "narration_ratio",
+   "feature_index": 41,
+   "mean_coef": -0.0771,
+   "mean_abs_coef": 0.0771,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "action_density",
+   "feature_index": 3,
+   "mean_coef": 0.0721,
+   "mean_abs_coef": 0.073,
+   "sign_stability": 0.9796,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "c_sent_p90",
+   "feature_index": 20,
+   "mean_coef": -0.0729,
+   "mean_abs_coef": 0.0729,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "long_sent_ratio",
+   "feature_index": 36,
+   "mean_coef": -0.0701,
+   "mean_abs_coef": 0.0718,
+   "sign_stability": 0.9796,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "visible_chars_v1",
+   "feature_index": 68,
+   "mean_coef": -0.0679,
+   "mean_abs_coef": 0.0679,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "sent_len_cv",
+   "feature_index": 56,
+   "mean_coef": 0.0667,
+   "mean_abs_coef": 0.0678,
+   "sign_stability": 0.9592,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "prose_short_para_pct",
+   "feature_index": 50,
+   "mean_coef": 0.0663,
+   "mean_abs_coef": 0.0663,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "prose_para_median",
+   "feature_index": 49,
+   "mean_coef": -0.0628,
+   "mean_abs_coef": 0.0628,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "sent_len_median",
+   "feature_index": 58,
+   "mean_coef": -0.0546,
+   "mean_abs_coef": 0.056,
+   "sign_stability": 0.9796,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "chars",
+   "feature_index": 24,
+   "mean_coef": -0.0545,
+   "mean_abs_coef": 0.0545,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "cjk_chars",
+   "feature_index": 25,
+   "mean_coef": -0.0545,
+   "mean_abs_coef": 0.0545,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "visible_chars",
+   "feature_index": 67,
+   "mean_coef": -0.0545,
+   "mean_abs_coef": 0.0545,
+   "sign_stability": 1.0,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "speech_tag_ratio",
+   "feature_index": 65,
+   "mean_coef": 0.0484,
+   "mean_abs_coef": 0.0512,
+   "sign_stability": 0.9592,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "abstract_per_1000",
+   "feature_index": 0,
+   "mean_coef": 0.0356,
+   "mean_abs_coef": 0.0459,
+   "sign_stability": 0.9592,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "sent_len_mean",
+   "feature_index": 57,
+   "mean_coef": -0.038,
+   "mean_abs_coef": 0.0388,
+   "sign_stability": 0.9796,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "c_sent_p50",
+   "feature_index": 19,
+   "mean_coef": -0.0355,
+   "mean_abs_coef": 0.0363,
+   "sign_stability": 0.9796,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "names_found",
+   "feature_index": 38,
+   "mean_coef": 0.0288,
+   "mean_abs_coef": 0.0339,
+   "sign_stability": 0.9184,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  },
+  {
+   "feature": "narr_sent_mean",
+   "feature_index": 39,
+   "mean_coef": -0.0296,
+   "mean_abs_coef": 0.0307,
+   "sign_stability": 0.9796,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "sentence_len_sd",
+   "feature_index": 59,
+   "mean_coef": -0.0221,
+   "mean_abs_coef": 0.0223,
+   "sign_stability": 0.9592,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "narration_action_density",
+   "feature_index": 40,
+   "mean_coef": -0.0148,
+   "mean_abs_coef": 0.0197,
+   "sign_stability": 0.898,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "prose_tag_rate",
+   "feature_index": 51,
+   "mean_coef": -0.009,
+   "mean_abs_coef": 0.0173,
+   "sign_stability": 0.8367,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "c_sent_max",
+   "feature_index": 18,
+   "mean_coef": -0.0155,
+   "mean_abs_coef": 0.0169,
+   "sign_stability": 0.9184,
+   "folds": 49,
+   "direction": "lower_is_signed"
+  },
+  {
+   "feature": "chapters",
+   "feature_index": 23,
+   "mean_coef": 0.0,
+   "mean_abs_coef": 0.0,
+   "sign_stability": 0.0,
+   "folds": 49,
+   "direction": "higher_is_signed"
+  }
+ ],
+ "counterfactual_effects": [
+  {
+   "feature": "para_len_cv",
+   "feature_index": 43,
+   "mean_abs_prob_shift": 0.0721,
+   "signed_median": 0.564,
+   "unsigned_median": 0.744,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "avg_emotion_pct",
+   "feature_index": 6,
+   "mean_abs_prob_shift": 0.0612,
+   "signed_median": 56.35,
+   "unsigned_median": 26.8,
+   "direction": "higher_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "short_para_ratio",
+   "feature_index": 61,
+   "mean_abs_prob_shift": 0.0382,
+   "signed_median": 0.9215,
+   "unsigned_median": 0.7163,
+   "direction": "higher_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "c_distinct_names",
+   "feature_index": 13,
+   "mean_abs_prob_shift": 0.0345,
+   "signed_median": 9.8333,
+   "unsigned_median": 10.0,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "causal_per_1000",
+   "feature_index": 22,
+   "mean_abs_prob_shift": 0.034,
+   "signed_median": 2.25,
+   "unsigned_median": 0.8767,
+   "direction": "higher_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "prose_para_max",
+   "feature_index": 48,
+   "mean_abs_prob_shift": 0.034,
+   "signed_median": 66.5,
+   "unsigned_median": 131.0,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "simile_per_1000",
+   "feature_index": 62,
+   "mean_abs_prob_shift": 0.0331,
+   "signed_median": 5.8615,
+   "unsigned_median": 23.483,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "question_per_1000",
+   "feature_index": 53,
+   "mean_abs_prob_shift": 0.0306,
+   "signed_median": 7.5467,
+   "unsigned_median": 2.9033,
+   "direction": "higher_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "paragraphs_per_1000",
+   "feature_index": 45,
+   "mean_abs_prob_shift": 0.0298,
+   "signed_median": 47.8333,
+   "unsigned_median": 31.6333,
+   "direction": "higher_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "dialog_sent_mean",
+   "feature_index": 33,
+   "mean_abs_prob_shift": 0.0288,
+   "signed_median": 4.5,
+   "unsigned_median": 21.4667,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "idiom_per_1000",
+   "feature_index": 35,
+   "mean_abs_prob_shift": 0.0241,
+   "signed_median": 105.03,
+   "unsigned_median": 108.0567,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "avg_rhetorical_per_chap",
+   "feature_index": 7,
+   "mean_abs_prob_shift": 0.024,
+   "signed_median": 1.0,
+   "unsigned_median": 0.3,
+   "direction": "higher_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "c_attr_lag_median",
+   "feature_index": 12,
+   "mean_abs_prob_shift": 0.0238,
+   "signed_median": 0.3333,
+   "unsigned_median": 0.0,
+   "direction": "higher_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "rhetorics",
+   "feature_index": 54,
+   "mean_abs_prob_shift": 0.0228,
+   "signed_median": 3.0,
+   "unsigned_median": 1.0,
+   "direction": "higher_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "number_per_1000",
+   "feature_index": 42,
+   "mean_abs_prob_shift": 0.0205,
+   "signed_median": 1.0217,
+   "unsigned_median": 0.0,
+   "direction": "higher_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "prose_max_dialog_run",
+   "feature_index": 47,
+   "mean_abs_prob_shift": 0.0183,
+   "signed_median": 4.0,
+   "unsigned_median": 3.0,
+   "direction": "higher_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "dialog_punct_count",
+   "feature_index": 31,
+   "mean_abs_prob_shift": 0.0169,
+   "signed_median": 53.5,
+   "unsigned_median": 18.0,
+   "direction": "higher_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "para_len_mean",
+   "feature_index": 44,
+   "mean_abs_prob_shift": 0.0143,
+   "signed_median": 21.0,
+   "unsigned_median": 31.8333,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "c_far_attr_ratio",
+   "feature_index": 14,
+   "mean_abs_prob_shift": 0.0139,
+   "signed_median": 0.0617,
+   "unsigned_median": 0.0097,
+   "direction": "higher_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "psych_tell_per_1000",
+   "feature_index": 52,
+   "mean_abs_prob_shift": 0.0137,
+   "signed_median": 11.3,
+   "unsigned_median": 5.433,
+   "direction": "higher_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "multi_actor_sent_ratio",
+   "feature_index": 37,
+   "mean_abs_prob_shift": 0.0135,
+   "signed_median": 0.088,
+   "unsigned_median": 0.0723,
+   "direction": "higher_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "de_very_adj_per_10k",
+   "feature_index": 29,
+   "mean_abs_prob_shift": 0.0125,
+   "signed_median": 0.0,
+   "unsigned_median": 0.573,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "alias_head_ratio",
+   "feature_index": 5,
+   "mean_abs_prob_shift": 0.0124,
+   "signed_median": 0.0663,
+   "unsigned_median": 0.0817,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "action_chain_max",
+   "feature_index": 2,
+   "mean_abs_prob_shift": 0.0109,
+   "signed_median": 3.5,
+   "unsigned_median": 3.6667,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "prose_dialog_pct",
+   "feature_index": 46,
+   "mean_abs_prob_shift": 0.0094,
+   "signed_median": 26.93,
+   "unsigned_median": 20.33,
+   "direction": "higher_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "slop_adverb_per_10k",
+   "feature_index": 63,
+   "mean_abs_prob_shift": 0.0091,
+   "signed_median": 3.59,
+   "unsigned_median": 5.58,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "ai_default_name_per_10k",
+   "feature_index": 4,
+   "mean_abs_prob_shift": 0.0088,
+   "signed_median": 0.0,
+   "unsigned_median": 0.0,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "c_short_chain_max",
+   "feature_index": 21,
+   "mean_abs_prob_shift": 0.0087,
+   "signed_median": 3.5,
+   "unsigned_median": 3.0,
+   "direction": "higher_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "avg_tail_burst",
+   "feature_index": 9,
+   "mean_abs_prob_shift": 0.0085,
+   "signed_median": 3.7,
+   "unsigned_median": 2.3,
+   "direction": "higher_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "bare_speech_tag_ratio",
+   "feature_index": 10,
+   "mean_abs_prob_shift": 0.0084,
+   "signed_median": 0.0,
+   "unsigned_median": 0.0,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "dash_per_10k",
+   "feature_index": 27,
+   "mean_abs_prob_shift": 0.0078,
+   "signed_median": 1.665,
+   "unsigned_median": 11.227,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "head100_completeness",
+   "feature_index": 34,
+   "mean_abs_prob_shift": 0.0077,
+   "signed_median": 2.0,
+   "unsigned_median": 2.0,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "c_numbers_per_1000",
+   "feature_index": 15,
+   "mean_abs_prob_shift": 0.0068,
+   "signed_median": 2.1833,
+   "unsigned_median": 2.3667,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "sensory_inward_per_10k",
+   "feature_index": 55,
+   "mean_abs_prob_shift": 0.0066,
+   "signed_median": 0.0,
+   "unsigned_median": 0.0,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "de_per_1000",
+   "feature_index": 28,
+   "mean_abs_prob_shift": 0.0065,
+   "signed_median": 29.3683,
+   "unsigned_median": 30.8233,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "avg_short_at_end",
+   "feature_index": 8,
+   "mean_abs_prob_shift": 0.0064,
+   "signed_median": 21.05,
+   "unsigned_median": 26.3,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "dialog_count",
+   "feature_index": 30,
+   "mean_abs_prob_shift": 0.0059,
+   "signed_median": 102.5,
+   "unsigned_median": 73.0,
+   "direction": "higher_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "sound_rhetoric_per_10k",
+   "feature_index": 64,
+   "mean_abs_prob_shift": 0.0059,
+   "signed_median": 0.0,
+   "unsigned_median": 0.0,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "abstract_per_1000",
+   "feature_index": 0,
+   "mean_abs_prob_shift": 0.0057,
+   "signed_median": 5.14,
+   "unsigned_median": 3.22,
+   "direction": "higher_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "sents",
+   "feature_index": 60,
+   "mean_abs_prob_shift": 0.0057,
+   "signed_median": 112.8333,
+   "unsigned_median": 100.3333,
+   "direction": "higher_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "speech_tag_ratio",
+   "feature_index": 65,
+   "mean_abs_prob_shift": 0.0051,
+   "signed_median": 0.0705,
+   "unsigned_median": 0.086,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "classical_per_1000",
+   "feature_index": 26,
+   "mean_abs_prob_shift": 0.005,
+   "signed_median": 8.96,
+   "unsigned_median": 7.5133,
+   "direction": "higher_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "action_density",
+   "feature_index": 3,
+   "mean_abs_prob_shift": 0.0046,
+   "signed_median": 27.57,
+   "unsigned_median": 27.92,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "sent_len_cv",
+   "feature_index": 56,
+   "mean_abs_prob_shift": 0.0045,
+   "signed_median": 0.637,
+   "unsigned_median": 0.608,
+   "direction": "higher_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "body_part_per_10k",
+   "feature_index": 11,
+   "mean_abs_prob_shift": 0.0044,
+   "signed_median": 3.5135,
+   "unsigned_median": 4.967,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "dialog_ratio",
+   "feature_index": 32,
+   "mean_abs_prob_shift": 0.0043,
+   "signed_median": 0.2687,
+   "unsigned_median": 0.2157,
+   "direction": "higher_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "narration_ratio",
+   "feature_index": 41,
+   "mean_abs_prob_shift": 0.0043,
+   "signed_median": 0.7313,
+   "unsigned_median": 0.7843,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "c_quote_paras",
+   "feature_index": 17,
+   "mean_abs_prob_shift": 0.0042,
+   "signed_median": 33.5,
+   "unsigned_median": 20.6667,
+   "direction": "higher_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "action_beat_per_1000",
+   "feature_index": 1,
+   "mean_abs_prob_shift": 0.0041,
+   "signed_median": 90.4665,
+   "unsigned_median": 107.637,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "visible_chars_v1",
+   "feature_index": 68,
+   "mean_abs_prob_shift": 0.004,
+   "signed_median": 2255.0,
+   "unsigned_median": 2693.0,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "c_pron_start_ratio",
+   "feature_index": 16,
+   "mean_abs_prob_shift": 0.0039,
+   "signed_median": 0.0525,
+   "unsigned_median": 0.069,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "chars",
+   "feature_index": 24,
+   "mean_abs_prob_shift": 0.0034,
+   "signed_median": 5795.5,
+   "unsigned_median": 6958.0,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "cjk_chars",
+   "feature_index": 25,
+   "mean_abs_prob_shift": 0.0034,
+   "signed_median": 1931.8333,
+   "unsigned_median": 2319.3333,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "visible_chars",
+   "feature_index": 67,
+   "mean_abs_prob_shift": 0.0034,
+   "signed_median": 1931.8333,
+   "unsigned_median": 2319.3333,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "prose_tag_rate",
+   "feature_index": 51,
+   "mean_abs_prob_shift": 0.0031,
+   "signed_median": 0.0825,
+   "unsigned_median": 0.1,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "narration_action_density",
+   "feature_index": 40,
+   "mean_abs_prob_shift": 0.0029,
+   "signed_median": 29.1417,
+   "unsigned_median": 29.1467,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "prose_short_para_pct",
+   "feature_index": 50,
+   "mean_abs_prob_shift": 0.0026,
+   "signed_median": 16.15,
+   "unsigned_median": 14.7,
+   "direction": "higher_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "long_sent_ratio",
+   "feature_index": 36,
+   "mean_abs_prob_shift": 0.0023,
+   "signed_median": 0.0438,
+   "unsigned_median": 0.0597,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "prose_para_median",
+   "feature_index": 49,
+   "mean_abs_prob_shift": 0.0021,
+   "signed_median": 19.5,
+   "unsigned_median": 24.0,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "sent_len_median",
+   "feature_index": 58,
+   "mean_abs_prob_shift": 0.0019,
+   "signed_median": 16.6667,
+   "unsigned_median": 17.6667,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "c_sent_p90",
+   "feature_index": 20,
+   "mean_abs_prob_shift": 0.0014,
+   "signed_median": 35.5,
+   "unsigned_median": 36.6667,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "names_found",
+   "feature_index": 38,
+   "mean_abs_prob_shift": 0.0013,
+   "signed_median": 2.0,
+   "unsigned_median": 2.0,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "c_sent_p50",
+   "feature_index": 19,
+   "mean_abs_prob_shift": 0.0011,
+   "signed_median": 17.3333,
+   "unsigned_median": 18.6667,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "sent_len_mean",
+   "feature_index": 57,
+   "mean_abs_prob_shift": 0.0011,
+   "signed_median": 17.6833,
+   "unsigned_median": 19.6667,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "narr_sent_mean",
+   "feature_index": 39,
+   "mean_abs_prob_shift": 0.0009,
+   "signed_median": 17.75,
+   "unsigned_median": 19.6,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "c_sent_max",
+   "feature_index": 18,
+   "mean_abs_prob_shift": 0.0004,
+   "signed_median": 63.5,
+   "unsigned_median": 63.0,
+   "direction": "higher_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "sentence_len_sd",
+   "feature_index": 59,
+   "mean_abs_prob_shift": 0.0004,
+   "signed_median": 12.5465,
+   "unsigned_median": 12.72,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "vague_simile_per_10k",
+   "feature_index": 66,
+   "mean_abs_prob_shift": 0.0004,
+   "signed_median": 0.0,
+   "unsigned_median": 0.0,
+   "direction": "lower_is_signed",
+   "folds": 49
+  },
+  {
+   "feature": "chapters",
+   "feature_index": 23,
+   "mean_abs_prob_shift": 0.0,
+   "signed_median": 3.0,
+   "unsigned_median": 3.0,
+   "direction": "lower_is_signed",
+   "folds": 49
+  }
+ ],
+ "per_book": [
+  {
+   "book": "东北修道三十年，世人敬我如敬神",
+   "label": 1,
+   "prob": 0.719
+  },
+  {
+   "book": "五行废灵根？我一灵石换一年修为",
+   "label": 1,
+   "prob": 0.9707
+  },
+  {
+   "book": "刚抽中SSS级天赋，你跟我说游戏停服",
+   "label": 1,
+   "prob": 0.8442
+  },
+  {
+   "book": "医武双绝，美女总裁赖上我！",
+   "label": 1,
+   "prob": 0.9922
+  },
+  {
+   "book": "医武双绝：下山捡个总裁当老婆",
+   "label": 1,
+   "prob": 0.9856
+  },
+  {
+   "book": "咱家世代从军，到你这成文圣了？",
+   "label": 1,
+   "prob": 0.804
+  },
+  {
+   "book": "大明：我，朱允炆，借国运召唤千古名将",
+   "label": 1,
+   "prob": 0.6665
+  },
+  {
+   "book": "太清天机镜",
+   "label": 1,
+   "prob": 0.4457
+  },
+  {
+   "book": "布衣首辅",
+   "label": 1,
+   "prob": 0.7666
+  },
+  {
+   "book": "徒儿你已无敌，下山找你未婚妻去吧",
+   "label": 1,
+   "prob": 0.9261
+  },
+  {
+   "book": "我医武双绝，美女总裁赖上我",
+   "label": 1,
+   "prob": 0.9999
+  },
+  {
+   "book": "我和软萌女友的恋爱日常",
+   "label": 1,
+   "prob": 0.995
+  },
+  {
+   "book": "本公子只想躺平，虎爹何故造反啊？",
+   "label": 1,
+   "prob": 0.9188
+  },
+  {
+   "book": "穿成资本家少爷，掏空亿万家产去下乡",
+   "label": 1,
+   "prob": 0.7519
+  },
+  {
+   "book": "穿越贱籍奴仆，开局拿捏冷艳主母！",
+   "label": 1,
+   "prob": 0.8625
+  },
+  {
+   "book": "老实人逆袭2003",
+   "label": 1,
+   "prob": 0.3837
+  },
+  {
+   "book": "葬神墓",
+   "label": 1,
+   "prob": 0.9081
+  },
+  {
+   "book": "逆流年代：从1970开始种田养家",
+   "label": 1,
+   "prob": 0.9836
+  },
+  {
+   "book": "重生资本家少爷，搬空亿万家产做科研",
+   "label": 1,
+   "prob": 0.9795
+  },
+  {
+   "book": "重生：代娶丰腴美人，赶海打渔养娇妻",
+   "label": 1,
+   "prob": 0.9977
+  },
+  {
+   "book": "万身证道",
+   "label": 0,
+   "prob": 0.0159
+  },
+  {
+   "book": "三年隐忍全村跪求我原谅",
+   "label": 0,
+   "prob": 0.0595
+  },
+  {
+   "book": "五圣归宗",
+   "label": 0,
+   "prob": 0.0015
+  },
+  {
+   "book": "元末：我携奇技建大汉",
+   "label": 0,
+   "prob": 0.023
+  },
+  {
+   "book": "古冢传奇",
+   "label": 0,
+   "prob": 0.3536
+  },
+  {
+   "book": "商战三十六局",
+   "label": 0,
+   "prob": 0.0666
+  },
+  {
+   "book": "国货崛起：碾压海外财阀",
+   "label": 0,
+   "prob": 0.1526
+  },
+  {
+   "book": "外卖员坏了规矩",
+   "label": 0,
+   "prob": 0.7803
+  },
+  {
+   "book": "大秦帝尊：我嬴政镇守万古星河",
+   "label": 0,
+   "prob": 0.8307
+  },
+  {
+   "book": "大秦：扶苏别死，我来当那个逆子",
+   "label": 0,
+   "prob": 0.0008
+  },
+  {
+   "book": "天穹降临：开局满级的我只能横推",
+   "label": 0,
+   "prob": 0.2344
+  },
+  {
+   "book": "子贡救鲁",
+   "label": 0,
+   "prob": 0.0003
+  },
+  {
+   "book": "寂城",
+   "label": 0,
+   "prob": 0.1689
+  },
+  {
+   "book": "布衣天师历红尘",
+   "label": 0,
+   "prob": 0.0779
+  },
+  {
+   "book": "归墟烬",
+   "label": 0,
+   "prob": 0.0008
+  },
+  {
+   "book": "方舟三号冒险",
+   "label": 0,
+   "prob": 0.0109
+  },
+  {
+   "book": "洪荒：开局替盘古收尸",
+   "label": 0,
+   "prob": 0.0006
+  },
+  {
+   "book": "港城新秩序：非洲尊业",
+   "label": 0,
+   "prob": 0.0004
+  },
+  {
+   "book": "灵葫助我成仙",
+   "label": 0,
+   "prob": 0.7833
+  },
+  {
+   "book": "烬海缘生：珍殇九万里",
+   "label": 0,
+   "prob": 0.0075
+  },
+  {
+   "book": "盐骨经",
+   "label": 0,
+   "prob": 0.0177
+  },
+  {
+   "book": "碑生墓亡",
+   "label": 0,
+   "prob": 0.089
+  },
+  {
+   "book": "绝色升仙",
+   "label": 0,
+   "prob": 0.0007
+  },
+  {
+   "book": "缝尸人",
+   "label": 0,
+   "prob": 0.0503
+  },
+  {
+   "book": "脑端失忆症",
+   "label": 0,
+   "prob": 0.0003
+  },
+  {
+   "book": "薛福成传",
+   "label": 0,
+   "prob": 0.0004
+  },
+  {
+   "book": "藏秦",
+   "label": 0,
+   "prob": 0.0494
+  },
+  {
+   "book": "遮涛",
+   "label": 0,
+   "prob": 0.0004
+  },
+  {
+   "book": "重回九零：我只想好好活着",
+   "label": 0,
+   "prob": 0.0241
+  }
+ ],
+ "leave_one_genre_out": [
+  {
+   "genre": "历史",
+   "n": 11,
+   "auc": 0.929,
+   "acc": 0.909
+  },
+  {
+   "genre": "武侠仙侠",
+   "n": 6,
+   "auc": 1.0,
+   "acc": 0.833
+  },
+  {
+   "genre": "玄幻奇幻",
+   "n": 7,
+   "auc": 1.0,
+   "acc": 1.0
+  },
+  {
+   "genre": "都市",
+   "n": 20,
+   "auc": 0.929,
+   "acc": 0.9
+  }
+ ],
+ "ablation": [
+  {
+   "dropped": [
+    "avg_emotion_pct",
+    "emotion_intensity_percent"
+   ],
+   "n_features": 68,
+   "lobo_auc": 0.967
+  },
+  {
+   "dropped": [
+    "avg_emotion_pct",
+    "emotion_intensity_percent",
+    "para_len_cv",
+    "para_len_mean",
+    "prose_para_max"
+   ],
+   "n_features": 65,
+   "lobo_auc": 0.945
+  },
+  {
+   "dropped": [
+    "avg_emotion_pct",
+    "bare_speech_tag_ratio",
+    "dash_per_10k",
+    "de_very_adj_per_10k",
+    "emotion_intensity_percent",
+    "para_len_cv",
+    "para_len_mean",
+    "prose_para_max",
+    "vague_simile_per_10k"
+   ],
+   "n_features": 61,
+   "lobo_auc": 0.924
+  }
+ ],
+ "note": "lobo_feature_importance 与 counterfactual_effects 是留一书本估计，可作改稿优先级线索；二者都不是达标线，晋级仍需账本回校与人工批准。sign_stability 不可单独用于排序（实测噪声维度也能拿满分）。"
+}

@@ -1,0 +1,19 @@
+{
+ "platform": "zongheng",
+ "book_id": "1557963",
+ "url": "https://book.zongheng.com/book/1557963.html",
+ "fetched": "2026-11-08",
+ "html_sha256": "b61d6bf8731c0bad47b624bc5ee817b6f89ca6335f501a30a5a892d4808f41ac",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "platform": "zongheng",
+  "signed_label": true,
+  "signed_evidence_text": "已签约",
+  "status": "连载中",
+  "category": "都市",
+  "author": "懒惰的帅比",
+  "title": "网游：普攻加力量，劲大就是真理！",
+  "latest_chapter": "第377章 这个出场可还满意？",
+  "cross_check": "AGREE"
+ }
+}

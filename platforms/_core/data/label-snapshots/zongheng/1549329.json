@@ -1,0 +1,19 @@
+{
+ "platform": "zongheng",
+ "book_id": "1549329",
+ "url": "https://book.zongheng.com/book/1549329.html",
+ "fetched": "2026-11-08",
+ "html_sha256": "89ea60b2e54cdd3ef352f5d52762cb1f2b927c7346d83336367e3e80ac86be22",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "platform": "zongheng",
+  "signed_label": true,
+  "signed_evidence_text": "已签约",
+  "status": "连载中",
+  "category": "军事",
+  "author": "因果逆转",
+  "title": "四次入伍，我被军区拉进黑名单！",
+  "latest_chapter": "第732章 急急忙忙回去搞事！",
+  "cross_check": "AGREE"
+ }
+}

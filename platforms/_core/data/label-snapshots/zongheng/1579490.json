@@ -1,0 +1,19 @@
+{
+ "platform": "zongheng",
+ "book_id": "1579490",
+ "url": "https://book.zongheng.com/book/1579490.html",
+ "fetched": "2026-11-08",
+ "html_sha256": "87b2f10b8e97f4090643aaa15719799f3b23ae3e07e546c3e1085769a59986a6",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "platform": "zongheng",
+  "signed_label": true,
+  "signed_evidence_text": "已签约",
+  "status": "连载中",
+  "category": "都市",
+  "author": "拉姆哥",
+  "title": "女总裁的小邪医",
+  "latest_chapter": "第300章 欧铁柱的身世",
+  "cross_check": "AGREE"
+ }
+}

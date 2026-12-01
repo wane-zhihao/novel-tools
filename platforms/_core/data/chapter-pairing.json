@@ -1,0 +1,71 @@
+{
+ "date": "2026-11-11",
+ "n_books": 116,
+ "n_signed": 59,
+ "n_unsigned": 57,
+ "chapter_emo_d_lower_bound": 0.2661,
+ "q1_monotone": {
+  "spearman_book_emo_d_vs_frac_below": -0.8184,
+  "interpretation": "|r| > 0.95 → 章级标记数几乎完全由书级 emo_d 决定，不携带额外信息。",
+  "is_monotone": false
+ },
+ "q2_frac_below": {
+  "auc_raw": 0.2257,
+  "auc_stratified_by_book_emo_d": 0.3721,
+  "perm_p_stratified": 0.017196560687862426,
+  "per_stratum": [
+   {
+    "bin": 0,
+    "n_signed": 7,
+    "n_unsigned": 31,
+    "auc": 0.3364
+   },
+   {
+    "bin": 1,
+    "n_signed": 17,
+    "n_unsigned": 22,
+    "auc": 0.3289
+   },
+   {
+    "bin": 2,
+    "n_signed": 35,
+    "n_unsigned": 4,
+    "auc": 0.5429
+   }
+  ],
+  "verdict": "HAS_INDEPENDENT_SIGNAL"
+ },
+ "q3_chapter_dispersion": {
+  "auc_raw": 0.5852,
+  "auc_stratified_by_book_emo_d": 0.5445,
+  "perm_p_stratified": 0.5262947410517896,
+  "per_stratum": [
+   {
+    "bin": 0,
+    "n_signed": 7,
+    "n_unsigned": 31,
+    "auc": 0.6636
+   },
+   {
+    "bin": 1,
+    "n_signed": 17,
+    "n_unsigned": 22,
+    "auc": 0.4866
+   },
+   {
+    "bin": 2,
+    "n_signed": 35,
+    "n_unsigned": 4,
+    "auc": 0.5143
+   }
+  ],
+  "verdict": "NO_INDEPENDENT_SIGNAL"
+ },
+ "baseline_book_emo_d_auc": 0.8449,
+ "conclusion": {
+  "chapter_flags_have_independent_evidence": true,
+  "chapter_dispersion_has_independent_evidence": false,
+  "note": "章级标记只有在「控制书级值后仍显著」时才算证据；否则必须在工具输出里标为定位线索。分层 = 按书级 emo_d 分 3 层，层内算 AUC，按样本量加权。"
+ },
+ "n_perm": 5000
+}

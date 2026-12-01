@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "672340",
+ "url": "https://book.zongheng.com/book/672340.html",
+ "fetched": "2026-11-11",
+ "html_sha256": "72ca9f63f25643796f312b4041370a0a55686a5d2b5b2685daf16f2d769c77eb",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": true,
+  "status": "已完结",
+  "author": "烽火戏诸侯",
+  "category": "武侠仙侠",
+  "title": "剑来"
+ }
+}

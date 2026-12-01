@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1457294",
+ "url": "https://book.zongheng.com/book/1457294.html",
+ "fetched": "2026-11-09",
+ "html_sha256": "5ec2eb802f8e3f4e45460c5525a1e939b81756683199a92c7b43a50b4e1749a5",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": true,
+  "status": "已完结",
+  "author": "火出全宇宙",
+  "category": "都市",
+  "title": "东北修道三十年，世人敬我如敬神"
+ }
+}

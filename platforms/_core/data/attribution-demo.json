@@ -1,0 +1,66 @@
+{
+ "book": "边镇小吏",
+ "noise_floor": 0.13,
+ "model": {
+  "n_books": 49,
+  "n_features": 69
+ },
+ "base_p": 0.9349,
+ "chapters": [
+  {
+   "chapter": "第002章_石头的价.md",
+   "p_without": 0.9477,
+   "delta": 0.0129,
+   "verdict": "WITHIN_NOISE"
+  },
+  {
+   "chapter": "第001章_这账不对.md",
+   "p_without": 0.9442,
+   "delta": 0.0094,
+   "verdict": "WITHIN_NOISE"
+  },
+  {
+   "chapter": "第005章_一盘米.md",
+   "p_without": 0.9438,
+   "delta": 0.0089,
+   "verdict": "WITHIN_NOISE"
+  },
+  {
+   "chapter": "第004章_报实账.md",
+   "p_without": 0.9338,
+   "delta": -0.001,
+   "verdict": "WITHIN_NOISE"
+  },
+  {
+   "chapter": "第006章_粮库盘点.md",
+   "p_without": 0.923,
+   "delta": -0.0118,
+   "verdict": "WITHIN_NOISE"
+  },
+  {
+   "chapter": "第003章_三百张契.md",
+   "p_without": 0.9026,
+   "delta": -0.0323,
+   "verdict": "WITHIN_NOISE"
+  },
+  {
+   "chapter": "第007章_死人手印.md",
+   "p_without": 0.8981,
+   "delta": -0.0367,
+   "verdict": "WITHIN_NOISE"
+  },
+  {
+   "chapter": "第009章_都尉回来了.md",
+   "p_without": 0.8731,
+   "delta": -0.0618,
+   "verdict": "WITHIN_NOISE"
+  },
+  {
+   "chapter": "第008章_少一只耳朵.md",
+   "p_without": 0.8359,
+   "delta": -0.099,
+   "verdict": "WITHIN_NOISE"
+  }
+ ],
+ "note": "模型归因，非因果。|Δ|<噪声地板标 WITHIN_NOISE，不得作改稿依据。"
+}

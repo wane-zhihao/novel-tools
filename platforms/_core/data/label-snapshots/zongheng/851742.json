@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "851742",
+ "url": "https://book.zongheng.com/book/851742.html",
+ "fetched": "2026-11-11",
+ "html_sha256": "e9f9af8404bb98811d786687f6247b391f3fb96f7332680e672e7ae7868d1d1a",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": true,
+  "status": "已完结",
+  "author": "天魁",
+  "category": "玄幻奇幻",
+  "title": "捕天图录"
+ }
+}

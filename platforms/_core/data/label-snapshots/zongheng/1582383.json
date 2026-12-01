@@ -1,0 +1,19 @@
+{
+ "platform": "zongheng",
+ "book_id": "1582383",
+ "url": "https://book.zongheng.com/book/1582383.html",
+ "fetched": "2026-11-08",
+ "html_sha256": "70067967485cdeff9d2bc73e2dae2dad69d9a6350b95c0450d93b93bae1cb8e0",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "platform": "zongheng",
+  "signed_label": true,
+  "signed_evidence_text": "已签约",
+  "status": "连载中",
+  "category": "都市",
+  "author": "今朝1",
+  "title": "刚查出肝癌晚期，系统就让我败光一千亿",
+  "latest_chapter": "第244章 六千块钱",
+  "cross_check": "AGREE"
+ }
+}

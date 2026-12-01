@@ -1,0 +1,18 @@
+{
+ "platform": "qimao",
+ "book_id": "2028957",
+ "url": "https://www.qimao.com/shuku/2028957/",
+ "fetched": "2026-11-08",
+ "html_sha256": "1c6ffb7eebab88bac9422aa104dc4f2c97206d54865c536478ae705e76929a05",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "platform": "qimao",
+  "signed_label": true,
+  "signed_evidence_text": "签约作品",
+  "is_original_raw": "c",
+  "is_original_resolved": null,
+  "title": "桃花劫免费阅读-肖义权,谢红-免费小说全文-作者-推窗望岳作品-七猫中文网",
+  "cross_check": "UNKNOWN",
+  "parse_note": "is_sign/status 不采信（IIFE 形参引用，未签约书亦可能为 1）"
+ }
+}

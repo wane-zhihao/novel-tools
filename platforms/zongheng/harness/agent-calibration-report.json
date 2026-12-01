@@ -1,0 +1,17 @@
+{
+ "tool": "agent_calibration.py",
+ "version": 1,
+ "platform": "zongheng",
+ "scope_note": "agent 复核的配对校准。eligible 路径只认 provenance=platform_agent；pipeline_historical 永不分入判别力统计。账本一致性需人工确认可绝不为假。",
+ "based_on": {
+  "discrimination_inputs_fingerprint": "606c32ab88e2105cb363a80cc4e1180768d58fb8c9e44f3a4e3e9afa6d6584ce",
+  "review_log_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+ },
+ "thresholds": {
+  "min_neg_books": 3,
+  "min_pos_books": 6,
+  "hit": 0.8,
+  "kill": 0.1
+ },
+ "agents": []
+}

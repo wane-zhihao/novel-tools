@@ -1,0 +1,548 @@
+{
+ "tool": "discrimination.py",
+ "version": 1,
+ "platform": "fanqie",
+ "inputs_fingerprint": "560c6581879f876e7491bd2a64863761ebf0c39b3d1c0dba3a3d908c8e37e267",
+ "independence_unit": "book",
+ "promotion_criteria": {
+  "min_neg_books": 3,
+  "min_pos_books": 6,
+  "auc": 0.75,
+  "auc_ci_low": 0.5,
+  "permutation_p": 0.05,
+  "operating_point": "TPR>=0.8 且 FPR<=0.25",
+  "final_gate": "submission-outcomes 账本的历史真实投稿结果回校 + 人工确认",
+  "criteria_version": "1.1.0-2026-11-08",
+  "criteria_change_note": "预注册修正（在看数之前）：FPR 由点估计 ≤10% 改为 95% bootstrap 上界 ≤0.25；LOBO 门槛 0.8/0.1 → 0.7/0.2；AUC 门槛 0.80 → 0.75。原规则在 n≈10 时等价于「零误杀」，与功效分析（AUC=0.8 需每侧 10 本）自相矛盾。"
+ },
+ "scope_note": "本工具只检验统计层与探针的分布判别力；事实层（fact_gate）是确定性检查，用 fixture 正负例验证。未达 SAMPLES_PASSED 的指标一律只作定位线索，不得进入改稿目标。",
+ "positive_label_status": {
+  "status": "NO_POSITIVE_SAMPLES"
+ },
+ "negative_label_semantics": "REJECTED_LEDGER",
+ "contrast": {
+  "positive": "POSITIVE_LABEL_UNVERIFIED",
+  "negative": "REJECTED_LEDGER",
+  "label": "POSITIVE_LABEL_UNVERIFIED vs REJECTED_LEDGER",
+  "note": "REJECTED_LEDGER 为真实投稿拒稿账本，语义与 goal 原文一致。"
+ },
+ "power_note": "MIN_NEG_BOOKS/MIN_POS_BOOKS 是计划阶段设定，未做功效推导；按 Hanley–McNeil 近似，检出 AUC=0.80 约需每侧 10 本，当前门槛只有约 49% 把握——门槛与 SAMPLES_PASSED 判据不自洽。详见 platforms/_core/data/power-analysis.json",
+ "samples_note": "番茄本地语料 271 篇全部是教学文章，0 篇签约正文、0 篇拒稿正文：判别力无法验证（NOT_COMPUTABLE_NO_SAMPLES），扩充前所有番茄统计一律只作定位线索。",
+ "counts": {
+  "positive_chapters": 0,
+  "negative_chapters": 0,
+  "positive_books": 0,
+  "negative_books": 0
+ },
+ "execution_mode": null,
+ "metrics": [
+  {
+   "metric": "paragraphs_per_1000",
+   "kind": "gate",
+   "gate_id": "G2-a",
+   "current_range": [
+    45,
+    70
+   ],
+   "lobo_range_stability": {
+    "status": "NEEDS_3_POS_BOOKS",
+    "pos_books": 0
+   },
+   "current_behavior": {
+    "pos_false_kill_rate": null,
+    "neg_hit_rate": null,
+    "pos_not_judged": null,
+    "note": "现行区间（含题材覆盖）在配对样本上的行为；书内章节相关，只作观察"
+   },
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "sent_len_median",
+   "kind": "gate",
+   "gate_id": "G3-a",
+   "current_range": [
+    10,
+    16
+   ],
+   "lobo_range_stability": {
+    "status": "NEEDS_3_POS_BOOKS",
+    "pos_books": 0
+   },
+   "current_behavior": {
+    "pos_false_kill_rate": null,
+    "neg_hit_rate": null,
+    "pos_not_judged": null,
+    "note": "现行区间（含题材覆盖）在配对样本上的行为；书内章节相关，只作观察"
+   },
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "dialog_ratio",
+   "kind": "gate",
+   "gate_id": "G3-b",
+   "current_range": [
+    0.17,
+    0.45
+   ],
+   "lobo_range_stability": {
+    "status": "NEEDS_3_POS_BOOKS",
+    "pos_books": 0
+   },
+   "current_behavior": {
+    "pos_false_kill_rate": null,
+    "neg_hit_rate": null,
+    "pos_not_judged": null,
+    "note": "现行区间（含题材覆盖）在配对样本上的行为；书内章节相关，只作观察"
+   },
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "c_short_chain_max",
+   "kind": "gate",
+   "gate_id": "G3-c",
+   "current_range": [
+    null,
+    8
+   ],
+   "lobo_range_stability": {
+    "status": "NEEDS_3_POS_BOOKS",
+    "pos_books": 0
+   },
+   "current_behavior": {
+    "pos_false_kill_rate": null,
+    "neg_hit_rate": null,
+    "pos_not_judged": null,
+    "note": "现行区间（含题材覆盖）在配对样本上的行为；书内章节相关，只作观察"
+   },
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "visible_chars",
+   "kind": "gate",
+   "gate_id": "G6-a",
+   "current_range": [
+    2000,
+    null
+   ],
+   "lobo_range_stability": {
+    "status": "NEEDS_3_POS_BOOKS",
+    "pos_books": 0
+   },
+   "current_behavior": {
+    "pos_false_kill_rate": null,
+    "neg_hit_rate": null,
+    "pos_not_judged": null,
+    "note": "现行区间（含题材覆盖）在配对样本上的行为；书内章节相关，只作观察"
+   },
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "emotion_intensity_percent",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0",
+   "validity_threats": [
+    "可被表面改写刷高：只数引号内 ！/？，把句号改感叹号即可抬分，文字毫无变化。按它改稿必须同时人工读一遍，确认情绪是真的。",
+    "账本回校仅 1 本（《顶职》方向一致）；《重回七九年》该指标数据缺失，未计入。",
+    "题材偏斜：同框都市正 11 本均值 64.2 / 未签 5 本 24.9；历史正 4 本 42.1 / 未签 2 本 10.8；武侠仅 1 正 5 负，样本太薄。",
+    "只覆盖「对话情绪温度」这一窄切片，不测叙述文笔、结构、人物塑造——余华的克制与江南的自嘲它都测不到。"
+   ]
+  },
+  {
+   "metric": "tail_burst",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "rhetorical_questions",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "short_ratio_at_chapter_end",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "strong_pattern_match_count",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "weak_signal_count",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "psych_tell_per_1000",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "speech_tag_ratio",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "bare_speech_tag_ratio",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "action_beat_per_1000",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "simile_per_1000",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0",
+   "validity_threats": [
+    "同框 AUC 0.776 已接近门槛，但操作点的 FPR 95% 上界 0.575 —— 即「误杀签约书」的比例过高，不可用作改稿目标。",
+    "分离方向是「未签约比喻更多」，这与「降低比喻」的直觉正好相反：签约书的比喻更少但更准，未签约书堆砌比喻。",
+    "武侠题材只有 1 正 5 负，题材间差异可能主导结果。"
+   ]
+  },
+  {
+   "metric": "abstract_per_1000",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "para_len_cv",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0",
+   "validity_threats": [
+    "同框 AUC 0.767 接近门槛，但 FPR 95% 上界 0.607，同样不可用。",
+    "段落长短交替是「写法」不是「好坏」：分章习惯、平台排版都会改变它。"
+   ]
+  },
+  {
+   "metric": "sent_len_cv",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "dash_per_10k",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0",
+   "validity_threats": [
+    "同框 AUC 0.736 接近门槛（p=0.0025），但**没有任何可用的严格操作点**：要把未签约命中率提到 0.8，阈值必须低到把所有签约书也一起判中（TPR 0.8 时 FPR=1.0）。",
+    "原因：签约书里有 8/20 本破折号为 0，而未签书里有 2/14 本也是 0。零膨胀（zero-inflated）分布让「高破折号=未签约」不成立为判据。",
+    "cn-antislop 清单称破折号是「最稳健的单一指标」——在本平台的配对样本上它只到 AUC 0.74 且无操作点。规则有名不等于在本地有效。"
+   ]
+  },
+  {
+   "metric": "de_very_adj_per_10k",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0",
+   "validity_threats": [
+    "同框 AUC 0.627，未达 0.75。",
+    "演示稿原本 19 处、已清零；但签约书里中位为 0、最大值 3.5，未签书最大 7.2——分布重叠重。"
+   ]
+  },
+  {
+   "metric": "body_part_per_10k",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "vague_simile_per_10k",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "sensory_inward_per_10k",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "slop_adverb_per_10k",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "sound_rhetoric_per_10k",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "ai_default_name_per_10k",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "sentence_len_sd",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "opening_char_to_name",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "opening_char_to_event",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "first_conflict_sent_idx",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "first_sentence_action",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "opening_dialog_ratio",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  },
+  {
+   "metric": "setup_only_run",
+   "kind": "probe",
+   "pos": {
+    "n": 0
+   },
+   "neg": {
+    "n": 0
+   },
+   "verdict": "NOT_COMPUTABLE_NO_SAMPLES",
+   "reason": "pos_chapters=0 neg_chapters=0"
+  }
+ ],
+ "chapter_values": []
+}

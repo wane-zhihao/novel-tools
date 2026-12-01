@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1274218",
+ "url": "https://book.zongheng.com/book/1274218.html",
+ "fetched": "2026-11-11",
+ "html_sha256": "2454714009b0404c37db7177f48b575158c6fee3d1e95dabdd7e73fe2bf7fa32",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": true,
+  "status": "已完结",
+  "author": "是向日葵",
+  "category": "玄幻奇幻",
+  "title": "万世独尊"
+ }
+}

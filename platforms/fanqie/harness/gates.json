@@ -1,0 +1,133 @@
+{
+  "platform": "fanqie",
+  "harness_version": "0.3.0",
+  "updated": "2026-10-26",
+  "calibrated": false,
+  "calibration_status": "uncalibrated_advisory",
+  "calibration_note": "番茄正文层曾因公开抓取文本质量受限而无法校准。配置中的区间为探索性提示，不由七猫样本推导；详见 harness/校准受阻说明.md。",
+  "scope_note": "本文件只放可脚本化的本地文本观察。所有数值均为 advisory，不是平台准入规则、质量红线或签约预测。爽点/钩子密度与悬念接力只作人工创作提示，见 03_评分卡.md。",
+  "critical_finding": "番茄正文尚无足够干净的签约/拒稿样本用于校准；本地统计区间均属探索性 advisory，不能据此判定质量、平台资格、签约或读者行为。",
+  "gates": [
+    {
+      "id": "G2-a",
+      "name": "段落密度",
+      "metric": "paragraphs_per_1000",
+      "range": [
+        45,
+        70
+      ],
+      "level": "A",
+      "was_level": "B",
+      "demoted_reason": "无番茄校准样本；不应用跨平台结果判断番茄规则",
+      "note": "未用番茄签约/拒稿正文校准；区间仅为早期探索性提示，不用于对照七猫或阻断写作。"
+    },
+    {
+      "id": "G3-a",
+      "name": "句长中位数",
+      "metric": "sent_len_median",
+      "range": [
+        10,
+        16
+      ],
+      "level": "A",
+      "was_level": "B",
+      "demoted_reason": "无番茄正文校准样本；仅保留为 advisory",
+      "note": "推算值，未实测"
+    },
+    {
+      "id": "G3-b",
+      "name": "对话占比",
+      "metric": "dialog_ratio",
+      "range": [
+        0.17,
+        0.45
+      ],
+      "level": "A",
+      "note": "无番茄正文校准样本；仅报告统计值，结合具体段落人工判断。"
+    },
+    {
+      "id": "G3-c",
+      "name": "连续短句链",
+      "metric": "c_short_chain_max",
+      "max": 8,
+      "level": "A",
+      "note": "探索性提示值，不据此声称番茄读者偏好或平台要求。"
+    },
+    {
+      "id": "G6-a",
+      "name": "单章篇幅观察",
+      "metric": "visible_chars",
+      "min": 2000,
+      "level": "A",
+      "direction": "min_only",
+      "note": "样本/课程启发仅用于提示人工检查可能的残章；不是平台最低章长，不阻断写作或投稿。"
+    },
+    {
+      "id": "G6-b",
+      "name": "单章字数上限",
+      "metric": "visible_chars",
+      "max": 3200,
+      "level": "A",
+      "note": "仅提示作者检查章节完整性与阅读节奏；是否拆章由作者结合故事安排决定。"
+    }
+  ],
+  "not_scriptable": [
+    "可选节奏启发：约每 300 字一个小看点、约每 500 字一个钩子、约每 1000–1500 字一个小闭环",
+    "可选悬念设计检查：主线推进期间是否逐步建立后续期待；1.75 是本地操作化说法，不是平台标准",
+    "开篇进入事件与段落可读性：仅作人工审稿问题，不设字符硬阈值",
+    "AI 检测器结果：仅作为人工复核线索，不判断作者身份或预测平台结果"
+  ],
+  "blocking_gates_remaining": 0,
+  "fact_layer": {
+    "runner": "../_core/tools/fact_gate.py",
+    "added": "2026-11-01",
+    "why": "统计层闸门全部 advisory（且 metrics_only 平台结构上给不出阻断），若无事实层则本平台封板时一道阻断都不跑——2026-11-01 补齐，与七猫同 schema、同契约。",
+    "contract": "exit 0 = 非阻断（pass/advisory/unverified）；exit 1 = blocked；exit 2 = 配置或用法错误。unverified 与 pass 的 rc 相同——判定必须读 --json 顶层 status，不得只看退出码。",
+    "project_config": "works/<书名>/追踪/_fact-assertions.json",
+    "schema_source": "../_core/tools/fact_gate.py 文件头「配置」节（三平台唯一事实源）",
+    "gates": [
+      {
+        "id": "F1",
+        "name": "字数断言",
+        "level": "B",
+        "desc": "「X个字」与实际长度是否相符"
+      },
+      {
+        "id": "F2",
+        "name": "违禁标点",
+        "level": "B",
+        "desc": "台账 forbidden_punct 显式声明才启用"
+      },
+      {
+        "id": "F3",
+        "name": "日期链",
+        "level": "B",
+        "desc": "相对时间按章内偏移换算，与台账断言比对"
+      },
+      {
+        "id": "F4",
+        "name": "数值一致",
+        "level": "B",
+        "desc": "value 声明校验 + countdown 跨章算术"
+      },
+      {
+        "id": "F5",
+        "name": "人名连续性",
+        "level": "A",
+        "desc": "角色只出现两章且中间断开"
+      },
+      {
+        "id": "F6",
+        "name": "段落重复",
+        "level": "A",
+        "desc": "同一章内重复同一句"
+      }
+    ],
+    "selftest": "python platforms/_core/tools/fact_gate.py --selftest",
+    "still_not_scriptable": [
+      "语句本身是否通顺合理（只验证前后自洽，不证明作者意图）",
+      "对话动作归属是否正确",
+      "同一事件在不同章的表述是否等价（只做字面对比）"
+    ]
+  }
+}

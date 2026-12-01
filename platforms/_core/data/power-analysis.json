@@ -1,0 +1,63 @@
+{
+ "tool": "power_analysis.py",
+ "version": 1,
+ "method": "Hanley–McNeil AUC variance + normal approximation; independent unit = book",
+ "alpha": 0.05,
+ "power": 0.8,
+ "current_thresholds": {
+  "min_neg_books": 3,
+  "min_pos_books": 6
+ },
+ "table": [
+  {
+   "target_auc": 0.7,
+   "required_pos_books": 28,
+   "required_neg_books": 28,
+   "power_at_current_minimum": 0.188
+  },
+  {
+   "target_auc": 0.75,
+   "required_pos_books": 16,
+   "required_neg_books": 16,
+   "power_at_current_minimum": 0.305
+  },
+  {
+   "target_auc": 0.8,
+   "required_pos_books": 10,
+   "required_neg_books": 10,
+   "power_at_current_minimum": 0.487
+  },
+  {
+   "target_auc": 0.85,
+   "required_pos_books": 6,
+   "required_neg_books": 6,
+   "power_at_current_minimum": 0.737
+  },
+  {
+   "target_auc": 0.9,
+   "required_pos_books": 4,
+   "required_neg_books": 4,
+   "power_at_current_minimum": 0.954
+  }
+ ],
+ "inventory": {
+  "qimao": {
+   "pos_books": 14,
+   "neg_books": 1
+  },
+  "zongheng": {
+   "pos_books": 34,
+   "neg_books": 2
+  },
+  "fanqie": {
+   "pos_books": 0,
+   "neg_books": 0
+  }
+ },
+ "consistency_check": {
+  "issue": "SAMPLES_PASSED_PENDING_LEDGER 要求按书聚类 CI 分离下界 > 0.5，而 MIN_NEG_BOOKS=3/MIN_POS_BOOKS=6 在该 AUC 下只有约 49% 把握检出真效应",
+  "verdict": "THRESHOLDS_TOO_LOW",
+  "recommendation": "检出 AUC=0.80 需每侧约 10 本；当前门槛只够检出 AUC≈0.9 以上的极强效应"
+ },
+ "note": "本分析只回答「要几本才能验证」，不改变任何指标结论；所有指标仍为 UNVERIFIED，内部标准仍按定义为未定义。"
+}

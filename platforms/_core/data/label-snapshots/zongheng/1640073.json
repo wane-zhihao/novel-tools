@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1640073",
+ "url": "https://book.zongheng.com/book/1640073.html",
+ "fetched": "2026-11-09",
+ "html_sha256": "cb93a842f92a48567d40aa05870c8efe6dfd5f3a3d73c050d186a2eec08d3bc5",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": false,
+  "status": "已完结",
+  "author": "灰鹿",
+  "category": "武侠仙侠",
+  "title": "万身证道"
+ }
+}

@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "created": "2026-11-10",
+ "layer": "story",
+ "purpose": "故事层判据：对应七猫编辑真正的拒稿维度（开篇/人设/爽点/节奏）。与句子层（craft-criteria.json）严格分开。",
+ "provenance": "四路独立蒸馏（D03 开篇 / D02 人设 / D01 爽点 / D04-D05 节奏主线），对齐 qimao-editor-dimensions.json 的编辑原话。",
+ "hard_boundary": [
+  "这些判据尚未经过双盲验证，不得作为改稿依据。",
+  "句子层判据（craft-criteria.json）已证明无法区分退稿稿与存稿，故事层是补位不是叠加。",
+  "阈值（800 字、3 次、2 名见证人等）来自蒸馏不是拟合，需配对验证后才能定稿。",
+  "不判主题、不判题材优劣：只判结构完成度。"
+ ],
+ "editors_evidence": {
+  "source": "platforms/_core/data/qimao-editor-dimensions.json",
+  "note": "维度名称与编辑原话均来自已签约作品的编辑部点评，不是拒稿理由，只能作'编辑会看什么'的线索。"
+ },
+ "criteria": [
+  {
+   "id": "S01-first-screen-action",
+   "dim": "D03-opening-clutter",
+   "name": "首屏在场",
+   "definition": "第一段（前 150 字）里能否指出「主角 + 一个具体动作动词 + 一个具体对象」。",
+   "test_question": "前 150 字里有没有人在对某个具体东西做某个具体动作？",
+   "threshold": "指不出 = 不通过",
+   "why": "对应「开头部分不是很吸引人」「开头就比较劝退」。第一屏没有人物在做事，只有天气/身世/世界规则，读者没有继续划的理由。",
+   "mechanizable": "partial"
+  },
+  {
+   "id": "S02-trouble-by-800",
+   "dim": "D03-opening-clutter",
+   "name": "麻烦入场不超过 800 字",
+   "definition": "前 800 字内能否指出一句主角当场遭遇具体损失、威胁、羞辱或被拒绝的句子。",
+   "test_question": "第 800 字之前，主角有没有当场丢什么、被什么挡住？",
+   "threshold": "指不出 = 不通过",
+   "why": "对应「开篇无冲突」。冲突不是气氛紧张，是主角在具体时刻失去东西。",
+   "mechanizable": "partial"
+  },
+  {
+   "id": "S03-background-block-cap",
+   "dim": "D03-opening-clutter",
+   "name": "背景块上限",
+   "definition": "第一章是否存在连续 ≥150 字纯背景说明，或全章同类文字合计 >500 字。",
+   "test_question": "第一章有没有连续一屏（150 字）不带动作的背景说明？",
+   "threshold": "是 = 不通过",
+   "why": "对应「背景铺垫过于长了，铺垫了整整一章」。把'铺垫长'变成可数的段落长度。",
+   "mechanizable": "yes"
+  },
+  {
+   "id": "S04-goal-sentence",
+   "dim": "D05-mainline",
+   "name": "目标句可指认",
+   "definition": "第一章内能否划出一句主角明确说出/想到的目标句（我要 X／我必须 X／在 Y 之前做到 X），且由本章事件直接逼出。",
+   "test_question": "第一章里有没有一句话，读者不用猜就知道主角要什么？",
+   "threshold": "划不出 = 不通过",
+   "why": "对应「让人很难看出主线在哪里」。主线不是作者心里的设定，是读者能指到的一句话。",
+   "mechanizable": "no"
+  },
+  {
+   "id": "S05-template-invertible",
+   "dim": "D09-packaging",
+   "name": "模板可替换",
+   "definition": "第一章核心事件是否勾中高频模板（退婚/赘婿受辱/废柴觉醒/重生报复/系统绑定/家族灭门/逐出师门/倒贴）至少一项，且全章没有任何一处反着写。",
+   "test_question": "换个同题材别的书的第一章，能不能无缝替换这一章？",
+   "threshold": "能替换且无反转 = 不通过",
+   "why": "对应「开篇剧情有点俗套」。俗套不是题材旧，是可被任意一本替换。",
+   "mechanizable": "no"
+  },
+  {
+   "id": "S06-proactive-decisions",
+   "dim": "D02-character",
+   "name": "主动决策计数",
+   "definition": "只数主角先开口、先动手、先做选择，且该选择改变本章走向的场景。第 1 章 ≥1 场，前三章合计 ≥3 场。被退婚/被羞辱/被叫去救场不算。",
+   "test_question": "第 1 章里，主角有没有一次是自己决定了什么，而且改变了走向？",
+   "threshold": "第 1 章 0 场 = 不通过",
+   "why": "对应「人设不立」。决策次数是主角存在感最直接的指标；全程只是回应别人，角色换成谁都能演。",
+   "mechanizable": "partial"
+  },
+  {
+   "id": "S07-costly-choice",
+   "dim": "D02-character",
+   "name": "代价选择",
+   "definition": "前三章找一次「明明可以不付代价，他偏要付」的选择：钱、面子、机会、伤、人情任一，代价可指认到具体数额或后果。",
+   "test_question": "主角有没有为了什么，明知有代价还是做了？",
+   "threshold": "≥1 次合格；每场都零成本碾压 = 不合格",
+   "why": "对应「不讨喜」「魅力不足」。读者不会喜欢一个从不付代价的人。",
+   "mechanizable": "no"
+  },
+  {
+   "id": "S08-signature-action",
+   "dim": "D02-character",
+   "name": "专属签名",
+   "definition": "用「他是那种____的人」填空，空格必须落成具体动作/物件/口头禅（填形容词不算）。前三章出现 ≥2 次，第一次在第 1 章内。职业通用动作（医生拿刀、军人敬礼）不算。",
+   "test_question": "主角有没有一个只有他会做、且做了两次以上的具体动作？",
+   "threshold": "<2 次或首次不在第 1 章 = 不通过",
+   "why": "对应「缺乏个性鲜明、突出的特质，记忆点不足」。记忆点是读者能复述的具体动作，不是人设标签。",
+   "mechanizable": "partial"
+  },
+  {
+   "id": "S09-pressure-count",
+   "dim": "D01-payoff",
+   "name": "施压事件数",
+   "definition": "只数反派/对手/规则对主角造成具体损失的场景，一处记 1 次，同一冲突跨段只记 1 次。第 1 章 ≥1 次，前三章合计 ≥3 次，其中 ≥2 次能指名损失物。",
+   "test_question": "前三章里，主角被具体打压了几次？每次丢了什么？",
+   "threshold": "第 1 章 0 次 / 合计 <3 次 = 不通过",
+   "why": "对应「对男主的打压不够，反派也不够可恨」「前期仇恨拉得不够」。",
+   "mechanizable": "partial"
+  },
+  {
+   "id": "S10-counter-interval",
+   "dim": "D01-payoff",
+   "name": "压迫→反击间隔",
+   "definition": "每个施压事件后，找主角第一次对抗动作（要有实际动作或实力，回嘴不算），数中间隔几个场景/几百字。",
+   "test_question": "主角被打压后，隔多久才动手还击？",
+   "threshold": "每次 ≤1 场景且 ≤800 字；任一事件拖过整章未反击 = 不合格",
+   "why": "对应「爽感比较淡」「缺乏密集的爽感」。憋得越久，爽感越淡。",
+   "mechanizable": "partial"
+  },
+  {
+   "id": "S11-payoff-realized",
+   "dim": "D01-payoff",
+   "name": "有效反击次数与兑现率",
+   "definition": "数主角主动出手次数，再数其中当场产生可见结果（对方丢脸/吃亏/退让，主角拿到物/位/信息/人心）。挨打、被救、只放狠话不计。",
+   "test_question": "主角出手了几次？其中几次当场有结果？",
+   "threshold": "前三章有效反击 ≥2 次，兑现率 ≥2/3",
+   "why": "对应「杀伐果断的爽感不够强烈」「爽点稍微欠缺」。反击要兑现成结果，否则只是吵架。",
+   "mechanizable": "partial"
+  },
+  {
+   "id": "S12-witness-count",
+   "dim": "D01-payoff",
+   "name": "打脸见证人数",
+   "definition": "在每个反击兑现场景里，数在场且有名字或台词的旁观者，再数事后有反应描写的（震惊/改口/讨好）。",
+   "test_question": "主角赢的时候，有几个人看见？有人当场改口吗？",
+   "threshold": "≥2 名见证人，且 ≥1 人态度反转；无人围观的私下胜利不计",
+   "why": "对应「记忆点不足」。爽点的记忆点靠公开处刑和围观反应。",
+   "mechanizable": "partial"
+  },
+  {
+   "id": "S13-state-change-per-chapter",
+   "dim": "D04-pacing",
+   "name": "单章状态变化事件数",
+   "definition": "翻一章，点「处境、目标或掌握的信息发生一次不可逆变化」的地方（得到/失去/暴露/决定/被拒/关系翻转）。描写、回忆、复述、赶路不算。",
+   "test_question": "这一章翻完，主角的处境变了几次？",
+   "threshold": "前三章每章 ≥3 个；首章 <2 个 = 不通过",
+   "why": "对应「节奏慢」。落到文本上就是'一章翻完，主角没有变化'。",
+   "mechanizable": "partial"
+  },
+  {
+   "id": "S14-longest-flat-run",
+   "dim": "D04-pacing",
+   "name": "最长零事件连续段",
+   "definition": "从章首往下扫，找「读完这段，但处境、目标、信息全都没变」的最长连续段落。",
+   "test_question": "最长的一段'读完什么也没变'是几百字？",
+   "threshold": "单段 >800 字 = 拖沓",
+   "why": "对应「拖沓」。连续没有变化的字数，就是编辑跳行的长度。",
+   "mechanizable": "no"
+  },
+  {
+   "id": "S15-words-per-event",
+   "dim": "D04-pacing",
+   "name": "事件单价",
+   "definition": "本章字数 ÷ 有效事件数。",
+   "test_question": "平均一个事件用了多少字？",
+   "threshold": ">1500 字/事件 = 篇幅浪费；前三章均值 >1200 预警",
+   "why": "对应「篇幅浪费」。同样一个事件别人 800 字讲完，你用了 2000 字，多出来的是水。",
+   "mechanizable": "yes"
+  },
+  {
+   "id": "S16-mainline-link-rate",
+   "dim": "D05-mainline",
+   "name": "支线—主线因果连接率",
+   "definition": "列本章事件，逐个打勾/打叉：能否说成「因为要[主线目标]，所以主角做了这件事」或「这件事把主角推近/推离[主线目标]」。",
+   "test_question": "这一章的事，能不能都挂到主线上？",
+   "threshold": "每章勾占比 ≥2/3；单章 <1/2 = 剧情散；连续两章 <1/2 = 主线断线",
+   "why": "对应「剧情散」。散不是事件少，是事件与主线没有因果。",
+   "mechanizable": "no"
+  }
+ ],
+ "notes": {
+  "counts": {"total": 16, "mechanizable_yes": 2, "partial": 9, "no": 5},
+  "why_story_layer": ("句子层判据（craft-criteria.json）已用阳性对照证明："
+                      "在真实退稿稿上的命中密度与存稿几乎相同（1.04 倍），"
+                      "两遍共同命中的 6 处全是误报。"
+                      "根因是句子层测的是'句子工法'，而七猫拒稿理由是'故事层'的。"),
+  "relationship_to_sentence_layer": "两层分开存放、分开验证、不混用。故事层未经验证前，不得用于改稿。"
+ }
+}

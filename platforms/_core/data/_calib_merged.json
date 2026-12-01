@@ -1,0 +1,149 @@
+{
+ "passA": [
+  {
+   "pass": "A",
+   "chapter": "04",
+   "hits": [
+    {
+     "cid": "vehicle-has-owner",
+     "q": "他走得慢，像脚下灌了东西"
+    },
+    {
+     "cid": "recurrence-changes-meaning",
+     "q": "周敬之从桌上摸起一块镇纸，在手里掂了掂"
+    },
+    {
+     "cid": "threat-has-price",
+     "q": "我说过，你查得越清楚，死得越快"
+    }
+   ]
+  },
+  {
+   "pass": "A",
+   "chapter": "01",
+   "hits": []
+  },
+  {
+   "pass": "A",
+   "chapter": "05",
+   "hits": []
+  },
+  {
+   "pass": "A",
+   "chapter": "08",
+   "hits": []
+  },
+  {
+   "pass": "A",
+   "chapter": "06",
+   "hits": []
+  },
+  {
+   "pass": "A",
+   "chapter": "02",
+   "hits": []
+  },
+  {
+   "pass": "A",
+   "chapter": "09",
+   "hits": [
+    {
+     "cid": "threat-has-price",
+     "q": "你知道污告上官是什么罪"
+    }
+   ]
+  },
+  {
+   "pass": "A",
+   "chapter": "03",
+   "hits": [
+    {
+     "cid": "recurrence-changes-meaning",
+     "q": "周敬之把碗盖搁在桌上，盖沿朝上"
+    }
+   ]
+  },
+  {
+   "pass": "A",
+   "chapter": "07",
+   "hits": [],
+   "incomplete": true
+  }
+ ],
+ "passB": [
+  {
+   "pass": "B",
+   "chapter": "07",
+   "hits": []
+  },
+  {
+   "pass": "B",
+   "chapter": "01",
+   "hits": []
+  },
+  {
+   "pass": "B",
+   "chapter": "06",
+   "hits": []
+  },
+  {
+   "pass": "B",
+   "chapter": "02",
+   "hits": []
+  },
+  {
+   "pass": "B",
+   "chapter": "03",
+   "hits": [
+    {
+     "cid": "recurrence-changes-meaning",
+     "q": "周敬之把碗盖搁在桌上，盖沿朝上"
+    }
+   ]
+  },
+  {
+   "pass": "B",
+   "chapter": "04",
+   "hits": [
+    {
+     "cid": "recurrence-changes-meaning",
+     "q": "周敬之把镇纸搁回去，“一百六十亩虚地"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "周敬之把挽起的袖子放下来"
+    },
+    {
+     "cid": "threat-has-price",
+     "q": "你知道上一个这么写的人，现在在哪儿吗"
+    }
+   ]
+  },
+  {
+   "pass": "B",
+   "chapter": "08",
+   "hits": []
+  },
+  {
+   "pass": "B",
+   "chapter": "05",
+   "hits": []
+  },
+  {
+   "pass": "B",
+   "chapter": "09",
+   "hits": [
+    {
+     "cid": "action-has-account",
+     "q": "他朝旁边一个亲随抬了抬下巴"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "把其中一条放回怀里，换了一条出来"
+    }
+   ]
+  }
+ ],
+ "total": 18,
+ "note": "A:07 未返回（代理超时），按空结果计入；这会让第007章相关判据的 Jaccard 偏高，需在报告中声明。"
+}

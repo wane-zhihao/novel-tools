@@ -1,0 +1,415 @@
+{
+ "n_books": 116,
+ "n_signed": 59,
+ "n_unsigned": 57,
+ "candidates": [
+  {
+   "name": "baseline_emo",
+   "metric": "emo_d",
+   "ladder": {
+    "auc": 0.1551,
+    "auc_directed": 0.8449,
+    "tpr": 0.807,
+    "fpr": 0.254,
+    "fpr_upper95": 0.378,
+    "fpr_bar": 0.25,
+    "tpr_bar": 0.8,
+    "verdict": "NO_SEPARATION",
+    "why": "操作点不过门槛：FPR95 0.378 > 0.25 或 TPR 0.807 < 0.8"
+   },
+   "punctuation": {
+    "median_relative_change": 1.3714,
+    "max_relative_change": 1000000000.0,
+    "invariant": false
+   },
+   "layout": {
+    "median_relative_change": 0.0299,
+    "max_relative_change": 0.2996,
+    "threshold_used": 0.421,
+    "flip_rate": 0.0431,
+    "invariant": true
+   },
+   "passes_both_gates": false,
+   "passes_all_gates": false,
+   "gates": {
+    "ladder": false,
+    "punctuation_invariant": false,
+    "layout_invariant": true
+   }
+  },
+  {
+   "name": "info_gap",
+   "metric": "evade_ratio",
+   "ladder": {
+    "auc": 0.4651,
+    "auc_directed": 0.5349,
+    "tpr": 0.807,
+    "fpr": 0.831,
+    "fpr_upper95": 0.905,
+    "fpr_bar": 0.25,
+    "tpr_bar": 0.8,
+    "verdict": "NO_SEPARATION",
+    "why": "操作点不过门槛：FPR95 0.905 > 0.25 或 TPR 0.807 < 0.8"
+   },
+   "punctuation": {
+    "median_relative_change": 0.0,
+    "max_relative_change": 0.0,
+    "invariant": true
+   },
+   "layout": {
+    "median_relative_change": 0.0136,
+    "max_relative_change": 0.3103,
+    "threshold_used": 0.049,
+    "flip_rate": 0.0517,
+    "invariant": false
+   },
+   "passes_both_gates": false,
+   "passes_all_gates": false,
+   "gates": {
+    "ladder": false,
+    "punctuation_invariant": true,
+    "layout_invariant": false
+   }
+  },
+  {
+   "name": "info_gap",
+   "metric": "gap_balance",
+   "ladder": {
+    "auc": 0.4496,
+    "auc_directed": 0.5504,
+    "tpr": 0.807,
+    "fpr": 0.763,
+    "fpr_upper95": 0.853,
+    "fpr_bar": 0.25,
+    "tpr_bar": 0.8,
+    "verdict": "NO_SEPARATION",
+    "why": "操作点不过门槛：FPR95 0.853 > 0.25 或 TPR 0.807 < 0.8"
+   },
+   "punctuation": {
+    "median_relative_change": 0.0,
+    "max_relative_change": 0.0,
+    "invariant": true
+   },
+   "layout": {
+    "median_relative_change": 0.0455,
+    "max_relative_change": 0.3834,
+    "threshold_used": 0.208,
+    "flip_rate": 0.0603,
+    "invariant": false
+   },
+   "passes_both_gates": false,
+   "passes_all_gates": false,
+   "gates": {
+    "ladder": false,
+    "punctuation_invariant": true,
+    "layout_invariant": false
+   }
+  },
+  {
+   "name": "info_gap",
+   "metric": "probe_ratio",
+   "ladder": {
+    "auc": 0.47,
+    "auc_directed": 0.53,
+    "tpr": 0.807,
+    "fpr": 0.932,
+    "fpr_upper95": 0.973,
+    "fpr_bar": 0.25,
+    "tpr_bar": 0.8,
+    "verdict": "NO_SEPARATION",
+    "why": "操作点不过门槛：FPR95 0.973 > 0.25 或 TPR 0.807 < 0.8"
+   },
+   "punctuation": {
+    "median_relative_change": 0.0,
+    "max_relative_change": 0.0,
+    "invariant": true
+   },
+   "layout": {
+    "median_relative_change": 0.0476,
+    "max_relative_change": 0.3448,
+    "threshold_used": 0.083,
+    "flip_rate": 0.0259,
+    "invariant": true
+   },
+   "passes_both_gates": false,
+   "passes_all_gates": false,
+   "gates": {
+    "ladder": false,
+    "punctuation_invariant": true,
+    "layout_invariant": true
+   }
+  },
+  {
+   "name": "para_shape",
+   "metric": "len_cv",
+   "ladder": {
+    "auc": 0.8445,
+    "auc_directed": 0.8445,
+    "tpr": 0.807,
+    "fpr": 0.339,
+    "fpr_upper95": 0.466,
+    "fpr_bar": 0.25,
+    "tpr_bar": 0.8,
+    "verdict": "NO_SEPARATION",
+    "why": "操作点不过门槛：FPR95 0.466 > 0.25 或 TPR 0.807 < 0.8"
+   },
+   "punctuation": {
+    "median_relative_change": 0.0036,
+    "max_relative_change": 0.0391,
+    "invariant": true
+   },
+   "layout": {
+    "median_relative_change": 0.0087,
+    "max_relative_change": 0.4869,
+    "threshold_used": 0.6,
+    "flip_rate": 0.0517,
+    "invariant": false
+   },
+   "passes_both_gates": false,
+   "passes_all_gates": false,
+   "gates": {
+    "ladder": false,
+    "punctuation_invariant": true,
+    "layout_invariant": false
+   }
+  },
+  {
+   "name": "para_shape",
+   "metric": "mean_para_len",
+   "ladder": {
+    "auc": 0.7698,
+    "auc_directed": 0.7698,
+    "tpr": 0.807,
+    "fpr": 0.305,
+    "fpr_upper95": 0.431,
+    "fpr_bar": 0.25,
+    "tpr_bar": 0.8,
+    "verdict": "NO_SEPARATION",
+    "why": "操作点不过门槛：FPR95 0.431 > 0.25 或 TPR 0.807 < 0.8"
+   },
+   "punctuation": {
+    "median_relative_change": 0.0053,
+    "max_relative_change": 0.0407,
+    "invariant": true
+   },
+   "layout": {
+    "median_relative_change": 0.0156,
+    "max_relative_change": 0.1914,
+    "threshold_used": 28.106,
+    "flip_rate": 0.0776,
+    "invariant": false
+   },
+   "passes_both_gates": false,
+   "passes_all_gates": false,
+   "gates": {
+    "ladder": false,
+    "punctuation_invariant": true,
+    "layout_invariant": false
+   }
+  },
+  {
+   "name": "para_shape",
+   "metric": "short_ratio",
+   "ladder": {
+    "auc": 0.4897,
+    "auc_directed": 0.5103,
+    "tpr": 0.807,
+    "fpr": 0.915,
+    "fpr_upper95": 0.963,
+    "fpr_bar": 0.25,
+    "tpr_bar": 0.8,
+    "verdict": "NO_SEPARATION",
+    "why": "操作点不过门槛：FPR95 0.963 > 0.25 或 TPR 0.807 < 0.8"
+   },
+   "punctuation": {
+    "median_relative_change": 0.0141,
+    "max_relative_change": 0.2,
+    "invariant": true
+   },
+   "layout": {
+    "median_relative_change": 0.0259,
+    "max_relative_change": 10989010.989,
+    "threshold_used": 0.333,
+    "flip_rate": 0.0172,
+    "invariant": true
+   },
+   "passes_both_gates": false,
+   "passes_all_gates": false,
+   "gates": {
+    "ladder": false,
+    "punctuation_invariant": true,
+    "layout_invariant": true
+   }
+  },
+  {
+   "name": "para_shape",
+   "metric": "short_run",
+   "ladder": {
+    "auc": 0.3791,
+    "auc_directed": 0.6209,
+    "tpr": 0.825,
+    "fpr": 0.847,
+    "fpr_upper95": 0.918,
+    "fpr_bar": 0.25,
+    "tpr_bar": 0.8,
+    "verdict": "NO_SEPARATION",
+    "why": "操作点不过门槛：FPR95 0.918 > 0.25 或 TPR 0.825 < 0.8"
+   },
+   "punctuation": {
+    "median_relative_change": 0.0,
+    "max_relative_change": 0.5,
+    "invariant": true
+   },
+   "layout": {
+    "median_relative_change": 0.0,
+    "max_relative_change": 1000000000.0,
+    "threshold_used": 5.5,
+    "flip_rate": 0.0086,
+    "invariant": true
+   },
+   "passes_both_gates": false,
+   "passes_all_gates": false,
+   "gates": {
+    "ladder": false,
+    "punctuation_invariant": true,
+    "layout_invariant": true
+   }
+  },
+  {
+   "name": "para_shape",
+   "metric": "very_long_ratio",
+   "ladder": {
+    "auc": 0.8666,
+    "auc_directed": 0.8666,
+    "tpr": 0.842,
+    "fpr": 0.169,
+    "fpr_upper95": 0.285,
+    "fpr_bar": 0.25,
+    "tpr_bar": 0.8,
+    "verdict": "NO_SEPARATION",
+    "why": "操作点不过门槛：FPR95 0.285 > 0.25 或 TPR 0.842 < 0.8"
+   },
+   "punctuation": {
+    "median_relative_change": 0.0,
+    "max_relative_change": 2702702.7027,
+    "invariant": true
+   },
+   "layout": {
+    "median_relative_change": 0.0,
+    "max_relative_change": 1.0,
+    "threshold_used": 0.001,
+    "flip_rate": 0.0172,
+    "invariant": true
+   },
+   "passes_both_gates": false,
+   "passes_all_gates": false,
+   "gates": {
+    "ladder": false,
+    "punctuation_invariant": true,
+    "layout_invariant": true
+   }
+  },
+  {
+   "name": "refuse",
+   "metric": "refuse_ratio",
+   "ladder": {
+    "auc": 0.3122,
+    "auc_directed": 0.6878,
+    "tpr": 0.807,
+    "fpr": 0.492,
+    "fpr_upper95": 0.616,
+    "fpr_bar": 0.25,
+    "tpr_bar": 0.8,
+    "verdict": "NO_SEPARATION",
+    "why": "操作点不过门槛：FPR95 0.616 > 0.25 或 TPR 0.807 < 0.8"
+   },
+   "punctuation": {
+    "median_relative_change": 0.0,
+    "max_relative_change": 0.0,
+    "invariant": true
+   },
+   "layout": {
+    "median_relative_change": 0.0467,
+    "max_relative_change": 0.3448,
+    "threshold_used": 0.067,
+    "flip_rate": 0.0603,
+    "invariant": false
+   },
+   "passes_both_gates": false,
+   "passes_all_gates": false,
+   "gates": {
+    "ladder": false,
+    "punctuation_invariant": true,
+    "layout_invariant": false
+   }
+  },
+  {
+   "name": "turn_conflict",
+   "metric": "rebuttal_ratio",
+   "ladder": {
+    "auc": 0.2791,
+    "auc_directed": 0.7209,
+    "tpr": 0.825,
+    "fpr": 0.576,
+    "fpr_upper95": 0.694,
+    "fpr_bar": 0.25,
+    "tpr_bar": 0.8,
+    "verdict": "NO_SEPARATION",
+    "why": "操作点不过门槛：FPR95 0.694 > 0.25 或 TPR 0.825 < 0.8"
+   },
+   "punctuation": {
+    "median_relative_change": 0.0,
+    "max_relative_change": 0.0,
+    "invariant": true
+   },
+   "layout": {
+    "median_relative_change": 0.037,
+    "max_relative_change": 0.3448,
+    "threshold_used": 0.055,
+    "flip_rate": 0.0259,
+    "invariant": true
+   },
+   "passes_both_gates": false,
+   "passes_all_gates": false,
+   "gates": {
+    "ladder": false,
+    "punctuation_invariant": true,
+    "layout_invariant": true
+   }
+  },
+  {
+   "name": "turn_conflict",
+   "metric": "turn_per_para",
+   "ladder": {
+    "auc": 0.8179,
+    "auc_directed": 0.8179,
+    "tpr": 0.807,
+    "fpr": 0.356,
+    "fpr_upper95": 0.483,
+    "fpr_bar": 0.25,
+    "tpr_bar": 0.8,
+    "verdict": "NO_SEPARATION",
+    "why": "操作点不过门槛：FPR95 0.483 > 0.25 或 TPR 0.807 < 0.8"
+   },
+   "punctuation": {
+    "median_relative_change": 0.0,
+    "max_relative_change": 0.0,
+    "invariant": true
+   },
+   "layout": {
+    "median_relative_change": 0.0522,
+    "max_relative_change": 0.3448,
+    "threshold_used": 1.029,
+    "flip_rate": 0.5776,
+    "invariant": false
+   },
+   "passes_both_gates": false,
+   "passes_all_gates": false,
+   "gates": {
+    "ladder": false,
+    "punctuation_invariant": true,
+    "layout_invariant": false
+   }
+  }
+ ]
+}

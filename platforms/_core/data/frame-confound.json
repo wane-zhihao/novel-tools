@@ -1,0 +1,132 @@
+{
+ "date": "2026-11-11",
+ "n_books": 114,
+ "n_new_batch": 65,
+ "n_old_batch": 49,
+ "batches": {
+  "old_same_frame": {
+   "batch": "旧批次（同框最干净，页 1–3，无题材筛选）",
+   "n": 49,
+   "n_signed": 20,
+   "n_unsigned": 29,
+   "emo_d_auc": 0.8931,
+   "signed_median_emo_d": 0.5754,
+   "unsigned_median_emo_d": 0.352
+  },
+  "new_mixed_pages": {
+   "batch": "新批次（按题材筛，正负例页码来源不同）",
+   "n": 65,
+   "n_signed": 39,
+   "n_unsigned": 26,
+   "emo_d_auc": 0.7821,
+   "signed_median_emo_d": 0.5156,
+   "unsigned_median_emo_d": 0.3301
+  },
+  "all": {
+   "batch": "全量",
+   "n": 114,
+   "n_signed": 59,
+   "n_unsigned": 55,
+   "emo_d_auc": 0.8313,
+   "signed_median_emo_d": 0.5645,
+   "unsigned_median_emo_d": 0.3377
+  }
+ },
+ "per_genre": {
+  "历史": {
+   "n_signed": 14,
+   "n_unsigned": 15,
+   "auc_old": 0.5357,
+   "auc_new": 0.875,
+   "auc_merged": 0.7476
+  },
+  "奇闻异事": {
+   "n_signed": 0,
+   "n_unsigned": 2,
+   "auc_old": null,
+   "auc_new": null,
+   "auc_merged": null
+  },
+  "武侠仙侠": {
+   "n_signed": 12,
+   "n_unsigned": 12,
+   "auc_old": 0.4,
+   "auc_new": 0.5714,
+   "auc_merged": 0.6389
+  },
+  "游戏": {
+   "n_signed": 0,
+   "n_unsigned": 1,
+   "auc_old": null,
+   "auc_new": null,
+   "auc_merged": null
+  },
+  "玄幻奇幻": {
+   "n_signed": 12,
+   "n_unsigned": 9,
+   "auc_old": 1.0,
+   "auc_new": 0.875,
+   "auc_merged": 0.9074
+  },
+  "科幻": {
+   "n_signed": 0,
+   "n_unsigned": 2,
+   "auc_old": null,
+   "auc_new": null,
+   "auc_merged": null
+  },
+  "都市": {
+   "n_signed": 21,
+   "n_unsigned": 14,
+   "auc_old": 1.0,
+   "auc_new": 0.82,
+   "auc_merged": 0.9218
+  }
+ },
+ "gate_by_batch": {
+  "old_same_frame": {
+   "groups": {
+    "A": "0/7",
+    "B": "0/5",
+    "C": "0/6",
+    "E": "20/31"
+   },
+   "abnormal_total": 18,
+   "abnormal_signed": 0,
+   "abnormal_unsigned": 18,
+   "abnormal_precision": 1.0
+  },
+  "new_mixed_pages": {
+   "groups": {
+    "A": "0/3",
+    "B": "0/1",
+    "C": "1/10",
+    "E": "38/51"
+   },
+   "abnormal_total": 14,
+   "abnormal_signed": 1,
+   "abnormal_unsigned": 13,
+   "abnormal_precision": 0.9286
+  },
+  "all": {
+   "groups": {
+    "A": "0/6",
+    "B": "0/5",
+    "C": "1/16",
+    "E": "58/87"
+   },
+   "abnormal_total": 27,
+   "abnormal_signed": 1,
+   "abnormal_unsigned": 26,
+   "abnormal_precision": 0.963
+  }
+ },
+ "verdict": {
+  "merge_not_worse": true,
+  "precision_consistent": false,
+  "n_genres_checked": 4,
+  "no_evidence_of_frame_confound": false
+ },
+ "limitation": "这三条都是**间接**检验。直接检验（抓同一页的签约书与未签书，看同页内标签与指标的关联）是网络操作，2026-11-11 尝试时纵横已开始限流（TLS EOF），**尚未完成**。另外本次扩样正例扫页 1–2、负例扫页 1–4，页码来源确实不同。",
+ "next_time_rule": "正例与负例必须扫完全相同的 (题材, 页码) 组合。"
+}

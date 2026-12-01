@@ -1,0 +1,2368 @@
+{
+ "tool": "criteria_check.py",
+ "version": 1,
+ "platform": "zongheng",
+ "inputs_fingerprint": "606c32ab88e2105cb363a80cc4e1180768d58fb8c9e44f3a4e3e9afa6d6584ce",
+ "necessity_bar": 0.8,
+ "criteria": [],
+ "books": [
+  {
+   "role": "positive",
+   "group": "positive_dushi",
+   "book": "人生读档：2001",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 7596,
+    "max_paragraph_cjk": 110,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.333,
+    "first_event_char": 1138,
+    "setup_preamble_ch1_chars": 15,
+    "psy_per_1000_first3": 9.22,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 1421
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_dushi",
+   "book": "刚查出肝癌晚期，系统就让我败光一千亿",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6522,
+    "max_paragraph_cjk": 53,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.018,
+    "first_event_char": 655,
+    "setup_preamble_ch1_chars": 12,
+    "psy_per_1000_first3": 7.67,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 841
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_dushi",
+   "book": "天黑请点灯",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5724,
+    "max_paragraph_cjk": 90,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.011,
+    "first_event_char": 188,
+    "setup_preamble_ch1_chars": 44,
+    "psy_per_1000_first3": 6.81,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 262
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_dushi",
+   "book": "女子监狱出妖孽，出狱后，震惊世界",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5318,
+    "max_paragraph_cjk": 50,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.0,
+    "first_event_char": 1386,
+    "setup_preamble_ch1_chars": 33,
+    "psy_per_1000_first3": 10.34,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 2128
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_dushi",
+   "book": "女总裁的小邪医",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5477,
+    "max_paragraph_cjk": 53,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.018,
+    "first_event_char": 36,
+    "setup_preamble_ch1_chars": 36,
+    "psy_per_1000_first3": 4.56,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 57
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_dushi",
+   "book": "权势",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5951,
+    "max_paragraph_cjk": 61,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.007,
+    "first_event_char": 592,
+    "setup_preamble_ch1_chars": 54,
+    "psy_per_1000_first3": 12.94,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 2518
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_dushi",
+   "book": "红妆贵人",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5175,
+    "max_paragraph_cjk": 42,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.0,
+    "first_event_char": 21,
+    "setup_preamble_ch1_chars": 21,
+    "psy_per_1000_first3": 8.31,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 34
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_dushi",
+   "book": "网游：普攻加力量，劲大就是真理！",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6209,
+    "max_paragraph_cjk": 68,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.02,
+    "first_event_char": 1046,
+    "setup_preamble_ch1_chars": 16,
+    "psy_per_1000_first3": 4.19,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 1485
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_lishi",
+   "book": "四次入伍，我被军区拉进黑名单！",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6568,
+    "max_paragraph_cjk": 77,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.047,
+    "first_event_char": 616,
+    "setup_preamble_ch1_chars": 23,
+    "psy_per_1000_first3": 8.83,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 798
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_lishi",
+   "book": "大唐第一谋",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5550,
+    "max_paragraph_cjk": 86,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.061,
+    "first_event_char": 29,
+    "setup_preamble_ch1_chars": 29,
+    "psy_per_1000_first3": 5.23,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 54
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_lishi",
+   "book": "大明最狂御史，手把手教老朱做仁君！",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6484,
+    "max_paragraph_cjk": 71,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.004,
+    "first_event_char": 377,
+    "setup_preamble_ch1_chars": 89,
+    "psy_per_1000_first3": 5.24,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 509
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_xuanhuan",
+   "book": "万仙来朝",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6945,
+    "max_paragraph_cjk": 54,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.008,
+    "first_event_char": 343,
+    "setup_preamble_ch1_chars": 46,
+    "psy_per_1000_first3": 5.9,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 507
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_xuanhuan",
+   "book": "凡人修仙：从提纯万物开始",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5631,
+    "max_paragraph_cjk": 64,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.027,
+    "first_event_char": 1571,
+    "setup_preamble_ch1_chars": 0,
+    "psy_per_1000_first3": 6.04,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 2195
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_xuanhuan",
+   "book": "炼神鼎",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 7275,
+    "max_paragraph_cjk": 57,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.016,
+    "first_event_char": 101,
+    "setup_preamble_ch1_chars": 64,
+    "psy_per_1000_first3": 7.84,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 137
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "一键升级，我靠加点成为无敌剑仙",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5662,
+    "max_paragraph_cjk": 65,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.006,
+    "first_event_char": 300,
+    "setup_preamble_ch1_chars": 130,
+    "psy_per_1000_first3": 2.47,
+    "opening_name_candidates_ch1_500": 4,
+    "opening_event_char_ch1": 373
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "万世独尊",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6775,
+    "max_paragraph_cjk": 56,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.002,
+    "first_event_char": 158,
+    "setup_preamble_ch1_chars": 84,
+    "psy_per_1000_first3": 6.2,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 201
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "不当官人当中医，美女总裁赖上我",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 8868,
+    "max_paragraph_cjk": 64,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.016,
+    "first_event_char": 9,
+    "setup_preamble_ch1_chars": 9,
+    "psy_per_1000_first3": 5.98,
+    "opening_name_candidates_ch1_500": 3,
+    "opening_event_char_ch1": 15
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "东北修道三十年，世人敬我如敬神",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6395,
+    "max_paragraph_cjk": 136,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.057,
+    "first_event_char": 527,
+    "setup_preamble_ch1_chars": 26,
+    "psy_per_1000_first3": 9.23,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 641
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "乱世第一寨主，从穿越成新郎官开始",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5725,
+    "max_paragraph_cjk": 56,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.027,
+    "first_event_char": 0,
+    "setup_preamble_ch1_chars": 0,
+    "psy_per_1000_first3": 5.24,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 1332
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "五行废灵根？我一灵石换一年修为",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6199,
+    "max_paragraph_cjk": 49,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.005,
+    "first_event_char": 221,
+    "setup_preamble_ch1_chars": 18,
+    "psy_per_1000_first3": 6.61,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 290
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "从赘婿到大夏国师",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5461,
+    "max_paragraph_cjk": 61,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.0,
+    "first_event_char": 34,
+    "setup_preamble_ch1_chars": 34,
+    "psy_per_1000_first3": 7.87,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 48
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "修仙：篡改他人过往，兄弟咱是自己人啊",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5158,
+    "max_paragraph_cjk": 49,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.003,
+    "first_event_char": 11,
+    "setup_preamble_ch1_chars": 11,
+    "psy_per_1000_first3": 6.98,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 14
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "凡人修仙：从提纯万物开始",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6514,
+    "max_paragraph_cjk": 55,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.008,
+    "first_event_char": 525,
+    "setup_preamble_ch1_chars": 0,
+    "psy_per_1000_first3": 5.83,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 676
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "刚抽中SSS级天赋，你跟我说游戏停服",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5715,
+    "max_paragraph_cjk": 105,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.075,
+    "first_event_char": 1378,
+    "setup_preamble_ch1_chars": 120,
+    "psy_per_1000_first3": 8.57,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 1649
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "剑来",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 8042,
+    "max_paragraph_cjk": 247,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.294,
+    "first_event_char": 1782,
+    "setup_preamble_ch1_chars": 0,
+    "psy_per_1000_first3": 5.84,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 2079
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "医武双绝，美女总裁赖上我！",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5263,
+    "max_paragraph_cjk": 53,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.007,
+    "first_event_char": 112,
+    "setup_preamble_ch1_chars": 23,
+    "psy_per_1000_first3": 8.93,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 146
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "医武双绝：下山捡个总裁当老婆",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5722,
+    "max_paragraph_cjk": 63,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.009,
+    "first_event_char": 424,
+    "setup_preamble_ch1_chars": 18,
+    "psy_per_1000_first3": 7.86,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 537
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "咱家世代从军，到你这成文圣了？",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5677,
+    "max_paragraph_cjk": 102,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.071,
+    "first_event_char": 15,
+    "setup_preamble_ch1_chars": 15,
+    "psy_per_1000_first3": 9.34,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 16
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "大周第一纨绔：我娶妻就能变强！",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5510,
+    "max_paragraph_cjk": 71,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.069,
+    "first_event_char": 84,
+    "setup_preamble_ch1_chars": 5,
+    "psy_per_1000_first3": 3.63,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 110
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "大明：我，朱允炆，借国运召唤千古名将",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5292,
+    "max_paragraph_cjk": 50,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.003,
+    "first_event_char": 768,
+    "setup_preamble_ch1_chars": 9,
+    "psy_per_1000_first3": 4.35,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 1024
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "大道仙种",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6746,
+    "max_paragraph_cjk": 41,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.0,
+    "first_event_char": 310,
+    "setup_preamble_ch1_chars": 13,
+    "psy_per_1000_first3": 7.71,
+    "opening_name_candidates_ch1_500": 5,
+    "opening_event_char_ch1": 403
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "太清天机镜",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5801,
+    "max_paragraph_cjk": 57,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.008,
+    "first_event_char": 155,
+    "setup_preamble_ch1_chars": 155,
+    "psy_per_1000_first3": 8.62,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 189
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "妖魔乱世：从伺鬼法开始左道成仙",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 7569,
+    "max_paragraph_cjk": 50,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.0,
+    "first_event_char": 1270,
+    "setup_preamble_ch1_chars": 29,
+    "psy_per_1000_first3": 2.25,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 1668
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "官海浮沉：从选调生到权势之巅",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 4986,
+    "max_paragraph_cjk": 85,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.003,
+    "first_event_char": 404,
+    "setup_preamble_ch1_chars": 91,
+    "psy_per_1000_first3": 10.03,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 524
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "寒门大首辅",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 4969,
+    "max_paragraph_cjk": 84,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.051,
+    "first_event_char": 543,
+    "setup_preamble_ch1_chars": 7,
+    "psy_per_1000_first3": 9.46,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 655
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "布衣首辅",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 28779,
+    "max_paragraph_cjk": 67,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.023,
+    "first_event_char": 451,
+    "setup_preamble_ch1_chars": 11,
+    "psy_per_1000_first3": 8.17,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 557
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "师叔，你的法宝太不正经了",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 7444,
+    "max_paragraph_cjk": 120,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.099,
+    "first_event_char": 441,
+    "setup_preamble_ch1_chars": 6,
+    "psy_per_1000_first3": 7.52,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 515
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "开局丹田被废，我靠炼丹杀疯了",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6389,
+    "max_paragraph_cjk": 77,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.01,
+    "first_event_char": 411,
+    "setup_preamble_ch1_chars": 96,
+    "psy_per_1000_first3": 4.54,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 515
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "开局捡到姐姐闺蜜，她竟是病娇女教授",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5108,
+    "max_paragraph_cjk": 74,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.053,
+    "first_event_char": 289,
+    "setup_preamble_ch1_chars": 6,
+    "psy_per_1000_first3": 7.44,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 384
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "开局释放罪女，她们反手把我推上王位",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6950,
+    "max_paragraph_cjk": 60,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.005,
+    "first_event_char": 210,
+    "setup_preamble_ch1_chars": 1,
+    "psy_per_1000_first3": 3.45,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 261
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "徒儿你已无敌，下山找你未婚妻去吧",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 8157,
+    "max_paragraph_cjk": 76,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.015,
+    "first_event_char": 693,
+    "setup_preamble_ch1_chars": 59,
+    "psy_per_1000_first3": 4.29,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 841
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "我一小司机，美女总裁急哭了",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6317,
+    "max_paragraph_cjk": 52,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.012,
+    "first_event_char": 209,
+    "setup_preamble_ch1_chars": 31,
+    "psy_per_1000_first3": 8.23,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 261
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "我医武双绝，美女总裁赖上我",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5114,
+    "max_paragraph_cjk": 46,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.0,
+    "first_event_char": 97,
+    "setup_preamble_ch1_chars": 16,
+    "psy_per_1000_first3": 8.02,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 137
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "我和软萌女友的恋爱日常",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6152,
+    "max_paragraph_cjk": 74,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.028,
+    "first_event_char": 6,
+    "setup_preamble_ch1_chars": 6,
+    "psy_per_1000_first3": 7.64,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 10
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "我有一座随身农场",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6348,
+    "max_paragraph_cjk": 139,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.23,
+    "first_event_char": 181,
+    "setup_preamble_ch1_chars": 0,
+    "psy_per_1000_first3": 6.14,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 218
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "我的极品大保安",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5533,
+    "max_paragraph_cjk": 76,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.006,
+    "first_event_char": 193,
+    "setup_preamble_ch1_chars": 25,
+    "psy_per_1000_first3": 9.4,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 249
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "拳镇山河，武炼成神",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6223,
+    "max_paragraph_cjk": 78,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.003,
+    "first_event_char": 427,
+    "setup_preamble_ch1_chars": 76,
+    "psy_per_1000_first3": 3.86,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 570
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "捕天图录",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 8913,
+    "max_paragraph_cjk": 161,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.291,
+    "first_event_char": 8,
+    "setup_preamble_ch1_chars": 8,
+    "psy_per_1000_first3": 6.06,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 12
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "斗罗V：开局上交系统，全宗为我抢亲",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 7377,
+    "max_paragraph_cjk": 46,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.0,
+    "first_event_char": 489,
+    "setup_preamble_ch1_chars": 72,
+    "psy_per_1000_first3": 3.8,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 622
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "无敌刽子手，开局签到十年功力",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6755,
+    "max_paragraph_cjk": 69,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.003,
+    "first_event_char": 1744,
+    "setup_preamble_ch1_chars": 150,
+    "psy_per_1000_first3": 4.89,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 2194
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "景朝：我是大魔神，我摊牌了",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6842,
+    "max_paragraph_cjk": 97,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.109,
+    "first_event_char": 56,
+    "setup_preamble_ch1_chars": 56,
+    "psy_per_1000_first3": 7.75,
+    "opening_name_candidates_ch1_500": 3,
+    "opening_event_char_ch1": 65
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "本公子只想躺平，虎爹何故造反啊？",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5831,
+    "max_paragraph_cjk": 63,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.005,
+    "first_event_char": 729,
+    "setup_preamble_ch1_chars": 7,
+    "psy_per_1000_first3": 4.12,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 947
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "极阳玄尊",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 9381,
+    "max_paragraph_cjk": 76,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.088,
+    "first_event_char": 1634,
+    "setup_preamble_ch1_chars": 82,
+    "psy_per_1000_first3": 4.16,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 1969
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "满门武夫大字不识，逼我成状元",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 7483,
+    "max_paragraph_cjk": 65,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.004,
+    "first_event_char": 1549,
+    "setup_preamble_ch1_chars": 17,
+    "psy_per_1000_first3": 5.35,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 2035
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "百岁修仙：我靠生命掠夺系统养羊长生！",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5398,
+    "max_paragraph_cjk": 53,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.007,
+    "first_event_char": 455,
+    "setup_preamble_ch1_chars": 143,
+    "psy_per_1000_first3": 6.67,
+    "opening_name_candidates_ch1_500": 4,
+    "opening_event_char_ch1": 582
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "百岁携葫入仙门，薄情仙妻悔疯了",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6063,
+    "max_paragraph_cjk": 57,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.002,
+    "first_event_char": 0,
+    "setup_preamble_ch1_chars": 0,
+    "psy_per_1000_first3": 6.27,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 0
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "穿成乱世龟公，率八大花魁成就霸业！",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5250,
+    "max_paragraph_cjk": 81,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.028,
+    "first_event_char": 264,
+    "setup_preamble_ch1_chars": 11,
+    "psy_per_1000_first3": 8.76,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 314
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "穿成妖女灵奴？我反手上交修真界",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5582,
+    "max_paragraph_cjk": 47,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.003,
+    "first_event_char": 398,
+    "setup_preamble_ch1_chars": 13,
+    "psy_per_1000_first3": 4.3,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 524
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "穿成资本家少爷，掏空亿万家产去下乡",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5649,
+    "max_paragraph_cjk": 117,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.056,
+    "first_event_char": 387,
+    "setup_preamble_ch1_chars": 3,
+    "psy_per_1000_first3": 7.61,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 473
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "穿越贱籍奴仆，开局拿捏冷艳主母！",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 4944,
+    "max_paragraph_cjk": 77,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.01,
+    "first_event_char": 1516,
+    "setup_preamble_ch1_chars": 107,
+    "psy_per_1000_first3": 7.89,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 1952
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "网恋清冷校花？阿姨你别冲动！",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5403,
+    "max_paragraph_cjk": 46,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.0,
+    "first_event_char": 1414,
+    "setup_preamble_ch1_chars": 0,
+    "psy_per_1000_first3": 9.99,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 1845
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "老人修仙传，从助师姐修炼开始！",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6515,
+    "max_paragraph_cjk": 62,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.02,
+    "first_event_char": 819,
+    "setup_preamble_ch1_chars": 25,
+    "psy_per_1000_first3": 9.06,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 1030
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "老实人逆袭2003",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5134,
+    "max_paragraph_cjk": 74,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.029,
+    "first_event_char": 993,
+    "setup_preamble_ch1_chars": 10,
+    "psy_per_1000_first3": 6.23,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 1283
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "葬神墓",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5740,
+    "max_paragraph_cjk": 50,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.0,
+    "first_event_char": 75,
+    "setup_preamble_ch1_chars": 11,
+    "psy_per_1000_first3": 5.57,
+    "opening_name_candidates_ch1_500": 3,
+    "opening_event_char_ch1": 113
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "让你当世子替身，你咋成天下共主了",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6198,
+    "max_paragraph_cjk": 76,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.029,
+    "first_event_char": 100,
+    "setup_preamble_ch1_chars": 100,
+    "psy_per_1000_first3": 7.91,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 134
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "轮回修仙：从洞房冲喜到万业仙帝",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6357,
+    "max_paragraph_cjk": 57,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.009,
+    "first_event_char": 2374,
+    "setup_preamble_ch1_chars": 55,
+    "psy_per_1000_first3": 2.99,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": null
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "边塞狂徒",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5763,
+    "max_paragraph_cjk": 69,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.071,
+    "first_event_char": 1208,
+    "setup_preamble_ch1_chars": 82,
+    "psy_per_1000_first3": 9.02,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 1473
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "逆流年代：从1970开始种田养家",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 8789,
+    "max_paragraph_cjk": 84,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.048,
+    "first_event_char": 61,
+    "setup_preamble_ch1_chars": 18,
+    "psy_per_1000_first3": 8.08,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 84
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "重回1973：赶山打猎养娇妻",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5460,
+    "max_paragraph_cjk": 54,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.011,
+    "first_event_char": 5,
+    "setup_preamble_ch1_chars": 5,
+    "psy_per_1000_first3": 5.86,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 11
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "重生1980：空间在手天下我有",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5892,
+    "max_paragraph_cjk": 71,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.056,
+    "first_event_char": 377,
+    "setup_preamble_ch1_chars": 30,
+    "psy_per_1000_first3": 3.9,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 472
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "重生九七：小姨子代嫁，我赶海暴富",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5343,
+    "max_paragraph_cjk": 68,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.047,
+    "first_event_char": 350,
+    "setup_preamble_ch1_chars": 8,
+    "psy_per_1000_first3": 8.61,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 453
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "重生资本家少爷，搬空亿万家产做科研",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5099,
+    "max_paragraph_cjk": 60,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.007,
+    "first_event_char": 1012,
+    "setup_preamble_ch1_chars": 59,
+    "psy_per_1000_first3": 6.08,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 1299
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "positive",
+   "group": "positive_store_c0",
+   "book": "重生：代娶丰腴美人，赶海打渔养娇妻",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5485,
+    "max_paragraph_cjk": 66,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.005,
+    "first_event_char": 12,
+    "setup_preamble_ch1_chars": 12,
+    "psy_per_1000_first3": 6.2,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 18
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "huqi79",
+   "book": "重回七九年",
+   "measurements": {
+    "chapters": 4,
+    "total_cjk": 4699,
+    "max_paragraph_cjk": 110,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.0,
+    "first_event_char": 143,
+    "setup_preamble_ch1_chars": 33,
+    "psy_per_1000_first3": 2.98,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 163
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "12VB",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 15105,
+    "max_paragraph_cjk": 167,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.084,
+    "first_event_char": 22,
+    "setup_preamble_ch1_chars": 22,
+    "psy_per_1000_first3": 3.05,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 27
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "万界仙缘录",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 19619,
+    "max_paragraph_cjk": 308,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.025,
+    "first_event_char": 818,
+    "setup_preamble_ch1_chars": 231,
+    "psy_per_1000_first3": 4.43,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 1011
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "万身证道",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5093,
+    "max_paragraph_cjk": 138,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.003,
+    "first_event_char": 22,
+    "setup_preamble_ch1_chars": 0,
+    "psy_per_1000_first3": 1.77,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 27
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "三年隐忍全村跪求我原谅",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 4362,
+    "max_paragraph_cjk": 108,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.0,
+    "first_event_char": 1037,
+    "setup_preamble_ch1_chars": 0,
+    "psy_per_1000_first3": 4.59,
+    "opening_name_candidates_ch1_500": 5,
+    "opening_event_char_ch1": 1277
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "九劫归元",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 3069,
+    "max_paragraph_cjk": 137,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.103,
+    "first_event_char": 442,
+    "setup_preamble_ch1_chars": 442,
+    "psy_per_1000_first3": 2.28,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 503
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "五圣归宗",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 11842,
+    "max_paragraph_cjk": 164,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.018,
+    "first_event_char": 676,
+    "setup_preamble_ch1_chars": 59,
+    "psy_per_1000_first3": 4.22,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 852
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "仙路：海香",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 11171,
+    "max_paragraph_cjk": 117,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.003,
+    "first_event_char": 1178,
+    "setup_preamble_ch1_chars": 268,
+    "psy_per_1000_first3": 4.57,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 1460
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "傀儡戏之采花大盗",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 3993,
+    "max_paragraph_cjk": 76,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.02,
+    "first_event_char": 436,
+    "setup_preamble_ch1_chars": 92,
+    "psy_per_1000_first3": 5.51,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 574
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "元末：我携奇技建大汉",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5941,
+    "max_paragraph_cjk": 160,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.028,
+    "first_event_char": 696,
+    "setup_preamble_ch1_chars": 33,
+    "psy_per_1000_first3": 5.22,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 825
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "午后食铺：一碗热食解心结",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 4983,
+    "max_paragraph_cjk": 61,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.007,
+    "first_event_char": 262,
+    "setup_preamble_ch1_chars": 92,
+    "psy_per_1000_first3": 9.23,
+    "opening_name_candidates_ch1_500": 3,
+    "opening_event_char_ch1": 337
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "双极破苍穹",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 4296,
+    "max_paragraph_cjk": 96,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.049,
+    "first_event_char": 705,
+    "setup_preamble_ch1_chars": 9,
+    "psy_per_1000_first3": 8.85,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 861
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "古冢传奇",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 12493,
+    "max_paragraph_cjk": 126,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.014,
+    "first_event_char": 751,
+    "setup_preamble_ch1_chars": 17,
+    "psy_per_1000_first3": 5.36,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 941
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "商战三十六局",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 14332,
+    "max_paragraph_cjk": 151,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.062,
+    "first_event_char": 1961,
+    "setup_preamble_ch1_chars": 12,
+    "psy_per_1000_first3": 4.12,
+    "opening_name_candidates_ch1_500": 3,
+    "opening_event_char_ch1": 2403
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "国货崛起：碾压海外财阀",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5069,
+    "max_paragraph_cjk": 102,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.081,
+    "first_event_char": 450,
+    "setup_preamble_ch1_chars": 26,
+    "psy_per_1000_first3": 4.34,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 525
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "外卖员坏了规矩",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6920,
+    "max_paragraph_cjk": 131,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.0,
+    "first_event_char": 787,
+    "setup_preamble_ch1_chars": 12,
+    "psy_per_1000_first3": 8.38,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 1155
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "大秦帝尊：我嬴政镇守万古星河",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6747,
+    "max_paragraph_cjk": 131,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.023,
+    "first_event_char": 1050,
+    "setup_preamble_ch1_chars": 17,
+    "psy_per_1000_first3": 2.96,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 1296
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "大秦：扶苏别死，我来当那个逆子",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 11255,
+    "max_paragraph_cjk": 134,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.028,
+    "first_event_char": 249,
+    "setup_preamble_ch1_chars": 119,
+    "psy_per_1000_first3": 4.53,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 305
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "天穹降临：开局满级的我只能横推",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 8219,
+    "max_paragraph_cjk": 84,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.035,
+    "first_event_char": 406,
+    "setup_preamble_ch1_chars": 19,
+    "psy_per_1000_first3": 4.99,
+    "opening_name_candidates_ch1_500": 4,
+    "opening_event_char_ch1": 530
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "子贡救鲁",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 7746,
+    "max_paragraph_cjk": 348,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.097,
+    "first_event_char": 1571,
+    "setup_preamble_ch1_chars": 80,
+    "psy_per_1000_first3": 3.87,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 1958
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "寂城",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 4098,
+    "max_paragraph_cjk": 274,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.082,
+    "first_event_char": 2593,
+    "setup_preamble_ch1_chars": 0,
+    "psy_per_1000_first3": 6.83,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": null
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "布衣天师历红尘",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 3958,
+    "max_paragraph_cjk": 111,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.011,
+    "first_event_char": 1670,
+    "setup_preamble_ch1_chars": 28,
+    "psy_per_1000_first3": 3.28,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": null
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "帝轮：我的前世是雍正",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 13226,
+    "max_paragraph_cjk": 154,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.015,
+    "first_event_char": 31,
+    "setup_preamble_ch1_chars": 31,
+    "psy_per_1000_first3": 5.9,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 37
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "开局撞破女神劈腿，我转身日入十万",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6553,
+    "max_paragraph_cjk": 102,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.059,
+    "first_event_char": 558,
+    "setup_preamble_ch1_chars": 15,
+    "psy_per_1000_first3": 5.04,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 682
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "异相禁区",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 3139,
+    "max_paragraph_cjk": 130,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.062,
+    "first_event_char": 111,
+    "setup_preamble_ch1_chars": 0,
+    "psy_per_1000_first3": 6.05,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 129
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "归墟烬",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 11145,
+    "max_paragraph_cjk": 231,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.159,
+    "first_event_char": 308,
+    "setup_preamble_ch1_chars": 186,
+    "psy_per_1000_first3": 2.87,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 344
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "悟空尘世游",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 17498,
+    "max_paragraph_cjk": 101,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.01,
+    "first_event_char": 395,
+    "setup_preamble_ch1_chars": 121,
+    "psy_per_1000_first3": 4.91,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 489
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "我在诡异世界肝熟练度",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 13441,
+    "max_paragraph_cjk": 118,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.027,
+    "first_event_char": 1122,
+    "setup_preamble_ch1_chars": 49,
+    "psy_per_1000_first3": 1.64,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 1346
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "我明明很弱，怎么又给怪秒了",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 7925,
+    "max_paragraph_cjk": 56,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.002,
+    "first_event_char": 335,
+    "setup_preamble_ch1_chars": 6,
+    "psy_per_1000_first3": 7.32,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 418
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "我的五朝兵涯",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5194,
+    "max_paragraph_cjk": 247,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.11,
+    "first_event_char": 208,
+    "setup_preamble_ch1_chars": 0,
+    "psy_per_1000_first3": 4.81,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 250
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "收据",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6669,
+    "max_paragraph_cjk": 112,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.0,
+    "first_event_char": 1035,
+    "setup_preamble_ch1_chars": 22,
+    "psy_per_1000_first3": 6.3,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 1780
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "方舟三号冒险",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 12652,
+    "max_paragraph_cjk": 115,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.003,
+    "first_event_char": 197,
+    "setup_preamble_ch1_chars": 108,
+    "psy_per_1000_first3": 12.57,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 243
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "明朝的东林天下",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 10860,
+    "max_paragraph_cjk": 143,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.033,
+    "first_event_char": 181,
+    "setup_preamble_ch1_chars": 27,
+    "psy_per_1000_first3": 6.17,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 216
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "明末：我的基地通万界",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 11194,
+    "max_paragraph_cjk": 135,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.004,
+    "first_event_char": 980,
+    "setup_preamble_ch1_chars": 60,
+    "psy_per_1000_first3": 5.27,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 1252
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "木生于野",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6199,
+    "max_paragraph_cjk": 55,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.0,
+    "first_event_char": 300,
+    "setup_preamble_ch1_chars": 120,
+    "psy_per_1000_first3": 4.19,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 383
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "洪荒：开局替盘古收尸",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5697,
+    "max_paragraph_cjk": 87,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.008,
+    "first_event_char": 615,
+    "setup_preamble_ch1_chars": 0,
+    "psy_per_1000_first3": 5.27,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 746
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "港城新秩序：非洲尊业",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 8160,
+    "max_paragraph_cjk": 200,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.141,
+    "first_event_char": 102,
+    "setup_preamble_ch1_chars": 32,
+    "psy_per_1000_first3": 2.57,
+    "opening_name_candidates_ch1_500": 6,
+    "opening_event_char_ch1": 112
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "灵葫助我成仙",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5397,
+    "max_paragraph_cjk": 59,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.058,
+    "first_event_char": 2098,
+    "setup_preamble_ch1_chars": 59,
+    "psy_per_1000_first3": 7.6,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": null
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "烬海缘生：珍殇九万里",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6886,
+    "max_paragraph_cjk": 103,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.042,
+    "first_event_char": 429,
+    "setup_preamble_ch1_chars": 158,
+    "psy_per_1000_first3": 0.44,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 496
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "焚日凌霄",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 7817,
+    "max_paragraph_cjk": 214,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.004,
+    "first_event_char": 458,
+    "setup_preamble_ch1_chars": 42,
+    "psy_per_1000_first3": 3.97,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 576
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "盐骨经",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 4055,
+    "max_paragraph_cjk": 109,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.005,
+    "first_event_char": 287,
+    "setup_preamble_ch1_chars": 44,
+    "psy_per_1000_first3": 6.41,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 350
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "看透江湖虚伪后我杀伐无敌",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 9616,
+    "max_paragraph_cjk": 177,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.006,
+    "first_event_char": 631,
+    "setup_preamble_ch1_chars": 206,
+    "psy_per_1000_first3": 5.3,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 799
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "碑生墓亡",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 3835,
+    "max_paragraph_cjk": 207,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.008,
+    "first_event_char": 11,
+    "setup_preamble_ch1_chars": 11,
+    "psy_per_1000_first3": 8.6,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 34
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "穿越地狱成黑无常",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5071,
+    "max_paragraph_cjk": 86,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.025,
+    "first_event_char": 476,
+    "setup_preamble_ch1_chars": 18,
+    "psy_per_1000_first3": 2.17,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 577
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "第一谋士",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 19427,
+    "max_paragraph_cjk": 153,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.015,
+    "first_event_char": 1564,
+    "setup_preamble_ch1_chars": 21,
+    "psy_per_1000_first3": 8.39,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 1923
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "绝色升仙",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 19844,
+    "max_paragraph_cjk": 122,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.012,
+    "first_event_char": 899,
+    "setup_preamble_ch1_chars": 87,
+    "psy_per_1000_first3": 2.92,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 1135
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "缝尸人",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5164,
+    "max_paragraph_cjk": 116,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.003,
+    "first_event_char": 1860,
+    "setup_preamble_ch1_chars": 0,
+    "psy_per_1000_first3": 3.87,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 2386
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "脑端失忆症",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 11597,
+    "max_paragraph_cjk": 398,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.696,
+    "first_event_char": 147,
+    "setup_preamble_ch1_chars": 76,
+    "psy_per_1000_first3": 14.4,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 536
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "腊月桃李四月梅",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 3274,
+    "max_paragraph_cjk": 505,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.561,
+    "first_event_char": 795,
+    "setup_preamble_ch1_chars": 0,
+    "psy_per_1000_first3": 7.64,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 869
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "蓝星作曲家：藏着地球万首歌",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 10800,
+    "max_paragraph_cjk": 66,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.011,
+    "first_event_char": 1504,
+    "setup_preamble_ch1_chars": 4,
+    "psy_per_1000_first3": 3.24,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 1960
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "薛福成传",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 9627,
+    "max_paragraph_cjk": 231,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.061,
+    "first_event_char": 477,
+    "setup_preamble_ch1_chars": 316,
+    "psy_per_1000_first3": 3.95,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 560
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "藏秦",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 3951,
+    "max_paragraph_cjk": 105,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.067,
+    "first_event_char": 979,
+    "setup_preamble_ch1_chars": 260,
+    "psy_per_1000_first3": 1.52,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 1199
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "规则怪谈，带系统的主角",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5557,
+    "max_paragraph_cjk": 109,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.012,
+    "first_event_char": 540,
+    "setup_preamble_ch1_chars": 23,
+    "psy_per_1000_first3": 2.88,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 731
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "说好种地养老，你让国家抢着收编？",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 3445,
+    "max_paragraph_cjk": 110,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.01,
+    "first_event_char": 995,
+    "setup_preamble_ch1_chars": 36,
+    "psy_per_1000_first3": 6.39,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 1187
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "遮涛",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 19325,
+    "max_paragraph_cjk": 163,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.013,
+    "first_event_char": 457,
+    "setup_preamble_ch1_chars": 0,
+    "psy_per_1000_first3": 3.16,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 540
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "重回九零：我只想好好活着",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5208,
+    "max_paragraph_cjk": 76,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.041,
+    "first_event_char": 2348,
+    "setup_preamble_ch1_chars": 63,
+    "psy_per_1000_first3": 9.22,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": null
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "重生武大郎，这生不喝砒霜",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6042,
+    "max_paragraph_cjk": 126,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.003,
+    "first_event_char": 256,
+    "setup_preamble_ch1_chars": 56,
+    "psy_per_1000_first3": 6.45,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 330
+   },
+   "per_criterion": []
+  },
+  {
+   "role": "negative",
+   "group": "unsigned_published",
+   "book": "钱塘苟安录",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 3521,
+    "max_paragraph_cjk": 111,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.024,
+    "first_event_char": 700,
+    "setup_preamble_ch1_chars": 95,
+    "psy_per_1000_first3": 3.41,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 864
+   },
+   "per_criterion": []
+  }
+ ]
+}

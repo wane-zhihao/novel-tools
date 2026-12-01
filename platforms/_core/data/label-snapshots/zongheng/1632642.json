@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1632642",
+ "url": "https://book.zongheng.com/book/1632642.html",
+ "fetched": "2026-11-11",
+ "html_sha256": "a672dd4bf99aef652daa0b127928c99f6a136f919efbcb67093285dc2ed1a9b2",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": false,
+  "status": "已完结",
+  "author": "笨狼",
+  "category": "历史",
+  "title": "第一谋士"
+ }
+}

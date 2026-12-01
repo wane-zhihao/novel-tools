@@ -1,0 +1,74 @@
+{
+ "version": 1,
+ "created": "2026-11-06",
+ "platform": "qimao",
+ "purpose": "正类蒸馏回测结果：哪些现有标准连签约作品都不满足，应降级为观察项。",
+ "method": "necessity_audit.py --check-current（42 个签约章节，14 本 × 前 3 章）",
+ "necessary_candidates": [
+  {
+   "id": "N01",
+   "name": "主角主动出手 > 0",
+   "rate": 1.0
+  },
+  {
+   "id": "N02",
+   "name": "对话占比 ≥ 10%",
+   "rate": 1.0
+  },
+  {
+   "id": "N03",
+   "name": "段落中位 ≤ 30 字",
+   "rate": 1.0
+  },
+  {
+   "id": "N04",
+   "name": "单段 ≤ 150 字",
+   "rate": 1.0
+  },
+  {
+   "id": "N08",
+   "name": "对话占比 ≤ 50%",
+   "rate": 1.0
+  },
+  {
+   "id": "N09",
+   "name": "段落中位 ≥ 10 字",
+   "rate": 1.0
+  }
+ ],
+ "demotions": [
+  {
+   "id": "A2",
+   "standard": "章尾爆发 ≥ 8/章",
+   "rate": 0.357,
+   "from": "requirement",
+   "to": "observation",
+   "reason": "签约语料仅 35.7% 满足，不构成必要条件"
+  },
+  {
+   "id": "A3",
+   "standard": "质问/反问 ≥ 3/章",
+   "rate": 0.119,
+   "from": "requirement",
+   "to": "observation",
+   "reason": "签约语料仅 11.9% 满足，不构成必要条件"
+  },
+  {
+   "id": "A4",
+   "standard": "强模式命中 ≥ 1（=有第三拍）",
+   "rate": 0.214,
+   "from": "requirement",
+   "to": "observation",
+   "reason": "签约语料仅 21.4% 满足，不构成必要条件"
+  },
+  {
+   "id": "A5",
+   "standard": "开篇事件 ≤ 500 字",
+   "rate": 0.643,
+   "from": "requirement",
+   "to": "observation",
+   "reason": "签约语料仅 64.3% 满足，不构成必要条件"
+  }
+ ],
+ "note": "降级不等于「这些指标没用」，而是「不能在正类上立为门槛」。它们的判别力需负类验证，七猫不公开未签约作品故本地不可验证。"
+}

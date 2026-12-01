@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1631977",
+ "url": "https://book.zongheng.com/book/1631977.html",
+ "fetched": "2026-11-09",
+ "html_sha256": "20fa61f7112e7cc10f1502fad97f4753687625c40935e1b195144d05a57e72d2",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": false,
+  "status": "已完结",
+  "author": "鸿运中华",
+  "category": "武侠仙侠",
+  "title": "五圣归宗"
+ }
+}

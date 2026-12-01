@@ -1,0 +1,279 @@
+{
+ "passA": [
+  {
+   "pass": "A",
+   "chapter": "05",
+   "hits": [
+    {
+     "cid": "action-has-account",
+     "q": "他把受理单翻过来，指尖在背面按了一下"
+    }
+   ]
+  },
+  {
+   "pass": "A",
+   "chapter": "07",
+   "hits": [
+    {
+     "cid": "threat-has-price",
+     "q": "不签是流程停在你这一环，逾期视为默认"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "沈砚看着自己手上那支笔"
+    }
+   ]
+  },
+  {
+   "pass": "A",
+   "chapter": "01",
+   "hits": [
+    {
+     "cid": "threat-has-price",
+     "q": "作废就是没有岗位，也没有工位"
+    },
+    {
+     "cid": "vehicle-has-owner",
+     "q": "三样并排摆齐，像三张对不上的口供"
+    }
+   ]
+  },
+  {
+   "pass": "A",
+   "chapter": "02",
+   "hits": [
+    {
+     "cid": "vehicle-has-owner",
+     "q": "这是坑，谁应一声，谁就在那三行底下"
+    },
+    {
+     "cid": "vehicle-has-owner",
+     "q": "这一问把球踢了回来，说明"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "他听见里头把杯子放下，放得很轻"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "这一次擦得特别慢，慢到像在数格子"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "他把门推回原位，没替谁关上"
+    }
+   ]
+  },
+  {
+   "pass": "A",
+   "chapter": "03",
+   "hits": [
+    {
+     "cid": "vehicle-has-owner",
+     "q": "火就从这张桌子挪到上面去了"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "然后他把手抬到半空，又放回桌上"
+    }
+   ]
+  },
+  {
+   "pass": "A",
+   "chapter": "04",
+   "hits": [
+    {
+     "cid": "action-has-account",
+     "q": "第三声的时候沈砚绕出台子，把话筒拎起来"
+    }
+   ]
+  },
+  {
+   "pass": "A",
+   "chapter": "06",
+   "hits": [
+    {
+     "cid": "threat-has-price",
+     "q": "留在你自己那儿，别再往上送"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "沈砚把数据线插上，把那段拖进硬盘"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "小陈低头看自己的鞋。"
+    }
+   ]
+  },
+  {
+   "pass": "A",
+   "chapter": "08",
+   "hits": [
+    {
+     "cid": "threat-has-price",
+     "q": "周五的会，你最好别在会上提编制"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "日报表先提交了。那一栏还是空着"
+    }
+   ]
+  },
+  {
+   "pass": "A",
+   "chapter": "09",
+   "hits": [
+    {
+     "cid": "vehicle-has-owner",
+     "q": "群里那条转发是握刀的手"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "手指在桌面上敲了两下"
+    }
+   ]
+  }
+ ],
+ "passB": [
+  {
+   "pass": "B",
+   "chapter": "03",
+   "hits": [
+    {
+     "cid": "threat-has-price",
+     "q": "郑维明把话接过去：“是这单要按流程走。”"
+    },
+    {
+     "cid": "vehicle-has-owner",
+     "q": "这一句出来，火就从这张桌子挪到上面去了"
+    }
+   ]
+  },
+  {
+   "pass": "B",
+   "chapter": "02",
+   "hits": [
+    {
+     "cid": "action-has-account",
+     "q": "他听见里头把杯子放下，放得很轻"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "桌面有油，他用指根往两头推了三下才按平"
+    }
+   ]
+  },
+  {
+   "pass": "B",
+   "chapter": "05",
+   "hits": []
+  },
+  {
+   "pass": "B",
+   "chapter": "07",
+   "hits": [
+    {
+     "cid": "threat-has-price",
+     "q": "我签字让你上的。我签的字，我也能撤"
+    },
+    {
+     "cid": "vehicle-has-owner",
+     "q": "坐上去就下不来，直到把火烧灭"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "沈砚看着自己手上那支笔。"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "把话筒放回底座，底座在铁架上磕出一声响"
+    }
+   ]
+  },
+  {
+   "pass": "B",
+   "chapter": "04",
+   "hits": [
+    {
+     "cid": "threat-has-price",
+     "q": "笑得很浅，“前头两个都这么说。”"
+    }
+   ]
+  },
+  {
+   "pass": "B",
+   "chapter": "09",
+   "hits": [
+    {
+     "cid": "vehicle-has-owner",
+     "q": "群里那条转发是握刀的手"
+    },
+    {
+     "cid": "vehicle-has-owner",
+     "q": "改数据那条是刀"
+    },
+    {
+     "cid": "vehicle-has-owner",
+     "q": "是打算用它钉死一个人的"
+    },
+    {
+     "cid": "vehicle-has-owner",
+     "q": "现在被钉进袋子、往上递的"
+    },
+    {
+     "cid": "threat-has-price",
+     "q": "下周一之前，给我个话"
+    }
+   ]
+  },
+  {
+   "pass": "B",
+   "chapter": "06",
+   "hits": [
+    {
+     "cid": "threat-has-price",
+     "q": "你还有五十多天"
+    },
+    {
+     "cid": "vehicle-has-owner",
+     "q": "他不想现在就把这条线断掉"
+    }
+   ]
+  },
+  {
+   "pass": "B",
+   "chapter": "08",
+   "hits": [
+    {
+     "cid": "threat-has-price",
+     "q": "周五的会，你最好别在会上提编制。"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "高峻的手指在桌面上敲了一下。"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "沈砚站在门口，没有动。"
+    }
+   ]
+  },
+  {
+   "pass": "B",
+   "chapter": "01",
+   "hits": [
+    {
+     "cid": "vehicle-has-owner",
+     "q": "三样并排摆齐，像三张对不上的口供"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "有人开始收桌上的水杯，动作比刚才快"
+    }
+   ]
+  }
+ ],
+ "total": 18,
+ "note": "顶职阳性对照（已知退稿）"
+}

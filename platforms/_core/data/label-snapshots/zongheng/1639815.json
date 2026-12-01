@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1639815",
+ "url": "https://book.zongheng.com/book/1639815.html",
+ "fetched": "2026-11-09",
+ "html_sha256": "09d1641924253e1a97ae9f89d5c2826d37a3ca36dccb04a19eaf4e8eab3937b9",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": false,
+  "status": "已完结",
+  "author": "夜幕红月",
+  "category": "武侠仙侠",
+  "title": "灵葫助我成仙"
+ }
+}

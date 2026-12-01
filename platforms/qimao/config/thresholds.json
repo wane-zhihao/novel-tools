@@ -1,0 +1,81 @@
+{
+  "platform": "qimao",
+  "covers": [
+    "七猫中文网",
+    "奇妙小说网"
+  ],
+  "version": "0.2.0",
+  "updated": "2026-10-26",
+  "status": "provisional",
+  "status_note": "文本观察来自有限的 42 章七猫签约样本；早期对照文本是被纵横驳回的作品，不是七猫拒稿样本。全部统计仅作 advisory，当前签约资格、机会次数及稿酬条款按具体作品后台核验。", 
+  "submission": {
+    "current_min_words": null,
+    "historical_observations": {
+      "qimao_qimiao_words": 20000,
+      "source": "local research corpus; current eligibility not independently verified"
+    },
+    "evaluation_chances_per_work": null,
+    "evaluation_note": "No current universal chance count verified. Check the specific work's current author-center status and decision notice. 2024 official editor materials document multi-round review and revision cases, not a guarantee of resubmission.",
+    "review_days": null,
+    "review_note": "2023 official help article describes multi-round review and recommends contacting the editor after more than 7 working days without a reply; this is historical guidance, not a current SLA.",
+    "one_editor_only": null,
+    "policy_verification": "author center, current signing page, contract and current notice"
+  },
+  "opening_review_hints": {
+    "conflict_within_chars": 200,
+    "conflict_escalation_within_chars": 600,
+    "mainline_clear_within_chars": 6000,
+    "reversal_within_chapters": 3,
+    "level": "advisory",
+    "source": "local distillation of dated editor and author materials; not a current official threshold"
+  },
+  "wordcount": {
+    "sample_description_only": {
+      "min": 1872,
+      "median": 2198,
+      "max": 4144,
+      "sample": "24 chapters from 8 sampled Qimao signed works; no comparable Qimao rejected-work sample"
+    },
+    "truncation_prompt_below_chars": 1500,
+    "level": "advisory",
+    "shortfall_rule": "A chapter below the author's own outline target prompts a completeness review; no automatic padding and no platform claim.",
+    "source": "internal sample; not a platform standard"
+  },
+  "style": {
+    "paragraphs_per_1000": [
+      33.1,
+      63.7
+    ],
+    "sent_len_median": [
+      11,
+      27
+    ],
+    "dialog_ratio": [
+      0.05,
+      0.46
+    ],
+    "source": "24 sampled chapters from 8 Qimao signed works; no comparable Qimao rejected-work sample", 
+    "volatility": "provisional",
+    "calibration_date": "2026-10-23",
+    "calibration_report": "../harness/校准报告.md",
+    "interpretation": "Descriptive sample only; no comparable Qimao rejected-work sample and no predictive validation. Advisory only."
+  },
+  "fluency": {
+    "max_scene_switches_per_chapter": null,
+    "no_bare_transition": "optional review prompt; assess the specific transition in context",
+    "single_mainline_per_chapter": "optional review prompt; multiple lines may be appropriate to the story",
+    "level": "manual review; no automatic platform block"
+  },
+  "text_review_signals": {
+    "check_ai_patterns": "manual review signal only; does not identify authorship or predict platform decisions",
+    "check_degeneration": "manual review signal only",
+    "paragraph_repeat": "review exact evidence; not a standalone authorship judgment",
+    "unknown_character": "check story continuity; not a platform AI verdict",
+    "current_ai_policy": "verify in current official rules and contract"
+  },
+  "payment_and_benefits": {
+    "current_terms": null,
+    "verification_source": "current author center, benefits page and signed contract",
+    "historical_material_is_current": false
+  }
+}

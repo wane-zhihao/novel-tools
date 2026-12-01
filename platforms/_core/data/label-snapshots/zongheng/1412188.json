@@ -1,0 +1,19 @@
+{
+ "platform": "zongheng",
+ "book_id": "1412188",
+ "url": "https://book.zongheng.com/book/1412188.html",
+ "fetched": "2026-11-08",
+ "html_sha256": "992ea3447ec9617da7752230e662c2a47b8666ccc3257f0d22e38e28639a06f9",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "platform": "zongheng",
+  "signed_label": true,
+  "signed_evidence_text": "已签约",
+  "status": "连载中",
+  "category": "玄幻奇幻",
+  "author": "萧瑾瑜",
+  "title": "万仙来朝",
+  "latest_chapter": "第1574章 心真够黑的！",
+  "cross_check": "AGREE"
+ }
+}

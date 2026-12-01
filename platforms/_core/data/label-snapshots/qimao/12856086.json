@@ -1,0 +1,18 @@
+{
+ "platform": "qimao",
+ "book_id": "12856086",
+ "url": "https://www.qimao.com/shuku/12856086/",
+ "fetched": "2026-11-08",
+ "html_sha256": "5f187e99a286d50f9022417600d56b6685412453aa15f5d769e9bfd505e64379",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "platform": "qimao",
+  "signed_label": true,
+  "signed_evidence_text": "签约作品",
+  "is_original_raw": "d",
+  "is_original_resolved": null,
+  "title": "婚后分床睡，冷面军官他急了免费阅读-沈青禾,霍云霄,周明远-免费小说全文-作者-四月十七作品-七猫中文网",
+  "cross_check": "UNKNOWN",
+  "parse_note": "is_sign/status 不采信（IIFE 形参引用，未签约书亦可能为 1）"
+ }
+}

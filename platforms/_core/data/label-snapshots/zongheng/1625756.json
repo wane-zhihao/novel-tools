@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1625756",
+ "url": "https://book.zongheng.com/book/1625756.html",
+ "fetched": "2026-11-09",
+ "html_sha256": "8257f4029767a8abeba4aafeee5362e23fa926e01c0a9868f773841928025d69",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": true,
+  "status": "已完结",
+  "author": "月夜猫伴曲",
+  "category": "武侠仙侠",
+  "title": "太清天机镜"
+ }
+}

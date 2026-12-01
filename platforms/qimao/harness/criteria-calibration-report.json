@@ -1,0 +1,1523 @@
+{
+ "tool": "criteria_check.py",
+ "version": 1,
+ "platform": "qimao",
+ "inputs_fingerprint": "db69601c4e24b6f8b67077e8a1e3e1e8a563b8697aef8f09f5ae70bee3329c89",
+ "necessity_bar": 0.8,
+ "criteria": [
+  {
+   "id": "C1-submission-package",
+   "class": "hard_format",
+   "statement": "内投/直投材料为「开篇 1 万字正文 + 作品大纲」，散投（每章一封、每封几百字）不收",
+   "status": "HARD_RULE",
+   "neg_books_flagged": 0,
+   "neg_books_audited": 0,
+   "source_quotes": [
+    "开篇 1万字 正文。",
+    "一章发一个邮件……每封邮件点进去只有几百字。请整合在一个文档里"
+   ]
+  },
+  {
+   "id": "C3-paragraph-wall",
+   "class": "statistical_candidate",
+   "statement": "「不分段，所有段落挤在一起」被列为一眼拒硬伤，但编辑未给数字上限",
+   "status": "MEASURED_ONLY",
+   "neg_books_flagged": 0,
+   "neg_books_audited": 0,
+   "source_quotes": [
+    "①不分段，所有段落挤在一起，毫无排版。"
+   ]
+  },
+  {
+   "id": "C5-event-in-first-10k",
+   "class": "external_norm",
+   "statement": "「节奏过慢，前1w字都在交代背景架构，没有任何实质性剧情」是编辑点名的拒稿级问题",
+   "necessity_compliance_pos": 1.0,
+   "pos_books_audited": 14,
+   "status": "EXTERNAL_NORM_PENDING_DISCRIMINATION",
+   "reason": "签约侧必要符合率 100%（14 本）；拒稿侧命中 0/3；判据仅来自编辑原文、判别力仍受 n 限制，只可作带来源的观察，不得写成合格线",
+   "neg_books_flagged": 0,
+   "neg_books_audited": 3,
+   "source_quotes": [
+    "⑤节奏过慢，前1w字都在交代背景架构，没有任何实质性剧情。"
+   ]
+  },
+  {
+   "id": "C6-setup-two-k",
+   "class": "external_norm",
+   "statement": "开篇堆设定「铺垫两三千字」被编辑作为反例点名；直入剧情、先事件后背景",
+   "necessity_compliance_pos": 1.0,
+   "pos_books_audited": 14,
+   "status": "EXTERNAL_NORM_PENDING_DISCRIMINATION",
+   "reason": "签约侧必要符合率 100%（14 本）；拒稿侧命中 0/3；判据仅来自编辑原文、判别力仍受 n 限制，只可作带来源的观察，不得写成合格线",
+   "neg_books_flagged": 0,
+   "neg_books_audited": 3,
+   "source_quotes": [
+    "铺垫两三千字。……这些设定不要在开头一口气堆砌出来"
+   ]
+  },
+  {
+   "id": "C7-opening-conflict",
+   "class": "external_norm",
+   "statement": "第一章就要有亮点：矛盾冲突 + 直入剧情 + 调动情绪（黄金三章已前移到第一章）",
+   "necessity_compliance_pos": 0.643,
+   "pos_books_audited": 14,
+   "status": "OBSERVATION_DOWNGRADED",
+   "reason": "签约语料符合率 64% < 80%：编辑口径在这批签约样本上不成立为必要条件，降为观察项",
+   "neg_books_flagged": 1,
+   "neg_books_audited": 3,
+   "source_quotes": [
+    "现在，往往第一章就要快节奏……1. 要有矛盾冲突 2. 直入剧情……3. 调动读者的情绪"
+   ]
+  },
+  {
+   "id": "C8-many-names-opening",
+   "class": "statistical_candidate",
+   "statement": "「开篇人物多」被列为雷点，但编辑未给数字上限",
+   "status": "MEASURED_ONLY",
+   "neg_books_flagged": 0,
+   "neg_books_audited": 0,
+   "source_quotes": [
+    "1、开篇人物多……控制开篇人物数量，突出主要角色"
+   ]
+  },
+  {
+   "id": "C9-description-presence",
+   "class": "statistical_candidate",
+   "statement": "「全篇都是直白快速的推情节，没有人物描写和心理描写，转折突兀」被列为拒稿原因",
+   "status": "MEASURED_ONLY",
+   "neg_books_flagged": 0,
+   "neg_books_audited": 0,
+   "source_quotes": [
+    "④代入感比较差，描写不足……"
+   ]
+  }
+ ],
+ "books": [
+  {
+   "role": "positive",
+   "group": "positive_shuangwen",
+   "book": "吞天神体",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6256,
+    "max_paragraph_cjk": 57,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.005,
+    "first_event_char": 353,
+    "setup_preamble_ch1_chars": 112,
+    "psy_per_1000_first3": 7.35,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 456
+   },
+   "per_criterion": [
+    {
+     "criterion": "C1-submission-package",
+     "class": "hard_format",
+     "measured": {
+      "total_cjk": 6256,
+      "required": 10000
+     },
+     "status": "NOT_APPLICABLE_PARTIAL_SAMPLE",
+     "note": "硬规则针对完整投稿包；语料仅前 3 章，不适用"
+    },
+    {
+     "criterion": "C3-paragraph-wall",
+     "class": "statistical_candidate",
+     "measured": {
+      "max_paragraph_cjk": 57,
+      "paragraphs_over_1000": 0
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C5-event-in-first-10k",
+     "class": "external_norm",
+     "measured": {
+      "first_event_char": 353,
+      "limit": 10000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C6-setup-two-k",
+     "class": "external_norm",
+     "measured": {
+      "setup_preamble_ch1_chars": 112,
+      "limit": 2000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C7-opening-conflict",
+     "class": "external_norm",
+     "measured": {
+      "opening_event_char_ch1": 456,
+      "limit": 500
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C8-many-names-opening",
+     "class": "statistical_candidate",
+     "measured": {
+      "opening_name_candidates_ch1_500": 2
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C9-description-presence",
+     "class": "statistical_candidate",
+     "measured": {
+      "psy_per_1000_first3": 7.35
+     },
+     "status": "MEASURED"
+    }
+   ]
+  },
+  {
+   "role": "positive",
+   "group": "positive_shuangwen",
+   "book": "桃花劫",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6185,
+    "max_paragraph_cjk": 83,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.015,
+    "first_event_char": 406,
+    "setup_preamble_ch1_chars": 96,
+    "psy_per_1000_first3": 12.13,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 535
+   },
+   "per_criterion": [
+    {
+     "criterion": "C1-submission-package",
+     "class": "hard_format",
+     "measured": {
+      "total_cjk": 6185,
+      "required": 10000
+     },
+     "status": "NOT_APPLICABLE_PARTIAL_SAMPLE",
+     "note": "硬规则针对完整投稿包；语料仅前 3 章，不适用"
+    },
+    {
+     "criterion": "C3-paragraph-wall",
+     "class": "statistical_candidate",
+     "measured": {
+      "max_paragraph_cjk": 83,
+      "paragraphs_over_1000": 0
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C5-event-in-first-10k",
+     "class": "external_norm",
+     "measured": {
+      "first_event_char": 406,
+      "limit": 10000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C6-setup-two-k",
+     "class": "external_norm",
+     "measured": {
+      "setup_preamble_ch1_chars": 96,
+      "limit": 2000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C7-opening-conflict",
+     "class": "external_norm",
+     "measured": {
+      "opening_event_char_ch1": 535,
+      "limit": 500
+     },
+     "compliant": false,
+     "status": "FLAGGED"
+    },
+    {
+     "criterion": "C8-many-names-opening",
+     "class": "statistical_candidate",
+     "measured": {
+      "opening_name_candidates_ch1_500": 0
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C9-description-presence",
+     "class": "statistical_candidate",
+     "measured": {
+      "psy_per_1000_first3": 12.13
+     },
+     "status": "MEASURED"
+    }
+   ]
+  },
+  {
+   "role": "positive",
+   "group": "positive_shuangwen",
+   "book": "步步登阶",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5594,
+    "max_paragraph_cjk": 122,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.145,
+    "first_event_char": 12,
+    "setup_preamble_ch1_chars": 12,
+    "psy_per_1000_first3": 9.47,
+    "opening_name_candidates_ch1_500": 2,
+    "opening_event_char_ch1": 32
+   },
+   "per_criterion": [
+    {
+     "criterion": "C1-submission-package",
+     "class": "hard_format",
+     "measured": {
+      "total_cjk": 5594,
+      "required": 10000
+     },
+     "status": "NOT_APPLICABLE_PARTIAL_SAMPLE",
+     "note": "硬规则针对完整投稿包；语料仅前 3 章，不适用"
+    },
+    {
+     "criterion": "C3-paragraph-wall",
+     "class": "statistical_candidate",
+     "measured": {
+      "max_paragraph_cjk": 122,
+      "paragraphs_over_1000": 0
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C5-event-in-first-10k",
+     "class": "external_norm",
+     "measured": {
+      "first_event_char": 12,
+      "limit": 10000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C6-setup-two-k",
+     "class": "external_norm",
+     "measured": {
+      "setup_preamble_ch1_chars": 12,
+      "limit": 2000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C7-opening-conflict",
+     "class": "external_norm",
+     "measured": {
+      "opening_event_char_ch1": 32,
+      "limit": 500
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C8-many-names-opening",
+     "class": "statistical_candidate",
+     "measured": {
+      "opening_name_candidates_ch1_500": 2
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C9-description-presence",
+     "class": "statistical_candidate",
+     "measured": {
+      "psy_per_1000_first3": 9.47
+     },
+     "status": "MEASURED"
+    }
+   ]
+  },
+  {
+   "role": "positive",
+   "group": "positive_shuangwen",
+   "book": "盖世神医",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5269,
+    "max_paragraph_cjk": 74,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.035,
+    "first_event_char": 457,
+    "setup_preamble_ch1_chars": 0,
+    "psy_per_1000_first3": 9.87,
+    "opening_name_candidates_ch1_500": 3,
+    "opening_event_char_ch1": 1216
+   },
+   "per_criterion": [
+    {
+     "criterion": "C1-submission-package",
+     "class": "hard_format",
+     "measured": {
+      "total_cjk": 5269,
+      "required": 10000
+     },
+     "status": "NOT_APPLICABLE_PARTIAL_SAMPLE",
+     "note": "硬规则针对完整投稿包；语料仅前 3 章，不适用"
+    },
+    {
+     "criterion": "C3-paragraph-wall",
+     "class": "statistical_candidate",
+     "measured": {
+      "max_paragraph_cjk": 74,
+      "paragraphs_over_1000": 0
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C5-event-in-first-10k",
+     "class": "external_norm",
+     "measured": {
+      "first_event_char": 457,
+      "limit": 10000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C6-setup-two-k",
+     "class": "external_norm",
+     "measured": {
+      "setup_preamble_ch1_chars": 0,
+      "limit": 2000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C7-opening-conflict",
+     "class": "external_norm",
+     "measured": {
+      "opening_event_char_ch1": 1216,
+      "limit": 500
+     },
+     "compliant": false,
+     "status": "FLAGGED"
+    },
+    {
+     "criterion": "C8-many-names-opening",
+     "class": "statistical_candidate",
+     "measured": {
+      "opening_name_candidates_ch1_500": 3
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C9-description-presence",
+     "class": "statistical_candidate",
+     "measured": {
+      "psy_per_1000_first3": 9.87
+     },
+     "status": "MEASURED"
+    }
+   ]
+  },
+  {
+   "role": "positive",
+   "group": "positive_shuangwen",
+   "book": "警报！真龙出狱！",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5901,
+    "max_paragraph_cjk": 49,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.0,
+    "first_event_char": 99,
+    "setup_preamble_ch1_chars": 0,
+    "psy_per_1000_first3": 10.34,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 135
+   },
+   "per_criterion": [
+    {
+     "criterion": "C1-submission-package",
+     "class": "hard_format",
+     "measured": {
+      "total_cjk": 5901,
+      "required": 10000
+     },
+     "status": "NOT_APPLICABLE_PARTIAL_SAMPLE",
+     "note": "硬规则针对完整投稿包；语料仅前 3 章，不适用"
+    },
+    {
+     "criterion": "C3-paragraph-wall",
+     "class": "statistical_candidate",
+     "measured": {
+      "max_paragraph_cjk": 49,
+      "paragraphs_over_1000": 0
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C5-event-in-first-10k",
+     "class": "external_norm",
+     "measured": {
+      "first_event_char": 99,
+      "limit": 10000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C6-setup-two-k",
+     "class": "external_norm",
+     "measured": {
+      "setup_preamble_ch1_chars": 0,
+      "limit": 2000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C7-opening-conflict",
+     "class": "external_norm",
+     "measured": {
+      "opening_event_char_ch1": 135,
+      "limit": 500
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C8-many-names-opening",
+     "class": "statistical_candidate",
+     "measured": {
+      "opening_name_candidates_ch1_500": 1
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C9-description-presence",
+     "class": "statistical_candidate",
+     "measured": {
+      "psy_per_1000_first3": 10.34
+     },
+     "status": "MEASURED"
+    }
+   ]
+  },
+  {
+   "role": "positive",
+   "group": "positive_shuangwen",
+   "book": "让你当个替身，你咋君临天下",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5744,
+    "max_paragraph_cjk": 66,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.015,
+    "first_event_char": 8,
+    "setup_preamble_ch1_chars": 8,
+    "psy_per_1000_first3": 5.57,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 16
+   },
+   "per_criterion": [
+    {
+     "criterion": "C1-submission-package",
+     "class": "hard_format",
+     "measured": {
+      "total_cjk": 5744,
+      "required": 10000
+     },
+     "status": "NOT_APPLICABLE_PARTIAL_SAMPLE",
+     "note": "硬规则针对完整投稿包；语料仅前 3 章，不适用"
+    },
+    {
+     "criterion": "C3-paragraph-wall",
+     "class": "statistical_candidate",
+     "measured": {
+      "max_paragraph_cjk": 66,
+      "paragraphs_over_1000": 0
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C5-event-in-first-10k",
+     "class": "external_norm",
+     "measured": {
+      "first_event_char": 8,
+      "limit": 10000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C6-setup-two-k",
+     "class": "external_norm",
+     "measured": {
+      "setup_preamble_ch1_chars": 8,
+      "limit": 2000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C7-opening-conflict",
+     "class": "external_norm",
+     "measured": {
+      "opening_event_char_ch1": 16,
+      "limit": 500
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C8-many-names-opening",
+     "class": "statistical_candidate",
+     "measured": {
+      "opening_name_candidates_ch1_500": 0
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C9-description-presence",
+     "class": "statistical_candidate",
+     "measured": {
+      "psy_per_1000_first3": 5.57
+     },
+     "status": "MEASURED"
+    }
+   ]
+  },
+  {
+   "role": "positive",
+   "group": "positive_shuangwen",
+   "book": "逍遥四公子",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6176,
+    "max_paragraph_cjk": 65,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.02,
+    "first_event_char": 7,
+    "setup_preamble_ch1_chars": 0,
+    "psy_per_1000_first3": 9.88,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 17
+   },
+   "per_criterion": [
+    {
+     "criterion": "C1-submission-package",
+     "class": "hard_format",
+     "measured": {
+      "total_cjk": 6176,
+      "required": 10000
+     },
+     "status": "NOT_APPLICABLE_PARTIAL_SAMPLE",
+     "note": "硬规则针对完整投稿包；语料仅前 3 章，不适用"
+    },
+    {
+     "criterion": "C3-paragraph-wall",
+     "class": "statistical_candidate",
+     "measured": {
+      "max_paragraph_cjk": 65,
+      "paragraphs_over_1000": 0
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C5-event-in-first-10k",
+     "class": "external_norm",
+     "measured": {
+      "first_event_char": 7,
+      "limit": 10000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C6-setup-two-k",
+     "class": "external_norm",
+     "measured": {
+      "setup_preamble_ch1_chars": 0,
+      "limit": 2000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C7-opening-conflict",
+     "class": "external_norm",
+     "measured": {
+      "opening_event_char_ch1": 17,
+      "limit": 500
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C8-many-names-opening",
+     "class": "statistical_candidate",
+     "measured": {
+      "opening_name_candidates_ch1_500": 1
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C9-description-presence",
+     "class": "statistical_candidate",
+     "measured": {
+      "psy_per_1000_first3": 9.88
+     },
+     "status": "MEASURED"
+    }
+   ]
+  },
+  {
+   "role": "positive",
+   "group": "positive_shuangwen",
+   "book": "鸿蒙霸体诀",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 8800,
+    "max_paragraph_cjk": 83,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.021,
+    "first_event_char": 572,
+    "setup_preamble_ch1_chars": 135,
+    "psy_per_1000_first3": 2.95,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 725
+   },
+   "per_criterion": [
+    {
+     "criterion": "C1-submission-package",
+     "class": "hard_format",
+     "measured": {
+      "total_cjk": 8800,
+      "required": 10000
+     },
+     "status": "NOT_APPLICABLE_PARTIAL_SAMPLE",
+     "note": "硬规则针对完整投稿包；语料仅前 3 章，不适用"
+    },
+    {
+     "criterion": "C3-paragraph-wall",
+     "class": "statistical_candidate",
+     "measured": {
+      "max_paragraph_cjk": 83,
+      "paragraphs_over_1000": 0
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C5-event-in-first-10k",
+     "class": "external_norm",
+     "measured": {
+      "first_event_char": 572,
+      "limit": 10000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C6-setup-two-k",
+     "class": "external_norm",
+     "measured": {
+      "setup_preamble_ch1_chars": 135,
+      "limit": 2000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C7-opening-conflict",
+     "class": "external_norm",
+     "measured": {
+      "opening_event_char_ch1": 725,
+      "limit": 500
+     },
+     "compliant": false,
+     "status": "FLAGGED"
+    },
+    {
+     "criterion": "C8-many-names-opening",
+     "class": "statistical_candidate",
+     "measured": {
+      "opening_name_candidates_ch1_500": 0
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C9-description-presence",
+     "class": "statistical_candidate",
+     "measured": {
+      "psy_per_1000_first3": 2.95
+     },
+     "status": "MEASURED"
+    }
+   ]
+  },
+  {
+   "role": "positive",
+   "group": "positive_niandai",
+   "book": "七零美人空间在手，首长老公宠妻无度",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5278,
+    "max_paragraph_cjk": 64,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.025,
+    "first_event_char": 282,
+    "setup_preamble_ch1_chars": 0,
+    "psy_per_1000_first3": 7.39,
+    "opening_name_candidates_ch1_500": 4,
+    "opening_event_char_ch1": 357
+   },
+   "per_criterion": [
+    {
+     "criterion": "C1-submission-package",
+     "class": "hard_format",
+     "measured": {
+      "total_cjk": 5278,
+      "required": 10000
+     },
+     "status": "NOT_APPLICABLE_PARTIAL_SAMPLE",
+     "note": "硬规则针对完整投稿包；语料仅前 3 章，不适用"
+    },
+    {
+     "criterion": "C3-paragraph-wall",
+     "class": "statistical_candidate",
+     "measured": {
+      "max_paragraph_cjk": 64,
+      "paragraphs_over_1000": 0
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C5-event-in-first-10k",
+     "class": "external_norm",
+     "measured": {
+      "first_event_char": 282,
+      "limit": 10000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C6-setup-two-k",
+     "class": "external_norm",
+     "measured": {
+      "setup_preamble_ch1_chars": 0,
+      "limit": 2000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C7-opening-conflict",
+     "class": "external_norm",
+     "measured": {
+      "opening_event_char_ch1": 357,
+      "limit": 500
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C8-many-names-opening",
+     "class": "statistical_candidate",
+     "measured": {
+      "opening_name_candidates_ch1_500": 4
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C9-description-presence",
+     "class": "statistical_candidate",
+     "measured": {
+      "psy_per_1000_first3": 7.39
+     },
+     "status": "MEASURED"
+    }
+   ]
+  },
+  {
+   "role": "positive",
+   "group": "positive_niandai",
+   "book": "七零闪婚不见面，带娃炸翻家属院",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 9548,
+    "max_paragraph_cjk": 80,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.023,
+    "first_event_char": 1572,
+    "setup_preamble_ch1_chars": 90,
+    "psy_per_1000_first3": 5.24,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 2305
+   },
+   "per_criterion": [
+    {
+     "criterion": "C1-submission-package",
+     "class": "hard_format",
+     "measured": {
+      "total_cjk": 9548,
+      "required": 10000
+     },
+     "status": "NOT_APPLICABLE_PARTIAL_SAMPLE",
+     "note": "硬规则针对完整投稿包；语料仅前 3 章，不适用"
+    },
+    {
+     "criterion": "C3-paragraph-wall",
+     "class": "statistical_candidate",
+     "measured": {
+      "max_paragraph_cjk": 80,
+      "paragraphs_over_1000": 0
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C5-event-in-first-10k",
+     "class": "external_norm",
+     "measured": {
+      "first_event_char": 1572,
+      "limit": 10000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C6-setup-two-k",
+     "class": "external_norm",
+     "measured": {
+      "setup_preamble_ch1_chars": 90,
+      "limit": 2000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C7-opening-conflict",
+     "class": "external_norm",
+     "measured": {
+      "opening_event_char_ch1": 2305,
+      "limit": 500
+     },
+     "compliant": false,
+     "status": "FLAGGED"
+    },
+    {
+     "criterion": "C8-many-names-opening",
+     "class": "statistical_candidate",
+     "measured": {
+      "opening_name_candidates_ch1_500": 1
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C9-description-presence",
+     "class": "statistical_candidate",
+     "measured": {
+      "psy_per_1000_first3": 5.24
+     },
+     "status": "MEASURED"
+    }
+   ]
+  },
+  {
+   "role": "positive",
+   "group": "positive_niandai",
+   "book": "七零，易孕娇妻被绝嗣京少宠哭了",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 6774,
+    "max_paragraph_cjk": 55,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.006,
+    "first_event_char": 81,
+    "setup_preamble_ch1_chars": 8,
+    "psy_per_1000_first3": 9.01,
+    "opening_name_candidates_ch1_500": 0,
+    "opening_event_char_ch1": 107
+   },
+   "per_criterion": [
+    {
+     "criterion": "C1-submission-package",
+     "class": "hard_format",
+     "measured": {
+      "total_cjk": 6774,
+      "required": 10000
+     },
+     "status": "NOT_APPLICABLE_PARTIAL_SAMPLE",
+     "note": "硬规则针对完整投稿包；语料仅前 3 章，不适用"
+    },
+    {
+     "criterion": "C3-paragraph-wall",
+     "class": "statistical_candidate",
+     "measured": {
+      "max_paragraph_cjk": 55,
+      "paragraphs_over_1000": 0
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C5-event-in-first-10k",
+     "class": "external_norm",
+     "measured": {
+      "first_event_char": 81,
+      "limit": 10000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C6-setup-two-k",
+     "class": "external_norm",
+     "measured": {
+      "setup_preamble_ch1_chars": 8,
+      "limit": 2000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C7-opening-conflict",
+     "class": "external_norm",
+     "measured": {
+      "opening_event_char_ch1": 107,
+      "limit": 500
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C8-many-names-opening",
+     "class": "statistical_candidate",
+     "measured": {
+      "opening_name_candidates_ch1_500": 0
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C9-description-presence",
+     "class": "statistical_candidate",
+     "measured": {
+      "psy_per_1000_first3": 9.01
+     },
+     "status": "MEASURED"
+    }
+   ]
+  },
+  {
+   "role": "positive",
+   "group": "positive_niandai",
+   "book": "婚后分床睡，冷面军官他急了",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5848,
+    "max_paragraph_cjk": 63,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.068,
+    "first_event_char": 670,
+    "setup_preamble_ch1_chars": 104,
+    "psy_per_1000_first3": 9.06,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 828
+   },
+   "per_criterion": [
+    {
+     "criterion": "C1-submission-package",
+     "class": "hard_format",
+     "measured": {
+      "total_cjk": 5848,
+      "required": 10000
+     },
+     "status": "NOT_APPLICABLE_PARTIAL_SAMPLE",
+     "note": "硬规则针对完整投稿包；语料仅前 3 章，不适用"
+    },
+    {
+     "criterion": "C3-paragraph-wall",
+     "class": "statistical_candidate",
+     "measured": {
+      "max_paragraph_cjk": 63,
+      "paragraphs_over_1000": 0
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C5-event-in-first-10k",
+     "class": "external_norm",
+     "measured": {
+      "first_event_char": 670,
+      "limit": 10000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C6-setup-two-k",
+     "class": "external_norm",
+     "measured": {
+      "setup_preamble_ch1_chars": 104,
+      "limit": 2000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C7-opening-conflict",
+     "class": "external_norm",
+     "measured": {
+      "opening_event_char_ch1": 828,
+      "limit": 500
+     },
+     "compliant": false,
+     "status": "FLAGGED"
+    },
+    {
+     "criterion": "C8-many-names-opening",
+     "class": "statistical_candidate",
+     "measured": {
+      "opening_name_candidates_ch1_500": 1
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C9-description-presence",
+     "class": "statistical_candidate",
+     "measured": {
+      "psy_per_1000_first3": 9.06
+     },
+     "status": "MEASURED"
+    }
+   ]
+  },
+  {
+   "role": "positive",
+   "group": "positive_niandai",
+   "book": "小娇媳要随军，禁欲指挥官心慌慌",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5232,
+    "max_paragraph_cjk": 82,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.046,
+    "first_event_char": 364,
+    "setup_preamble_ch1_chars": 77,
+    "psy_per_1000_first3": 8.6,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 452
+   },
+   "per_criterion": [
+    {
+     "criterion": "C1-submission-package",
+     "class": "hard_format",
+     "measured": {
+      "total_cjk": 5232,
+      "required": 10000
+     },
+     "status": "NOT_APPLICABLE_PARTIAL_SAMPLE",
+     "note": "硬规则针对完整投稿包；语料仅前 3 章，不适用"
+    },
+    {
+     "criterion": "C3-paragraph-wall",
+     "class": "statistical_candidate",
+     "measured": {
+      "max_paragraph_cjk": 82,
+      "paragraphs_over_1000": 0
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C5-event-in-first-10k",
+     "class": "external_norm",
+     "measured": {
+      "first_event_char": 364,
+      "limit": 10000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C6-setup-two-k",
+     "class": "external_norm",
+     "measured": {
+      "setup_preamble_ch1_chars": 77,
+      "limit": 2000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C7-opening-conflict",
+     "class": "external_norm",
+     "measured": {
+      "opening_event_char_ch1": 452,
+      "limit": 500
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C8-many-names-opening",
+     "class": "statistical_candidate",
+     "measured": {
+      "opening_name_candidates_ch1_500": 1
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C9-description-presence",
+     "class": "statistical_candidate",
+     "measured": {
+      "psy_per_1000_first3": 8.6
+     },
+     "status": "MEASURED"
+    }
+   ]
+  },
+  {
+   "role": "positive",
+   "group": "positive_niandai",
+   "book": "错嫁随军：新婚夜冷面军少沦陷了",
+   "measurements": {
+    "chapters": 3,
+    "total_cjk": 5563,
+    "max_paragraph_cjk": 68,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.038,
+    "first_event_char": 80,
+    "setup_preamble_ch1_chars": 0,
+    "psy_per_1000_first3": 5.21,
+    "opening_name_candidates_ch1_500": 3,
+    "opening_event_char_ch1": 104
+   },
+   "per_criterion": [
+    {
+     "criterion": "C1-submission-package",
+     "class": "hard_format",
+     "measured": {
+      "total_cjk": 5563,
+      "required": 10000
+     },
+     "status": "NOT_APPLICABLE_PARTIAL_SAMPLE",
+     "note": "硬规则针对完整投稿包；语料仅前 3 章，不适用"
+    },
+    {
+     "criterion": "C3-paragraph-wall",
+     "class": "statistical_candidate",
+     "measured": {
+      "max_paragraph_cjk": 68,
+      "paragraphs_over_1000": 0
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C5-event-in-first-10k",
+     "class": "external_norm",
+     "measured": {
+      "first_event_char": 80,
+      "limit": 10000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C6-setup-two-k",
+     "class": "external_norm",
+     "measured": {
+      "setup_preamble_ch1_chars": 0,
+      "limit": 2000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C7-opening-conflict",
+     "class": "external_norm",
+     "measured": {
+      "opening_event_char_ch1": 104,
+      "limit": 500
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C8-many-names-opening",
+     "class": "statistical_candidate",
+     "measured": {
+      "opening_name_candidates_ch1_500": 3
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C9-description-presence",
+     "class": "statistical_candidate",
+     "measured": {
+      "psy_per_1000_first3": 5.21
+     },
+     "status": "MEASURED"
+    }
+   ]
+  },
+  {
+   "role": "negative",
+   "group": "dingzhi",
+   "book": "顶职",
+   "measurements": {
+    "chapters": 9,
+    "total_cjk": 17657,
+    "max_paragraph_cjk": 97,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.001,
+    "first_event_char": 620,
+    "setup_preamble_ch1_chars": 8,
+    "psy_per_1000_first3": 4.26,
+    "opening_name_candidates_ch1_500": 3,
+    "opening_event_char_ch1": 857
+   },
+   "per_criterion": [
+    {
+     "criterion": "C1-submission-package",
+     "class": "hard_format",
+     "measured": {
+      "total_cjk": 17657,
+      "required": 10000
+     },
+     "status": "PASS"
+    },
+    {
+     "criterion": "C3-paragraph-wall",
+     "class": "statistical_candidate",
+     "measured": {
+      "max_paragraph_cjk": 97,
+      "paragraphs_over_1000": 0
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C5-event-in-first-10k",
+     "class": "external_norm",
+     "measured": {
+      "first_event_char": 620,
+      "limit": 10000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C6-setup-two-k",
+     "class": "external_norm",
+     "measured": {
+      "setup_preamble_ch1_chars": 8,
+      "limit": 2000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C7-opening-conflict",
+     "class": "external_norm",
+     "measured": {
+      "opening_event_char_ch1": 857,
+      "limit": 500
+     },
+     "compliant": false,
+     "status": "FLAGGED"
+    },
+    {
+     "criterion": "C8-many-names-opening",
+     "class": "statistical_candidate",
+     "measured": {
+      "opening_name_candidates_ch1_500": 3
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C9-description-presence",
+     "class": "statistical_candidate",
+     "measured": {
+      "psy_per_1000_first3": 4.26
+     },
+     "status": "MEASURED"
+    }
+   ]
+  },
+  {
+   "role": "negative",
+   "group": "bianzhenxiaoli",
+   "book": "边镇小吏",
+   "measurements": {
+    "chapters": 9,
+    "total_cjk": 22067,
+    "max_paragraph_cjk": 106,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.002,
+    "first_event_char": 366,
+    "setup_preamble_ch1_chars": 10,
+    "psy_per_1000_first3": 4.52,
+    "opening_name_candidates_ch1_500": 3,
+    "opening_event_char_ch1": 482
+   },
+   "per_criterion": [
+    {
+     "criterion": "C1-submission-package",
+     "class": "hard_format",
+     "measured": {
+      "total_cjk": 22067,
+      "required": 10000
+     },
+     "status": "PASS"
+    },
+    {
+     "criterion": "C3-paragraph-wall",
+     "class": "statistical_candidate",
+     "measured": {
+      "max_paragraph_cjk": 106,
+      "paragraphs_over_1000": 0
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C5-event-in-first-10k",
+     "class": "external_norm",
+     "measured": {
+      "first_event_char": 366,
+      "limit": 10000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C6-setup-two-k",
+     "class": "external_norm",
+     "measured": {
+      "setup_preamble_ch1_chars": 10,
+      "limit": 2000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C7-opening-conflict",
+     "class": "external_norm",
+     "measured": {
+      "opening_event_char_ch1": 482,
+      "limit": 500
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C8-many-names-opening",
+     "class": "statistical_candidate",
+     "measured": {
+      "opening_name_candidates_ch1_500": 3
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C9-description-presence",
+     "class": "statistical_candidate",
+     "measured": {
+      "psy_per_1000_first3": 4.52
+     },
+     "status": "MEASURED"
+    }
+   ]
+  },
+  {
+   "role": "negative",
+   "group": "真龙出狱",
+   "book": "真龙出狱",
+   "measurements": {
+    "chapters": 10,
+    "total_cjk": 20007,
+    "max_paragraph_cjk": 71,
+    "paragraphs_over_1000": 0,
+    "over50_sentence_ratio": 0.008,
+    "first_event_char": 12,
+    "setup_preamble_ch1_chars": 0,
+    "psy_per_1000_first3": 2.05,
+    "opening_name_candidates_ch1_500": 1,
+    "opening_event_char_ch1": 16
+   },
+   "per_criterion": [
+    {
+     "criterion": "C1-submission-package",
+     "class": "hard_format",
+     "measured": {
+      "total_cjk": 20007,
+      "required": 10000
+     },
+     "status": "PASS"
+    },
+    {
+     "criterion": "C3-paragraph-wall",
+     "class": "statistical_candidate",
+     "measured": {
+      "max_paragraph_cjk": 71,
+      "paragraphs_over_1000": 0
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C5-event-in-first-10k",
+     "class": "external_norm",
+     "measured": {
+      "first_event_char": 12,
+      "limit": 10000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C6-setup-two-k",
+     "class": "external_norm",
+     "measured": {
+      "setup_preamble_ch1_chars": 0,
+      "limit": 2000
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C7-opening-conflict",
+     "class": "external_norm",
+     "measured": {
+      "opening_event_char_ch1": 16,
+      "limit": 500
+     },
+     "compliant": true,
+     "status": "COMPLIANT"
+    },
+    {
+     "criterion": "C8-many-names-opening",
+     "class": "statistical_candidate",
+     "measured": {
+      "opening_name_candidates_ch1_500": 1
+     },
+     "status": "MEASURED"
+    },
+    {
+     "criterion": "C9-description-presence",
+     "class": "statistical_candidate",
+     "measured": {
+      "psy_per_1000_first3": 2.05
+     },
+     "status": "MEASURED"
+    }
+   ]
+  }
+ ]
+}

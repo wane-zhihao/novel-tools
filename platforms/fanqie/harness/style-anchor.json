@@ -1,0 +1,70 @@
+{
+ "platform": "fanqie",
+ "version": "0.3.0",
+ "updated": "2026-10-26",
+ "status": "inferred",
+ "status_note": "番茄正文未取得足量、可用于校准的干净签约/拒稿样本。区间只作探索性 advisory，不从七猫样本推导。详见 harness/校准受阻说明.md。",
+ "target": {
+  "paragraphs_per_1000": [
+   45,
+   70
+  ],
+  "sent_len_median": [
+   10,
+   16
+  ],
+  "dialog_ratio": [
+   0.17,
+   0.45
+  ],
+  "source": "早期本地探索性配置；无番茄签约/拒稿样本校准",
+  "interpretation": "仅供按需观察统计值；不表示番茄常态、质量标准或读者偏好"
+ },
+ "negative_anchors": [],
+ "reference_anchors": [
+  {
+   "label": "跨平台对照样本（七猫口径下被判碎片化）",
+   "work": "重回七九年，我先掀了家属院的假账",
+   "verdict": "platform_contrast",
+   "note": "该文本在两套不同本地配置下曾得到不同runner标签；这不能证明任一平台偏好或审核结果，因此只留作工具差异示例。", 
+   "metrics": {
+    "chapter1": {
+     "visible_chars": 2144,
+     "paragraphs_per_1000": 34.0,
+     "sent_len_median": 13,
+     "dialog_ratio": 0.207
+    },
+    "chapter12": {
+     "visible_chars": 2354,
+     "paragraphs_per_1000": 39.5,
+     "sent_len_median": 14,
+     "dialog_ratio": 0.137
+    }
+   }
+  }
+ ],
+ "positive_anchors": [],
+ "calibration_protocol": [
+  "1. 收集 3-5 章番茄过稿/上榜正文（前 3 章最佳）",
+  "2. python ../_core/tools/style_probe.py <样本...>",
+  "3. 取区间写入 positive_anchors，替换推算值",
+  "4. 同步更新 config/thresholds.json 与 harness/gates.json",
+  "5. 记录番茄样本来源、作品状态和题材；样本差异仅作探索研究，不用跨平台区间推导规则"
+ ],
+ "calibration_blocked": {
+  "date": "2026-10-23",
+  "reason": "字体反爬",
+  "attempts": [
+   "PC reader 页",
+   "iPhone UA",
+   "m.fanqienovel.com",
+   "4 个 API 端点"
+  ],
+  "discarded_samples": "12 章（掉字导致指标失真，已删除）",
+  "workarounds": [
+   "自己的番茄签约稿",
+   "手动另存 3-5 章到 corpus/positive/",
+   "等官方给数"
+  ]
+ }
+}

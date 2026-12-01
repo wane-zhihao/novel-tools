@@ -1,0 +1,435 @@
+{
+ "book": "边镇小吏",
+ "findings": [
+  {
+   "criterion": "recurrence-changes-meaning",
+   "criterion_name": "复现必变义",
+   "chapter": "第001章_这账不对.md",
+   "line": 79,
+   "sentence": "然后他解开鞋带，把土团裹在带子里。",
+   "marker": "土团",
+   "kind": "repeat",
+   "occurrences": [
+    {
+     "line": 79,
+     "sentence": "然后他解开鞋带，把土团裹在带子里。"
+    },
+    {
+     "line": 91,
+     "sentence": "沈括把手里的土团往前一递，“先看这个。”"
+    },
+    {
+     "line": 103,
+     "sentence": "他没有看土团，看的是沈括的脸。"
+    },
+    {
+     "line": 107,
+     "sentence": "沈括把土团扔在地上，拍了拍手，“意思是我画押的那本账，是假的。”"
+    }
+   ],
+   "needs_human": true,
+   "note": "「土团」在本章出现 4 次（行 [79, 91, 103, 107]）；需人判：每次是否带来新信息"
+  },
+  {
+   "criterion": "recurrence-changes-meaning",
+   "criterion_name": "复现必变义",
+   "chapter": "第003章_三百张契.md",
+   "line": 11,
+   "sentence": "老周正蹲在地上捡散落的账页，听见这话停了手。",
+   "marker": "账页",
+   "kind": "repeat",
+   "occurrences": [
+    {
+     "line": 11,
+     "sentence": "老周正蹲在地上捡散落的账页，听见这话停了手。"
+    },
+    {
+     "line": 11,
+     "sentence": "他把账页在膝盖上磕齐，抬头看他：“什么叫真的？”"
+    },
+    {
+     "line": 15,
+     "sentence": "老周把账页放到桌角，压上一块镇纸，“但他要是想起来，一样会拿走。”"
+    },
+    {
+     "line": 161,
+     "sentence": "门外的风吹进来，把桌上的账页吹起一张，又落下。"
+    }
+   ],
+   "needs_human": true,
+   "note": "「账页」在本章出现 4 次（行 [11, 11, 15, 161]）；需人判：每次是否带来新信息"
+  },
+  {
+   "criterion": "recurrence-changes-meaning",
+   "criterion_name": "复现必变义",
+   "chapter": "第003章_三百张契.md",
+   "line": 89,
+   "sentence": "“沈粮曹来找我，”周敬之把茶碗推过来，“是为了青石屯的地？”",
+   "marker": "茶碗",
+   "kind": "repeat",
+   "occurrences": [
+    {
+     "line": 89,
+     "sentence": "“沈粮曹来找我，”周敬之把茶碗推过来，“是为了青石屯的地？”"
+    },
+    {
+     "line": 95,
+     "sentence": "周敬之端起茶碗，没有看那张纸。"
+    },
+    {
+     "line": 95,
+     "sentence": "茶碗盖碰了一下碗沿，很轻。"
+    },
+    {
+     "line": 143,
+     "sentence": "周敬之把茶碗推开，“他还不知道自己在册子上。”"
+    }
+   ],
+   "needs_human": true,
+   "note": "「茶碗」在本章出现 4 次（行 [89, 95, 95, 143]）；需人判：每次是否带来新信息"
+  },
+  {
+   "criterion": "recurrence-changes-meaning",
+   "criterion_name": "复现必变义",
+   "chapter": "第004章_报实账.md",
+   "line": 27,
+   "sentence": "册页落在桌面上，带起一点灰。",
+   "marker": "册页",
+   "kind": "repeat",
+   "occurrences": [
+    {
+     "line": 27,
+     "sentence": "册页落在桌面上，带起一点灰。"
+    },
+    {
+     "line": 29,
+     "sentence": "沈括的指头按在册页上，“实有可耕田一百六十亩。另有一百六十亩，是坡地石面，不可耕种。”"
+    },
+    {
+     "line": 41,
+     "sentence": "最后一句说完，沈括把手从册页上收回来，垂在身侧。"
+    }
+   ],
+   "needs_human": true,
+   "note": "「册页」在本章出现 3 次（行 [27, 29, 41]）；需人判：每次是否带来新信息"
+  },
+  {
+   "criterion": "recurrence-changes-meaning",
+   "criterion_name": "复现必变义",
+   "chapter": "第004章_报实账.md",
+   "line": 87,
+   "sentence": "碗盖悬着。",
+   "marker": "碗盖",
+   "kind": "repeat",
+   "occurrences": [
+    {
+     "line": 87,
+     "sentence": "碗盖悬着。"
+    },
+    {
+     "line": 87,
+     "sentence": "他把碗放回去，放的时候碗盖磕在碗沿上，磕出一下脆响。"
+    },
+    {
+     "line": 145,
+     "sentence": "他端起茶碗，用碗盖撇了撇浮沫，“你报账有功，该升。你还有什么不满意的？”"
+    },
+    {
+     "line": 151,
+     "sentence": "周敬之愣了一下，手里的碗盖停住了：“什么？”"
+    }
+   ],
+   "needs_human": true,
+   "note": "「碗盖」在本章出现 4 次（行 [87, 87, 145, 151]）；需人判：每次是否带来新信息"
+  },
+  {
+   "criterion": "recurrence-changes-meaning",
+   "criterion_name": "复现必变义",
+   "chapter": "第004章_报实账.md",
+   "line": 127,
+   "sentence": "周敬之从桌上摸起一块镇纸，在手里掂了掂，“你这一报，崔明就完了。崔明完了，我就得跟着完。”",
+   "marker": "镇纸",
+   "kind": "repeat",
+   "occurrences": [
+    {
+     "line": 127,
+     "sentence": "周敬之从桌上摸起一块镇纸，在手里掂了掂，“你这一报，崔明就完了。崔明完了，我就得跟着完。”"
+    },
+    {
+     "line": 131,
+     "sentence": "“所以我得问问沈粮曹，”周敬之把镇纸放回去，“你打算怎么收场？”"
+    },
+    {
+     "line": 141,
+     "sentence": "周敬之把镇纸搁回去，“一百六十亩虚地，你可以写成‘历年水冲沙压，田亩减损’。这样，崔明不至于死，我也不至于死。”"
+    }
+   ],
+   "needs_human": true,
+   "note": "「镇纸」在本章出现 3 次（行 [127, 131, 141]）；需人判：每次是否带来新信息"
+  },
+  {
+   "criterion": "recurrence-changes-meaning",
+   "criterion_name": "复现必变义",
+   "chapter": "第005章_一盘米.md",
+   "line": 11,
+   "sentence": "他先在门槛上站了一会儿，让眼睛适应外面的光，然后弯腰系鞋带，系了很久。",
+   "marker": "门槛",
+   "kind": "repeat",
+   "occurrences": [
+    {
+     "line": 11,
+     "sentence": "他先在门槛上站了一会儿，让眼睛适应外面的光，然后弯腰系鞋带，系了很久。"
+    },
+    {
+     "line": 29,
+     "sentence": "沈括坐在屋里，看得见他们的影子斜斜地压在门槛上。"
+    },
+    {
+     "line": 35,
+     "sentence": "他这才迈进门槛，三个人留在院外。"
+    }
+   ],
+   "needs_human": true,
+   "note": "「门槛」在本章出现 3 次（行 [11, 29, 35]）；需人判：每次是否带来新信息"
+  },
+  {
+   "criterion": "recurrence-changes-meaning",
+   "criterion_name": "复现必变义",
+   "chapter": "第006章_粮库盘点.md",
+   "line": 115,
+   "sentence": "周敬之把灯罩拨开，“你连自己去撞墙都不知道，还想跟崔明斗？”",
+   "marker": "灯罩",
+   "kind": "repeat",
+   "occurrences": [
+    {
+     "line": 115,
+     "sentence": "周敬之把灯罩拨开，“你连自己去撞墙都不知道，还想跟崔明斗？”"
+    },
+    {
+     "line": 119,
+     "sentence": "他把灯罩取下来，用袖口擦了擦罩子上的烟，擦完举到眼前看了看，才放回去。"
+    },
+    {
+     "line": 127,
+     "sentence": "他的手停在灯罩上，没有收回来。"
+    }
+   ],
+   "needs_human": true,
+   "note": "「灯罩」在本章出现 3 次（行 [115, 119, 127]）；需人判：每次是否带来新信息"
+  },
+  {
+   "criterion": "recurrence-changes-meaning",
+   "criterion_name": "复现必变义",
+   "chapter": "第006章_粮库盘点.md",
+   "line": 147,
+   "sentence": "他从墙上取下一只布袋，放在桌上。",
+   "marker": "布袋",
+   "kind": "repeat",
+   "occurrences": [
+    {
+     "line": 147,
+     "sentence": "他从墙上取下一只布袋，放在桌上。"
+    },
+    {
+     "line": 147,
+     "sentence": "布袋很旧，布纹里都是灰。"
+    },
+    {
+     "line": 149,
+     "sentence": "他把布袋的结解开，才开口，“你知道我为什么把这些留给你看？”"
+    },
+    {
+     "line": 153,
+     "sentence": "周敬之把布袋口扯开，“他手上有完整的一套：我的、你的、刘三的，还有都尉府几个人的！他要的不是你一个人顶罪，他要的是整个镇都听他的！”"
+    },
+    {
+     "line": 159,
+     "sentence": "周敬之把布袋往桌心一推，“我留了三年。”"
+    },
+    {
+     "line": 161,
+     "sentence": "沈括打开布袋。"
+    },
+    {
+     "line": 165,
+     "sentence": "周敬之把布袋收口拉紧，“立契的屯丁三年前就死绝了。手印是崔明让人按着死人手按的。”"
+    },
+    {
+     "line": 177,
+     "sentence": "“因为我儿子的名字，”周敬之的手指按在布袋上，“上个月也出现在这样的契上了。”"
+    }
+   ],
+   "needs_human": true,
+   "note": "「布袋」在本章出现 8 次（行 [147, 147, 149, 153, 159, 161, 165, 177]）；需人判：每次是否带来新信息"
+  },
+  {
+   "criterion": "recurrence-changes-meaning",
+   "criterion_name": "复现必变义",
+   "chapter": "第007章_死人手印.md",
+   "line": 15,
+   "sentence": "沈括把布袋放在桌上，解开系绳。",
+   "marker": "布袋",
+   "kind": "repeat",
+   "occurrences": [
+    {
+     "line": 15,
+     "sentence": "沈括把布袋放在桌上，解开系绳。"
+    },
+    {
+     "line": 103,
+     "sentence": "他把三十二张契收进布袋，系上。"
+    },
+    {
+     "line": 109,
+     "sentence": "郑维把布袋往案角一放，“因为他知道，抄件是假的。查出来，也不能定他的罪。”"
+    }
+   ],
+   "needs_human": true,
+   "note": "「布袋」在本章出现 3 次（行 [15, 103, 109]）；需人判：每次是否带来新信息"
+  },
+  {
+   "criterion": "recurrence-changes-meaning",
+   "criterion_name": "复现必变义",
+   "chapter": "第008章_少一只耳朵.md",
+   "line": 23,
+   "sentence": "“沈粮曹，”吴账房把茶碗往沈括面前挪了挪，“你来找我，是为了三年前的事。”",
+   "marker": "茶碗",
+   "kind": "repeat",
+   "occurrences": [
+    {
+     "line": 23,
+     "sentence": "“沈粮曹，”吴账房把茶碗往沈括面前挪了挪，“你来找我，是为了三年前的事。”"
+    },
+    {
+     "line": 59,
+     "sentence": "吴账房的手在桌上拍了一下，茶碗跳了跳，“我只负责写！写的人不挑，挑的人是上面！”"
+    },
+    {
+     "line": 151,
+     "sentence": "崔明坐在暗处，面前摆着一只茶碗。"
+    },
+    {
+     "line": 193,
+     "sentence": "崔明把茶碗重重放下。"
+    },
+    {
+     "line": 219,
+     "sentence": "崔明的手指在案上摸了一下，摸到茶碗，端起来，碗里已经没有茶了。"
+    }
+   ],
+   "needs_human": true,
+   "note": "「茶碗」在本章出现 5 次（行 [23, 59, 151, 193, 219]）；需人判：每次是否带来新信息"
+  },
+  {
+   "criterion": "recurrence-changes-meaning",
+   "criterion_name": "复现必变义",
+   "chapter": "第008章_少一只耳朵.md",
+   "line": 113,
+   "sentence": "吴账房从袖子里摸出一张纸条。",
+   "marker": "纸条",
+   "kind": "repeat",
+   "occurrences": [
+    {
+     "line": 113,
+     "sentence": "吴账房从袖子里摸出一张纸条。"
+    },
+    {
+     "line": 113,
+     "sentence": "纸条折成拇指大一块，边上起了毛。"
+    },
+    {
+     "line": 115,
+     "sentence": "吴账房把纸条放在桌上，“我没烧。”"
+    },
+    {
+     "line": 119,
+     "sentence": "纸条上只有一行字：军屯重立，三日内毕。"
+    },
+    {
+     "line": 127,
+     "sentence": "沈括把纸条折好，放进怀里。"
+    },
+    {
+     "line": 251,
+     "sentence": "郑维伸手扶了一下梯子，“我今晚拿了三十二张契和吴账房的纸条，上报了。”"
+    }
+   ],
+   "needs_human": true,
+   "note": "「纸条」在本章出现 6 次（行 [113, 113, 115, 119, 127, 251]）；需人判：每次是否带来新信息"
+  }
+ ],
+ "text_corruption": [],
+ "manual_criteria": [
+  {
+   "id": "fact-before-judgment",
+   "name": "先事后评",
+   "test_question": "删掉句首评价，信息少了吗？"
+  },
+  {
+   "id": "recovery-no-thesis",
+   "name": "回收不点题",
+   "test_question": "这段除了「他很难受」还剩下什么？"
+  },
+  {
+   "id": "vehicle-has-owner",
+   "name": "喻体有主可换",
+   "test_question": "喻体在这个人的职业词表里吗？不在就删。"
+  },
+  {
+   "id": "mute-object-entry",
+   "name": "哑物入场",
+   "test_question": "能画出东西的样子，还是只画出作者态度？"
+  },
+  {
+   "id": "motivation-has-source",
+   "name": "动机有出处",
+   "test_question": "这句话谁说的？他会用这个词吗？"
+  },
+  {
+   "id": "cold-judgment-needs-fact",
+   "name": "冷判断挂事实",
+   "test_question": "这句判断的账、律、数、人命在哪？"
+  },
+  {
+   "id": "line-belongs-to-speaker",
+   "name": "台词只属于这个人",
+   "test_question": "换个人说，别扭吗？"
+  },
+  {
+   "id": "action-has-account",
+   "name": "动作有账",
+   "test_question": "这个动作在下一段被谁提起过？没有就删。"
+  },
+  {
+   "id": "threat-has-price",
+   "name": "威胁有价",
+   "test_question": "这句威胁里有没有一个数字或前文出现过的人名？"
+  },
+  {
+   "id": "turn-pays",
+   "name": "回合付账",
+   "test_question": "这两轮谁亏了？"
+  },
+  {
+   "id": "question-has-teeth",
+   "name": "问句有牙",
+   "test_question": "他答完这一句，处境变了吗？"
+  },
+  {
+   "id": "intel-has-price",
+   "name": "情报标价",
+   "test_question": "这条情报的价码句在哪？"
+  },
+  {
+   "id": "authority-has-instrument",
+   "name": "权限有凭据",
+   "test_question": "他的底气是一个名词还是一句道德？"
+  },
+  {
+   "id": "holding-back-has-cost",
+   "name": "留手有成本",
+   "test_question": "他今晚为什么不动手？"
+  }
+ ],
+ "note": "本清单是阅读辅助，不是评分。每条命中都要人判断真假；未覆盖的判据必须人工读。"
+}

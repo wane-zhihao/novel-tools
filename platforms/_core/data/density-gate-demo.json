@@ -1,0 +1,156 @@
+{
+ "stage": "密度闸门",
+ "passed": false,
+ "group": "A",
+ "reason": "对话段占比 0.508 高于签约书上界 0.377",
+ "density": {
+  "dlg": 0.5085,
+  "emo_d": 0.4612,
+  "paragraphs": 938,
+  "dialog_paragraphs": 477
+ },
+ "bounds": {
+  "dlg": [
+   0.0351,
+   0.3767
+  ],
+  "emo_d": [
+   0.2292,
+   1.0
+  ],
+  "n_signed": 20
+ },
+ "group_signing_rate": "0/4 = 0%",
+ "flagged_chapters": [
+  {
+   "dlg": 0.505,
+   "emo_d": 0.4902,
+   "paragraphs": 101,
+   "dialog_paragraphs": 51,
+   "file": "第002章_石头的价.md",
+   "why": "dlg 0.505 > 0.377"
+  },
+  {
+   "dlg": 0.4896,
+   "emo_d": 0.5745,
+   "paragraphs": 96,
+   "dialog_paragraphs": 47,
+   "file": "第003章_三百张契.md",
+   "why": "dlg 0.490 > 0.377"
+  },
+  {
+   "dlg": 0.5111,
+   "emo_d": 0.413,
+   "paragraphs": 90,
+   "dialog_paragraphs": 46,
+   "file": "第004章_报实账.md",
+   "why": "dlg 0.511 > 0.377"
+  },
+  {
+   "dlg": 0.4941,
+   "emo_d": 0.4286,
+   "paragraphs": 85,
+   "dialog_paragraphs": 42,
+   "file": "第005章_一盘米.md",
+   "why": "dlg 0.494 > 0.377"
+  },
+  {
+   "dlg": 0.4318,
+   "emo_d": 0.4737,
+   "paragraphs": 88,
+   "dialog_paragraphs": 38,
+   "file": "第006章_粮库盘点.md",
+   "why": "dlg 0.432 > 0.377"
+  },
+  {
+   "dlg": 0.5603,
+   "emo_d": 0.4615,
+   "paragraphs": 116,
+   "dialog_paragraphs": 65,
+   "file": "第007章_死人手印.md",
+   "why": "dlg 0.560 > 0.377"
+  },
+  {
+   "dlg": 0.5333,
+   "emo_d": 0.4444,
+   "paragraphs": 135,
+   "dialog_paragraphs": 72,
+   "file": "第008章_少一只耳朵.md",
+   "why": "dlg 0.533 > 0.377"
+  },
+  {
+   "dlg": 0.5549,
+   "emo_d": 0.4375,
+   "paragraphs": 173,
+   "dialog_paragraphs": 96,
+   "file": "第009章_都尉回来了.md",
+   "why": "dlg 0.555 > 0.377"
+  }
+ ],
+ "chapter_densities": [
+  {
+   "dlg": 0.3704,
+   "emo_d": 0.45,
+   "paragraphs": 54,
+   "dialog_paragraphs": 20,
+   "file": "第001章_这账不对.md"
+  },
+  {
+   "dlg": 0.505,
+   "emo_d": 0.4902,
+   "paragraphs": 101,
+   "dialog_paragraphs": 51,
+   "file": "第002章_石头的价.md"
+  },
+  {
+   "dlg": 0.4896,
+   "emo_d": 0.5745,
+   "paragraphs": 96,
+   "dialog_paragraphs": 47,
+   "file": "第003章_三百张契.md"
+  },
+  {
+   "dlg": 0.5111,
+   "emo_d": 0.413,
+   "paragraphs": 90,
+   "dialog_paragraphs": 46,
+   "file": "第004章_报实账.md"
+  },
+  {
+   "dlg": 0.4941,
+   "emo_d": 0.4286,
+   "paragraphs": 85,
+   "dialog_paragraphs": 42,
+   "file": "第005章_一盘米.md"
+  },
+  {
+   "dlg": 0.4318,
+   "emo_d": 0.4737,
+   "paragraphs": 88,
+   "dialog_paragraphs": 38,
+   "file": "第006章_粮库盘点.md"
+  },
+  {
+   "dlg": 0.5603,
+   "emo_d": 0.4615,
+   "paragraphs": 116,
+   "dialog_paragraphs": 65,
+   "file": "第007章_死人手印.md"
+  },
+  {
+   "dlg": 0.5333,
+   "emo_d": 0.4444,
+   "paragraphs": 135,
+   "dialog_paragraphs": 72,
+   "file": "第008章_少一只耳朵.md"
+  },
+  {
+   "dlg": 0.5549,
+   "emo_d": 0.4375,
+   "paragraphs": 173,
+   "dialog_paragraphs": 96,
+   "file": "第009章_都尉回来了.md"
+  }
+ ],
+ "note": "A/B/C/D 是「拉低签约率」的证据：这些组在 49 本同框样本上签约率 0%–12%。E 组 59%，表示「无法进一步定位」，不表示合格。章级 dlg 单独判别力弱（AUC 0.646），只有在书级已判异常时才用来定位。"
+}

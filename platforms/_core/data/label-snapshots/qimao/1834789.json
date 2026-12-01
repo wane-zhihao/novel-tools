@@ -1,0 +1,18 @@
+{
+ "platform": "qimao",
+ "book_id": "1834789",
+ "url": "https://www.qimao.com/shuku/1834789/",
+ "fetched": "2026-11-08",
+ "html_sha256": "600b8be3483580de1050c20939921aa1427f4693eb57fc0657afdb1e2d2dbbef",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "platform": "qimao",
+  "signed_label": true,
+  "signed_evidence_text": "签约作品",
+  "is_original_raw": "c",
+  "is_original_resolved": null,
+  "title": "警报！真龙出狱！免费阅读-叶楚,姜君瑶-免费小说全文-作者-红透半边天作品-七猫中文网",
+  "cross_check": "UNKNOWN",
+  "parse_note": "is_sign/status 不采信（IIFE 形参引用，未签约书亦可能为 1）"
+ }
+}

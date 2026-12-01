@@ -1,0 +1,592 @@
+{
+  "version": 1,
+  "sample_books_count": 14,
+  "total_chapters_analyzed": 42,
+  "benchmarks": {
+    "opening_conflict_offset": {
+      "n": 8,
+      "min": 11.0,
+      "p10": 63.5,
+      "p50": 209.0,
+      "p90": 865.0,
+      "max": 886.0,
+      "mean": 384.25
+    },
+    "opening_preamble_chars": {
+      "n": 14,
+      "min": 0.0,
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 156.7,
+      "max": 236.0,
+      "mean": 37.07
+    },
+    "tangible_stakes_per_kilo": {
+      "n": 42,
+      "min": 0.0,
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 3.41,
+      "max": 7.24,
+      "mean": 0.89
+    },
+    "chapter_cjk_words": {
+      "n": 42,
+      "min": 1523.0,
+      "p10": 1737.9,
+      "p50": 1871.0,
+      "p90": 2829.7,
+      "max": 3538.0,
+      "mean": 2099.24
+    },
+    "cliffhanger_rate": 0.976
+  },
+  "books": {
+    "吞天神体": {
+      "chapters": [
+        {
+          "file": "ch01_第1章_吞天神脉，铸成！.md",
+          "is_ch1": true,
+          "metrics": {
+            "cjk_chars": 2210,
+            "visible_chars": 2511,
+            "stakes_count": 16,
+            "stakes_per_kilo": 7.24,
+            "cliffhanger": true,
+            "conflict_offset": 886,
+            "preamble_len": 236
+          }
+        },
+        {
+          "file": "ch02_第2章_必须给个交代！.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 2210,
+            "visible_chars": 2568,
+            "stakes_count": 0,
+            "stakes_per_kilo": 0.0,
+            "cliffhanger": true
+          }
+        },
+        {
+          "file": "ch03_第3章_赔偿！.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 1836,
+            "visible_chars": 2089,
+            "stakes_count": 2,
+            "stakes_per_kilo": 1.09,
+            "cliffhanger": true
+          }
+        }
+      ]
+    },
+    "桃花劫": {
+      "chapters": [
+        {
+          "file": "ch01_第1章_上错床.md",
+          "is_ch1": true,
+          "metrics": {
+            "cjk_chars": 2845,
+            "visible_chars": 3438,
+            "stakes_count": 0,
+            "stakes_per_kilo": 0.0,
+            "cliffhanger": true,
+            "conflict_offset": -1,
+            "preamble_len": 205
+          }
+        },
+        {
+          "file": "ch02_第2章_桃花劫.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 1817,
+            "visible_chars": 2169,
+            "stakes_count": 0,
+            "stakes_per_kilo": 0.0,
+            "cliffhanger": true
+          }
+        },
+        {
+          "file": "ch03_第3章_你是想趁我喝醉了摸我吧.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 1523,
+            "visible_chars": 1872,
+            "stakes_count": 0,
+            "stakes_per_kilo": 0.0,
+            "cliffhanger": true
+          }
+        }
+      ]
+    },
+    "步步登阶": {
+      "chapters": [
+        {
+          "file": "ch01_第1章_他可不是你什么姨夫.md",
+          "is_ch1": true,
+          "metrics": {
+            "cjk_chars": 1765,
+            "visible_chars": 2067,
+            "stakes_count": 0,
+            "stakes_per_kilo": 0.0,
+            "cliffhanger": true,
+            "conflict_offset": -1,
+            "preamble_len": 0
+          }
+        },
+        {
+          "file": "ch02_第2章_我喜欢吃肉.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 1820,
+            "visible_chars": 2130,
+            "stakes_count": 7,
+            "stakes_per_kilo": 3.85,
+            "cliffhanger": true
+          }
+        },
+        {
+          "file": "ch03_第3章_身份证被扣！.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 2009,
+            "visible_chars": 2344,
+            "stakes_count": 7,
+            "stakes_per_kilo": 3.48,
+            "cliffhanger": true
+          }
+        }
+      ]
+    },
+    "盖世神医": {
+      "chapters": [
+        {
+          "file": "ch01_第1章_红杏出墙.md",
+          "is_ch1": true,
+          "metrics": {
+            "cjk_chars": 1750,
+            "visible_chars": 2098,
+            "stakes_count": 0,
+            "stakes_per_kilo": 0.0,
+            "cliffhanger": true,
+            "conflict_offset": 282,
+            "preamble_len": 24
+          }
+        },
+        {
+          "file": "ch02_第2章_漂亮的女上司.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 1703,
+            "visible_chars": 2022,
+            "stakes_count": 0,
+            "stakes_per_kilo": 0.0,
+            "cliffhanger": true
+          }
+        },
+        {
+          "file": "ch03_第3章_有仇必报.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 1816,
+            "visible_chars": 2174,
+            "stakes_count": 0,
+            "stakes_per_kilo": 0.0,
+            "cliffhanger": true
+          }
+        }
+      ]
+    },
+    "警报！真龙出狱！": {
+      "chapters": [
+        {
+          "file": "ch01_第1章_叶楚出狱，无耻家人.md",
+          "is_ch1": true,
+          "metrics": {
+            "cjk_chars": 1612,
+            "visible_chars": 1908,
+            "stakes_count": 0,
+            "stakes_per_kilo": 0.0,
+            "cliffhanger": true,
+            "conflict_offset": 136,
+            "preamble_len": 0
+          }
+        },
+        {
+          "file": "ch02_第2章_从此以后，再无瓜葛.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 2218,
+            "visible_chars": 2639,
+            "stakes_count": 0,
+            "stakes_per_kilo": 0.0,
+            "cliffhanger": true
+          }
+        },
+        {
+          "file": "ch03_第3章_神鬼手段，以气成针.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 2071,
+            "visible_chars": 2438,
+            "stakes_count": 0,
+            "stakes_per_kilo": 0.0,
+            "cliffhanger": true
+          }
+        }
+      ]
+    },
+    "让你当个替身，你咋君临天下": {
+      "chapters": [
+        {
+          "file": "ch01_第1章_三个不够，我要五个.md",
+          "is_ch1": true,
+          "metrics": {
+            "cjk_chars": 2108,
+            "visible_chars": 2493,
+            "stakes_count": 0,
+            "stakes_per_kilo": 0.0,
+            "cliffhanger": true,
+            "conflict_offset": -1,
+            "preamble_len": 10
+          }
+        },
+        {
+          "file": "ch02_第2章_搜查东宫.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 1850,
+            "visible_chars": 2174,
+            "stakes_count": 1,
+            "stakes_per_kilo": 0.54,
+            "cliffhanger": true
+          }
+        },
+        {
+          "file": "ch03_第3章_折腾一夜.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 1786,
+            "visible_chars": 2143,
+            "stakes_count": 0,
+            "stakes_per_kilo": 0.0,
+            "cliffhanger": true
+          }
+        }
+      ]
+    },
+    "逍遥四公子": {
+      "chapters": [
+        {
+          "file": "ch01_第1章_哀其不幸，怒其不争！.md",
+          "is_ch1": true,
+          "metrics": {
+            "cjk_chars": 1825,
+            "visible_chars": 2161,
+            "stakes_count": 5,
+            "stakes_per_kilo": 2.74,
+            "cliffhanger": true,
+            "conflict_offset": 93,
+            "preamble_len": 0
+          }
+        },
+        {
+          "file": "ch02_第2章_我把命还给他.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 1867,
+            "visible_chars": 2223,
+            "stakes_count": 1,
+            "stakes_per_kilo": 0.54,
+            "cliffhanger": true
+          }
+        },
+        {
+          "file": "ch03_第3章_先搞钱.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 2484,
+            "visible_chars": 2987,
+            "stakes_count": 1,
+            "stakes_per_kilo": 0.4,
+            "cliffhanger": true
+          }
+        }
+      ]
+    },
+    "鸿蒙霸体诀": {
+      "chapters": [
+        {
+          "file": "ch01_第1章_一滴天凰血，换取家族兴盛三百年.md",
+          "is_ch1": true,
+          "metrics": {
+            "cjk_chars": 2901,
+            "visible_chars": 3377,
+            "stakes_count": 12,
+            "stakes_per_kilo": 4.14,
+            "cliffhanger": true,
+            "conflict_offset": 724,
+            "preamble_len": 0
+          }
+        },
+        {
+          "file": "ch02_第2章_鸿蒙金塔，九大女帝震万古.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 2364,
+            "visible_chars": 2836,
+            "stakes_count": 15,
+            "stakes_per_kilo": 6.35,
+            "cliffhanger": true
+          }
+        },
+        {
+          "file": "ch03_第3章_今日我带刀前来，何须请帖.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 3535,
+            "visible_chars": 4144,
+            "stakes_count": 9,
+            "stakes_per_kilo": 2.55,
+            "cliffhanger": true
+          }
+        }
+      ]
+    },
+    "七零美人空间在手，首长老公宠妻无度": {
+      "chapters": [
+        {
+          "file": "ch01_第1章_重生了.md",
+          "is_ch1": true,
+          "metrics": {
+            "cjk_chars": 1795,
+            "visible_chars": 2045,
+            "stakes_count": 2,
+            "stakes_per_kilo": 1.11,
+            "cliffhanger": true,
+            "conflict_offset": 11,
+            "preamble_len": 0
+          }
+        },
+        {
+          "file": "ch02_第2章_彩礼.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 1737,
+            "visible_chars": 2007,
+            "stakes_count": 1,
+            "stakes_per_kilo": 0.58,
+            "cliffhanger": true
+          }
+        },
+        {
+          "file": "ch03_第3章_守诺.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 1746,
+            "visible_chars": 2037,
+            "stakes_count": 3,
+            "stakes_per_kilo": 1.72,
+            "cliffhanger": true
+          }
+        }
+      ]
+    },
+    "七零闪婚不见面，带娃炸翻家属院": {
+      "chapters": [
+        {
+          "file": "ch01_第1章_你不脱裤子，我没办法给你做手术.md",
+          "is_ch1": true,
+          "metrics": {
+            "cjk_chars": 2692,
+            "visible_chars": 3123,
+            "stakes_count": 1,
+            "stakes_per_kilo": 0.37,
+            "cliffhanger": true,
+            "conflict_offset": -1,
+            "preamble_len": 0
+          }
+        },
+        {
+          "file": "ch02_第2章_两百多斤的胖丫骑自己身上.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 3318,
+            "visible_chars": 3812,
+            "stakes_count": 0,
+            "stakes_per_kilo": 0.0,
+            "cliffhanger": true
+          }
+        },
+        {
+          "file": "ch03_第3章_躲胖丫五年，躲不掉了.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 3538,
+            "visible_chars": 4084,
+            "stakes_count": 1,
+            "stakes_per_kilo": 0.28,
+            "cliffhanger": true
+          }
+        }
+      ]
+    },
+    "七零，易孕娇妻被绝嗣京少宠哭了": {
+      "chapters": [
+        {
+          "file": "ch01_第1章_两世都被算计换亲.md",
+          "is_ch1": true,
+          "metrics": {
+            "cjk_chars": 1812,
+            "visible_chars": 2085,
+            "stakes_count": 0,
+            "stakes_per_kilo": 0.0,
+            "cliffhanger": true,
+            "conflict_offset": 86,
+            "preamble_len": 44
+          }
+        },
+        {
+          "file": "ch02_第2章_肾虚男，她才不稀罕.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 2498,
+            "visible_chars": 2925,
+            "stakes_count": 0,
+            "stakes_per_kilo": 0.0,
+            "cliffhanger": true
+          }
+        },
+        {
+          "file": "ch03_第3章_初到营地，谢澜之濒死.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 2464,
+            "visible_chars": 2837,
+            "stakes_count": 0,
+            "stakes_per_kilo": 0.0,
+            "cliffhanger": true
+          }
+        }
+      ]
+    },
+    "婚后分床睡，冷面军官他急了": {
+      "chapters": [
+        {
+          "file": "ch01_第1章_嫌她脏.md",
+          "is_ch1": true,
+          "metrics": {
+            "cjk_chars": 1898,
+            "visible_chars": 2200,
+            "stakes_count": 0,
+            "stakes_per_kilo": 0.0,
+            "cliffhanger": true,
+            "conflict_offset": 856,
+            "preamble_len": 0
+          }
+        },
+        {
+          "file": "ch02_第2章_重生.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 1900,
+            "visible_chars": 2201,
+            "stakes_count": 0,
+            "stakes_per_kilo": 0.0,
+            "cliffhanger": false
+          }
+        },
+        {
+          "file": "ch03_第3章_不想嫁给周明远.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 2050,
+            "visible_chars": 2397,
+            "stakes_count": 0,
+            "stakes_per_kilo": 0.0,
+            "cliffhanger": true
+          }
+        }
+      ]
+    },
+    "小娇媳要随军，禁欲指挥官心慌慌": {
+      "chapters": [
+        {
+          "file": "ch01_第1章_这么抗拒我？.md",
+          "is_ch1": true,
+          "metrics": {
+            "cjk_chars": 1806,
+            "visible_chars": 2050,
+            "stakes_count": 1,
+            "stakes_per_kilo": 0.55,
+            "cliffhanger": true,
+            "conflict_offset": -1,
+            "preamble_len": 0
+          }
+        },
+        {
+          "file": "ch02_第2章_你喝多了！.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 1594,
+            "visible_chars": 1823,
+            "stakes_count": 0,
+            "stakes_per_kilo": 0.0,
+            "cliffhanger": true
+          }
+        },
+        {
+          "file": "ch03_第3章_今晚，能不能不走？.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 1832,
+            "visible_chars": 2137,
+            "stakes_count": 0,
+            "stakes_per_kilo": 0.0,
+            "cliffhanger": true
+          }
+        }
+      ]
+    },
+    "错嫁随军：新婚夜冷面军少沦陷了": {
+      "chapters": [
+        {
+          "file": "ch01_第1章_开局换了未婚夫.md",
+          "is_ch1": true,
+          "metrics": {
+            "cjk_chars": 1875,
+            "visible_chars": 2119,
+            "stakes_count": 0,
+            "stakes_per_kilo": 0.0,
+            "cliffhanger": true,
+            "conflict_offset": -1,
+            "preamble_len": 0
+          }
+        },
+        {
+          "file": "ch02_第2章_认错了对象.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 1888,
+            "visible_chars": 2159,
+            "stakes_count": 0,
+            "stakes_per_kilo": 0.0,
+            "cliffhanger": true
+          }
+        },
+        {
+          "file": "ch03_第3章_这姑娘真娇气.md",
+          "is_ch1": false,
+          "metrics": {
+            "cjk_chars": 1800,
+            "visible_chars": 2104,
+            "stakes_count": 0,
+            "stakes_per_kilo": 0.0,
+            "cliffhanger": true
+          }
+        }
+      ]
+    }
+  }
+}

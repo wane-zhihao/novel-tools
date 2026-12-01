@@ -1,0 +1,174 @@
+{
+  "platform": "qimao",
+  "harness_version": "1.1.0",
+  "updated": "2026-10-26",
+  "calibrated": false,
+  "calibration_status": "descriptive_advisory_only",
+  "calibration_sample": "Qimao descriptive set: 8 signed works × first 3 chapters = 24 chapters, plus 18 genre sample chapters. Two cross-platform comparison chapters came from a work rejected by Zongheng, not Qimao; no Qimao rejected-work comparison is present.",
+  "calibration_report": "harness/校准报告.md",
+  "scope_note": "These are internal text review prompts, not platform signing rules or a signing predictor. Semantic findings require manual review with quoted text. Keep 七猫/奇妙 separate from 番茄 and 纵横.",
+  "critical_finding": "The dataset has Qimao signed-work text and a small cross-platform comparison, but no Qimao rejected-work sample. It cannot test Qimao signing discrimination. All statistics are advisory only.",
+  "gates": [
+    {
+      "id": "G2-a",
+      "name": "段落密度",
+      "metric": "paragraphs_per_1000",
+      "range": [
+        33.1,
+        63.7
+      ],
+      "level": "A",
+      "note": "Small sample descriptive range; advisory only, no platform threshold."
+    },
+    {
+      "id": "G3-a",
+      "name": "句长中位数",
+      "metric": "sent_len_median",
+      "range": [
+        11,
+        27
+      ],
+      "level": "A",
+      "note": "Genre-sensitive small sample range; advisory only."
+    },
+    {
+      "id": "G3-b",
+      "name": "对话占比",
+      "metric": "dialog_ratio",
+      "range": [
+        0.05,
+        0.46
+      ],
+      "level": "A",
+      "note": "Observed range only; no demonstrated quality or signing discrimination."
+    },
+    {
+      "id": "G3-c",
+      "name": "连续短句链",
+      "metric": "c_short_chain_max",
+      "max": 7,
+      "level": "A",
+      "note": "Internal readability prompt; inspect context manually."
+    },
+    {
+      "id": "G6-a",
+      "name": "单章字数下限",
+      "metric": "visible_chars",
+      "min": 1500,
+      "level": "A",
+      "direction": "min_only",
+      "note": "Prompts review for possible truncation only; not a platform minimum and does not block submission readiness."
+    },
+    {
+      "id": "G8",
+      "name": "因果显式度",
+      "metric": "causal_per_1000",
+      "min": 1.0,
+      "level": "A",
+      "note": "Exploratory statistic without a comparable Qimao rejected-work sample. Review actual causal links in context; not a platform standard or predictor.",
+      "source": "clarity_org_probe.py / internal calibration 2026-10-23",
+      "genre_specific": true,
+      "by_genre": {
+        "niandai": 1.0,
+        "shuangwen": 0.4
+      },
+      "max": 9.0
+    },
+    {
+      "id": "G9",
+      "name": "叙述动作词密度",
+      "metric": "narration_action_density",
+      "max": 56,
+      "level": "A",
+      "note": "Exploratory, lexicon-sensitive statistic without a comparable Qimao rejected-work sample. Review exact sentences manually; not a platform standard or predictor.",
+      "source": "clarity_org_probe.py / internal calibration 2026-10-23",
+      "genre_specific": false,
+      "min": 5
+    },
+    {
+      "id": "G11",
+      "name": "心理外化提示",
+      "metric": "question_per_1000",
+      "min": 1.5,
+      "level": "A",
+      "note": "A question-mark count is not a reliable proxy for characterization; advisory only."
+    },
+    {
+      "id": "G9-b",
+      "name": "动作链长",
+      "metric": "action_chain_max",
+      "max": 7,
+      "level": "A",
+      "note": "Prompt only; measurement overlaps Qimao signed samples and two cross-platform chapters from a Zongheng-rejected work, not Qimao rejected samples."
+    }
+  ],
+  "fact_layer": {
+    "runner": "platforms/_core/tools/fact_gate.py",
+    "added": "2026-10-28",
+    "why": "本文件里的 9 道闸门全部测文风指标（段落密度/句长/对话占比/因果词/动作密度/AI句式），结构上测不出事实错误。2026-10-28 因缺此层，门禁 9/9 PASS 后仍连查五轮挖出 17 个硬错。",
+    "contract": "exit 0 = 非阻断（pass/advisory/unverified）；exit 1 = blocked；exit 2 = 配置/用法错误。unverified 与 pass 的 rc 相同——判定必须读 --json 顶层 status，不得只看退出码（2026-10-28 与 novel-workbench 约定）。",
+    "project_config": "works/<书名>/追踪/_fact-assertions.json",
+    "gates": [
+      {
+        "id": "F1",
+        "name": "字数断言",
+        "level": "B",
+        "desc": "「X个字」与实际被指对象长度是否相符"
+      },
+      {
+        "id": "F2",
+        "name": "违禁标点",
+        "level": "B",
+        "desc": "「」『』、破折号"
+      },
+      {
+        "id": "F3",
+        "name": "日期链",
+        "level": "B",
+        "desc": "昨天/昨晚/今天/明天按章内偏移换算，与显式断言比对；断言词消失也阻断"
+      },
+      {
+        "id": "F4",
+        "name": "数值一致",
+        "level": "B",
+        "desc": "同一实体金额/倒计时等跨章一致"
+      },
+      {
+        "id": "F5",
+        "name": "人名连续性",
+        "level": "A",
+        "desc": "角色只出现两章且中间断开"
+      },
+      {
+        "id": "F6",
+        "name": "段落重复",
+        "level": "A",
+        "desc": "同句在章内重复"
+      }
+    ],
+    "selftest": "python platforms/_core/tools/fact_gate.py --selftest  # Prove-It：喂坏样本必须被抓出",
+    "still_not_scriptable": [
+      "相对时间是否「叙事上合理」（工具只保证算术自洽，不保证作者本意）",
+      "人物动机与因果是否成立",
+      "同一事件在不同章的叙述是否等价（需语义比对）"
+    ]
+  },
+  "not_scriptable": [
+    "opening scene effectiveness",
+    "mainline clarity",
+    "character motivation",
+    "causal coherence",
+    "scene transitions",
+    "reader expectation and emotional payoff",
+    "originality and rights status",
+    "authorship from AI detector signals"
+  ],
+  "blocking_gates_remaining": 0,
+  "conclusion": "All listed statistical prompts are advisory. The available samples do not validate Qimao signing prediction or replace current platform rules and human review.",
+  "genre_baselines": "harness/genre-baselines.json",
+  "probe": "clarity_org_probe.py (information organization; exploratory only)",
+  "min_chars_for_density_metrics": 1000,
+  "min_chars_note": "Per-thousand metrics are unreliable below 1000 characters; report insufficient_sample.",
+  "known_limitation": "The corpus is limited and may include sampling, genre and extraction bias. Semantic readability, author intent and platform signing decisions are not mechanically established. 【2026-10-28 补充】本文件的 9 道闸门不含事实层；事实错误（日期/数字/字数断言/人名断线）由 platforms/_core/tools/fact_gate.py 单独把关，两者必须都过。",
+  "blocking_gates_note": "统计层（gates[]）B 级阻断数：0。事实层（fact_layer.gates[]）B 级阻断数：4（F1-F4），经 fact_gate.py 执行，不经 gate_runner。"
+}

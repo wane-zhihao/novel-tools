@@ -1,0 +1,67 @@
+{
+ "snapshot_id": "qimao-真龙出狱-2026-11-27",
+ "platform": "qimao",
+ "title": "真龙出狱",
+ "book_path": "F:\\小说\\works\\真龙出狱",
+ "fingerprint": {
+  "chapters": [
+   {
+    "file": "第001章_订婚宴上逼签认罪书.md",
+    "sha256": "b8c1971d0d23038cb415bd1de05d94280c1a455caf98365b4613c97d7c845675",
+    "chars": 2279
+   },
+   {
+    "file": "第002章_神针起死回生.md",
+    "sha256": "7af9bdc3612172e63eea43e61acf0c1a0a9d294b0929d3e2b4faf93f4507240e",
+    "chars": 2229
+   },
+   {
+    "file": "第003章_至尊黑龙抽贷绝杀.md",
+    "sha256": "e227638a26e288beb2f603497f761a1409a319b6630ddafaebb278054c5c52ba",
+    "chars": 2181
+   },
+   {
+    "file": "第004章_御气成罡徒手碎铁.md",
+    "sha256": "3171de60ab5675bcaff44bce0c8144a028886f5bca432c485658939fb3e61179",
+    "chars": 2209
+   },
+   {
+    "file": "第005章_神令一出四海皆跪.md",
+    "sha256": "750e7477fb02980dd3dfdfd10d40dbce8c60a9d0c61c1318b675b071aa52f874",
+    "chars": 2249
+   },
+   {
+    "file": "第006章_纯阳渡穴两心相印.md",
+    "sha256": "e13c33e8cbb4277642349e7f9c1e177cac50f46e410e1bb9817d2aefd976c103",
+    "chars": 2128
+   },
+   {
+    "file": "第007章_一脚踏碎王族重甲.md",
+    "sha256": "dc82dbe459ace3a404bcaedf00c7d938e66fa9effa267d6ccb29404d43496539",
+    "chars": 2195
+   },
+   {
+    "file": "第008章_天药阁斗医丹成.md",
+    "sha256": "522323694905003e4afe1fa137540cf92575120c926b37f241d55b7540061771",
+    "chars": 2244
+   },
+   {
+    "file": "第009章_拍卖盛宴假卡现形.md",
+    "sha256": "d4cbb4ec47de15a2c079f69980be92afe198c074033a42ff4fdd2fd7e57ecc00",
+    "chars": 2398
+   },
+   {
+    "file": "第010章_神龙破境怒斩强敌.md",
+    "sha256": "b96b0f749efc1cb34b93133e30fbd3c681a7cc5ffd6515933526111bf8ff128b",
+    "chars": 2326
+   }
+  ],
+  "n_chapters": 10,
+  "book_sha256": "ac22b88cce37c6260384e3c8ca8c4d0b3651462d1aa613260352d114302d6ba8",
+  "total_chars": 22438
+ },
+ "tool_output": {
+  "ok": true,
+  "errors": []
+ }
+}

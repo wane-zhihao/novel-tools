@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "created": "2026-11-06",
+  "purpose": "把编辑/官方课程公开说过的评判标准变成可机械计算、可量化审计的条目。三类知识分治：硬规则可阻断（引用即依据）；外部标准先算签约语料符合率（必要性审计，今天就能量化）；自造阈值必须过 discrimination 判别力阶梯才能进目标。",
+  "epistemic_classes": {
+    "hard_format": "编辑原文/平台规则给出的确定性红线，规范依据=引用本身，不需要统计判别力；违反可阻断投稿包。",
+    "external_norm": "编辑/课程给了数字或明确特征的标准。当下可量化的是「签约语料符合率」（必要性）——若签约书大面积不符合，这条就不是必要条件，这本身是发现；拒稿侧符合率仍受 n 限制，未过 SAMPLES_PASSED 前只作带来源的改稿建议，不写成合格线。",
+    "statistical_candidate": "特征有出处、阈值是我们自造的。只报告分布，不给 PASS/FAIL；须过 discrimination 才能进目标。"
+  },
+  "criteria": [
+    {
+      "id": "C1-submission-package",
+      "class": "hard_format",
+      "statement": "内投/直投材料为「开篇 1 万字正文 + 作品大纲」，散投（每章一封、每封几百字）不收",
+      "source": [
+        {
+          "file": "platforms/qimao/corpus/005__第三讲｜投稿签约方式：网站直投VS邮箱投稿-七猫作家交流区.md",
+          "quote": "开篇 1万字 正文。"
+        },
+        {
+          "file": "platforms/qimao/corpus/017__新人必看！什么样的稿子会被一眼拒！！-七猫作家交流区.md",
+          "quote": "一章发一个邮件……每封邮件点进去只有几百字。请整合在一个文档里"
+        }
+      ],
+      "test": "投稿包检查：正文累计 ≥10000 汉字且附大纲文件",
+      "threshold": {
+        "min_total_cjk": 10000,
+        "outline_required": true
+      },
+      "platform": "qimao"
+    },
+    {
+      "id": "C2-title-length",
+      "class": "hard_format",
+      "statement": "（番茄）书名含字符不超过 15 字，只允许指定字符集",
+      "source": [
+        {
+          "file": "platforms/fanqie/corpus/平台宝典__2026-02-11__多书名实验丨「多书名实验」是什么？一站式教学，帮你轻松搞懂！.md",
+          "quote": "含字符在内最多不超过15字"
+        }
+      ],
+      "test": "标题字符数 ≤15 且字符合法（平台级规则，仅番茄）",
+      "threshold": {
+        "max_chars": 15
+      },
+      "platform": "fanqie"
+    },
+    {
+      "id": "C3-paragraph-wall",
+      "class": "statistical_candidate",
+      "statement": "「不分段，所有段落挤在一起」被列为一眼拒硬伤，但编辑未给数字上限",
+      "source": [
+        {
+          "file": "platforms/qimao/corpus/017__新人必看！什么样的稿子会被一眼拒！！-七猫作家交流区.md",
+          "quote": "①不分段，所有段落挤在一起，毫无排版。"
+        }
+      ],
+      "test": "报告最长段落汉字数与 >1000 字段落数；阈值不给（未校准）",
+      "threshold": null,
+      "platform": "qimao"
+    },
+    {
+      "id": "C4-sentence-50",
+      "class": "external_norm",
+      "statement": "（番茄课程）一句话最好不超过 50 个字",
+      "source": [
+        {
+          "file": "platforms/fanqie/corpus/新手专区__2026-05-25__专项练习｜读者为什么划走？网文句式&对白问题全解析.md",
+          "quote": "💡小tips：一句话，最好不超过50个字。"
+        }
+      ],
+      "test": "句长 >50 字的句子占比（句按 。！？… 切，去引号）",
+      "threshold": {
+        "over50_ratio_report_only": true,
+        "note": "编辑用词为「最好」，属倾向建议；先测签约语料分布再谈阈值"
+      },
+      "platform": "fanqie"
+    },
+    {
+      "id": "C5-event-in-first-10k",
+      "class": "external_norm",
+      "statement": "「节奏过慢，前1w字都在交代背景架构，没有任何实质性剧情」是编辑点名的拒稿级问题",
+      "source": [
+        {
+          "file": "platforms/qimao/corpus/017__新人必看！什么样的稿子会被一眼拒！！-七猫作家交流区.md",
+          "quote": "⑤节奏过慢，前1w字都在交代背景架构，没有任何实质性剧情。"
+        }
+      ],
+      "test": "全书按章序扫描，首个冲突/事件句（CONFLICT/ACTION 启发）的汉字偏移；合规 = 偏移 ≤10000",
+      "threshold": {
+        "max_first_event_char": 10000
+      },
+      "platform": "qimao"
+    },
+    {
+      "id": "C6-setup-two-k",
+      "class": "external_norm",
+      "statement": "开篇堆设定「铺垫两三千字」被编辑作为反例点名；直入剧情、先事件后背景",
+      "source": [
+        {
+          "file": "platforms/qimao/corpus/014__【七猫五星作家分享】还不会在七猫写开篇？简单3步让读者眼前一亮！-七猫作家交流区.md",
+          "quote": "铺垫两三千字。……这些设定不要在开头一口气堆砌出来"
+        }
+      ],
+      "test": "第一章首个含动作/冲突句之前的连续非动作叙述汉字数（setup_preamble_chars）；锚点 2000 取编辑举例的下沿",
+      "threshold": {
+        "max_setup_preamble_chars": 2000
+      },
+      "platform": "qimao"
+    },
+    {
+      "id": "C7-opening-conflict",
+      "class": "external_norm",
+      "statement": "第一章就要有亮点：矛盾冲突 + 直入剧情 + 调动情绪（黄金三章已前移到第一章）",
+      "source": [
+        {
+          "file": "platforms/qimao/corpus/014__【七猫五星作家分享】还不会在七猫写开篇？简单3步让读者眼前一亮！-七猫作家交流区.md",
+          "quote": "现在，往往第一章就要快节奏……1. 要有矛盾冲突 2. 直入剧情……3. 调动读者的情绪"
+        }
+      ],
+      "test": "复用 opening_probe：ch1 的 opening_char_to_event ≤500 记为冲突前置；情绪维度引用 emotion_intensity_percent（未验证）",
+      "threshold": {
+        "opening_event_within": 500
+      },
+      "platform": "qimao"
+    },
+    {
+      "id": "C8-many-names-opening",
+      "class": "statistical_candidate",
+      "statement": "「开篇人物多」被列为雷点，但编辑未给数字上限",
+      "source": [
+        {
+          "file": "platforms/qimao/corpus/014__【七猫五星作家分享】还不会在七猫写开篇？简单3步让读者眼前一亮！-七猫作家交流区.md",
+          "quote": "1、开篇人物多……控制开篇人物数量，突出主要角色"
+        }
+      ],
+      "test": "ch1 前 500 字内出现的不同人名候选数（姓+名扫描）；只报分布",
+      "threshold": null,
+      "platform": "qimao"
+    },
+    {
+      "id": "C9-description-presence",
+      "class": "statistical_candidate",
+      "statement": "「全篇都是直白快速的推情节，没有人物描写和心理描写，转折突兀」被列为拒稿原因",
+      "source": [
+        {
+          "file": "platforms/qimao/corpus/017__新人必看！什么样的稿子会被一眼拒！！-七猫作家交流区.md",
+          "quote": "④代入感比较差，描写不足……"
+        }
+      ],
+      "test": "ch1–ch3 心理词（PSY 词表）密度/千字；只报分布（有出处，阈值自造）",
+      "threshold": null,
+      "platform": "qimao"
+    }
+  ],
+  "editor_reason_taxonomy": {
+    "note": "退稿理由归类映射（账本 outcome 的 reason → 对应可测标准簇），用于校准 agent 复核与指标的方向一致性。依据均为编辑公开列文，非本书专属反馈。",
+    "平淡/无看点/无高潮": [
+      "C5-event-in-first-10k",
+      "C6-setup-two-k",
+      "C7-opening-conflict",
+      "emotion_intensity_percent(未验证)"
+    ],
+    "节奏慢": [
+      "C5-event-in-first-10k",
+      "C6-setup-two-k"
+    ],
+    "排版/格式": [
+      "C3-paragraph-wall",
+      "C1-submission-package",
+      "C2-title-length"
+    ],
+    "逻辑/主线混乱": [
+      "（无机械代理；agent 复核项）"
+    ],
+    "题材不适配/红线": [
+      "（非文本测量；W0 核验项）"
+    ]
+  },
+  "honesty_rules": [
+    "external_norm 在签约语料符合率 <80% 时自动降级为 OBSERVATION：编辑口径在这批签约样本上不是必要条件，不得引用为建议线。",
+    "statistical_candidate 与未过 discrimination 的一切条目，输出里禁止出现 PASS/FAIL 字样，只给测量值与分布。",
+    "硬规则（hard_format）的阻断依据是引用原文；引用时效按 source 日期标注，投前仍需后台核验。"
+  ]
+}

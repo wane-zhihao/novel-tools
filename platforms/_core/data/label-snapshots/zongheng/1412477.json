@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1412477",
+ "url": "https://book.zongheng.com/book/1412477.html",
+ "fetched": "2026-11-08",
+ "html_sha256": "6786075f3b6b501c210181f92316b58a8285bc65d0db49f168c79f199663c827",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": false,
+  "status": "已完结",
+  "author": "溪芝",
+  "category": "现代言情",
+  "title": "观音泥"
+ }
+}

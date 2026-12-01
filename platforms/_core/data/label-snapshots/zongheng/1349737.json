@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1349737",
+ "url": "https://book.zongheng.com/book/1349737.html",
+ "fetched": "2026-11-11",
+ "html_sha256": "af066604a0f63ad801ca88400ea23c325902fbece78f2a7a6ccf90d34b3c0d06",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": true,
+  "status": "已完结",
+  "author": "李别浪",
+  "category": "武侠仙侠",
+  "title": "师叔，你的法宝太不正经了"
+ }
+}

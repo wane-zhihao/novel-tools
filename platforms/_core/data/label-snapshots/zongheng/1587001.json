@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1587001",
+ "url": "https://book.zongheng.com/book/1587001.html",
+ "fetched": "2026-11-09",
+ "html_sha256": "76a84284abd8046391faf28e5298a909a1029072c1e95d33dd24dcb96cf5e0fe",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": false,
+  "status": "已完结",
+  "author": "杨清",
+  "category": "武侠仙侠",
+  "title": "古冢传奇"
+ }
+}

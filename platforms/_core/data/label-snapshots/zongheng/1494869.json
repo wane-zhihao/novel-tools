@@ -1,0 +1,19 @@
+{
+ "platform": "zongheng",
+ "book_id": "1494869",
+ "url": "https://book.zongheng.com/book/1494869.html",
+ "fetched": "2026-11-08",
+ "html_sha256": "91f2d551ec4b5fbe9fe7ae292052c65bc3db64252310dd11822df1d61b048fe9",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "platform": "zongheng",
+  "signed_label": true,
+  "signed_evidence_text": "已签约",
+  "status": "连载中",
+  "category": "都市",
+  "author": "王公子",
+  "title": "权势",
+  "latest_chapter": "第880章 林之深恼火了",
+  "cross_check": "AGREE"
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "platform": "zongheng",
+ "extractor_version": "2026-11-08.1",
+ "results": [
+  {
+   "book": "人生读档：2001",
+   "book_id": "1589055",
+   "status": "SIGNED",
+   "cross_check": "AGREE",
+   "sha256": "6e4bad9ac409"
+  },
+  {
+   "book": "刚查出肝癌晚期，系统就让我败光一千亿",
+   "book_id": "1582383",
+   "status": "SIGNED",
+   "cross_check": "AGREE",
+   "sha256": "70067967485c"
+  },
+  {
+   "book": "天黑请点灯",
+   "book_id": "1415876",
+   "status": "SIGNED",
+   "cross_check": "AGREE",
+   "sha256": "4c77ec364d82"
+  },
+  {
+   "book": "女子监狱出妖孽，出狱后，震惊世界",
+   "book_id": "1572205",
+   "status": "SIGNED",
+   "cross_check": "AGREE",
+   "sha256": "a5d6db084e2e"
+  },
+  {
+   "book": "女总裁的小邪医",
+   "book_id": "1579490",
+   "status": "SIGNED",
+   "cross_check": "AGREE",
+   "sha256": "87b2f10b8e97"
+  },
+  {
+   "book": "权势",
+   "book_id": "1494869",
+   "status": "SIGNED",
+   "cross_check": "AGREE",
+   "sha256": "91f2d551ec4b"
+  },
+  {
+   "book": "红妆贵人",
+   "book_id": "1588197",
+   "status": "SIGNED",
+   "cross_check": "AGREE",
+   "sha256": "34d2c521423c"
+  },
+  {
+   "book": "网游：普攻加力量，劲大就是真理！",
+   "book_id": "1557963",
+   "status": "SIGNED",
+   "cross_check": "AGREE",
+   "sha256": "b61d6bf8731c"
+  },
+  {
+   "book": "四次入伍，我被军区拉进黑名单！",
+   "book_id": "1549329",
+   "status": "SIGNED",
+   "cross_check": "AGREE",
+   "sha256": "89ea60b2e54c"
+  },
+  {
+   "book": "大唐第一谋",
+   "book_id": "1585118",
+   "status": "SIGNED",
+   "cross_check": "AGREE",
+   "sha256": "b09016711df1"
+  },
+  {
+   "book": "大明最狂御史，手把手教老朱做仁君！",
+   "book_id": "1586104",
+   "status": "SIGNED",
+   "cross_check": "AGREE",
+   "sha256": "0c4d8ac58dea"
+  },
+  {
+   "book": "万仙来朝",
+   "book_id": "1412188",
+   "status": "SIGNED",
+   "cross_check": "AGREE",
+   "sha256": "992ea3447ec9"
+  },
+  {
+   "book": "凡人修仙：从提纯万物开始",
+   "book_id": "1526944",
+   "status": "SIGNED",
+   "cross_check": "AGREE",
+   "sha256": "d963847f8241"
+  },
+  {
+   "book": "炼神鼎",
+   "book_id": "1343165",
+   "status": "SIGNED",
+   "cross_check": "AGREE",
+   "sha256": "ac5e61e84236"
+  }
+ ]
+}

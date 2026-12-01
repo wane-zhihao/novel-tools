@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1619445",
+ "url": "https://book.zongheng.com/book/1619445.html",
+ "fetched": "2026-11-09",
+ "html_sha256": "6d6f44d294328cb9e0d1ee847213682700b3f7c22f8de5dea31ce3fb78eb8c69",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": true,
+  "status": "已完结",
+  "author": "南千岁",
+  "category": "历史",
+  "title": "本公子只想躺平，虎爹何故造反啊？"
+ }
+}
