@@ -2742,22 +2742,39 @@ def _style_drift(book: Path, cfg: dict, st: dict, files: list[Path]) -> tuple[li
                 drift_mod = importlib_util.module_from_spec(module_spec)
                 module_spec.loader.exec_module(drift_mod)
                 vectors = []
+                texts = {}
                 for p in files:
-                    vec = drift_mod.vec(drift_mod.strip_front(drift_mod.read(str(p))))
+                    raw = drift_mod.strip_front(drift_mod.read(str(p)))
+                    vec = drift_mod.vec(raw)
                     if vec is not None:
                         vectors.append((_chapter_no(p.name) or 0, f"正文/{p.name}", vec))
-                for (prev_chapter, _, prev_vec), (chapter, rel_path, cur_vec) in zip(vectors, vectors[1:]):
+                        texts[f"正文/{p.name}"] = raw
+                for (prev_chapter, prev_rel, prev_vec), (chapter, rel_path, cur_vec) in zip(vectors, vectors[1:]):
                     drift = drift_mod.drift(prev_vec, cur_vec)
                     distance = drift["distance"]
                     if distance > 2.80:
                         top_dims = sorted(drift["per_dim"].items(),
                                           key=lambda kv: abs(kv[1]), reverse=True)[:2]
                         dim_str = "、".join(f"{k}({v:+.2f}σ)" for k, v in top_dims)
-                        items.append({
+                        item = {
                             "chapter": chapter, "file": rel_path, "metric": "style_drift_8dim",
                             "blocking": False, "actual": distance, "previous_chapter": prev_chapter,
                             "message": f"第{prev_chapter}→{chapter}章 8维文风距离跃变 {distance:.2f}（判定阈值 2.80；主因：{dim_str}）",
-                        })
+                        }
+                        # 把「距离 3.12」落回具体段落（2026-12-01）。
+                        # 作者看到标量仍然不知道改哪一句；这里给出代表段 +
+                        # 原文摘录，让人能直接翻到那一行。**只定位，不判定**：
+                        # explain 里的段落是「让该维变化的代表段」，不是
+                        # 「写得不好的段落」，因此不改变 blocking。
+                        try:
+                            located = drift_mod.explain_pair(
+                                texts.get(prev_rel, ""), texts.get(rel_path, ""),
+                                drift["per_dim"])
+                        except Exception:
+                            located = []
+                        if located:
+                            item["advisory_evidence"] = located
+                        items.append(item)
     except Exception as exc:
         # 附加的 8 维漂移探针失败必须**上报**，不能 `pass` 后仍报
         # 「style 扫描完成」。否则 N19 会带着零发现说「风格稳定」，
@@ -3147,6 +3164,118 @@ def _delivered_mainline(book: Path, st: dict, chapters: list[Path]) -> str:
     if vol_main and not vol_main.startswith("（"):
         return f"前 {len(chapters)} 章已兑现开篇推进：{vol_main[:68].rstrip('。，')}（进度至第 {len(chapters)} 章「{last_title}」）。"
     return f"前 {len(chapters)} 章已完成「{first_title}」至「{last_title}」的开篇闭环推进。"
+
+
+def _before_after_section(book: Path, cfg: dict, st: dict,
+                          chapters: list[Path]) -> list[str]:
+    """改稿前后关键指标对照。
+
+    **为什么要有**（2026-12-01）：`apply_text_edits` 已经会整份备份到
+    `_backup_before_edits/<tag>/`，但备份只被用来回滚。作者改完一轮稿，
+    没有任何地方能回答「我这次到底动了什么、指标变了多少」。
+
+    做法：拿最近一次备份里的正文，与当前正文各算一遍同一组指标，并排列出。
+
+    **只报数值，不评价好坏**。没有 signed vs rejected 的校准样本，
+    说「变好了」就是编的；这里只让人看见「变了多少」。
+    """
+    bk_root = book / "_backup_before_edits"
+    if not bk_root.is_dir():
+        return [
+            "",
+            "## 九之二、改稿前后对照",
+            "",
+            "- 没有改稿备份（`_backup_before_edits/` 不存在），本轮无对照可出。",
+        ]
+
+    tags = sorted([p for p in bk_root.iterdir() if p.is_dir()],
+                  key=lambda p: p.name)
+    if not tags:
+        return [
+            "",
+            "## 九之二、改稿前后对照",
+            "",
+            "- 备份目录为空，本轮无对照可出。",
+        ]
+
+    latest = tags[-1]
+    before_files = body_files(latest)
+    if not before_files:
+        return [
+            "",
+            "## 九之二、改稿前后对照",
+            "",
+            f"- 最近备份 `{latest.name}` 里没有可识别的正文，无法对照。",
+        ]
+
+    # 同一套指标，两边各算一遍
+    def measure(files: list[Path]) -> dict:
+        cjk = 0
+        paras = 0
+        short_paras = 0
+        excls = 0
+        dashes = 0
+        for p in files:
+            try:
+                t = p.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                continue
+            cjk += len(_CJK_CHAR_RE.findall(t))
+            for line in t.splitlines():
+                s = line.strip()
+                if not s or s.startswith("#"):
+                    continue
+                if not _CJK_CHAR_RE.search(s):
+                    continue
+                paras += 1
+                if len(_CJK_CHAR_RE.findall(s)) <= 12:
+                    short_paras += 1
+            excls += t.count("！")
+            dashes += t.count("—")
+        return {
+            "chapters": len(files),
+            "cjk": cjk,
+            "paragraphs": paras,
+            "short_para_ratio": round(short_paras / max(paras, 1), 3),
+            "excl_per_1000": round(1000 * excls / max(cjk, 1), 2),
+            "em_dash_per_1000": round(1000 * dashes / max(cjk, 1), 2),
+        }
+
+    now = measure(chapters)
+    then = measure(before_files)
+
+    lines = [
+        "",
+        "## 九之二、改稿前后对照",
+        "",
+        f"- 对照基准：最近一次改稿备份 `_backup_before_edits/{latest.name}/`",
+        "- **只报数值变化，不评价好坏**——没有校准样本，说「变好了」是编的。",
+        "",
+        "| 指标 | 改前 | 改后 | 变化 |",
+        "|---|---|---|---|",
+    ]
+    for key, label in (("chapters", "章数"), ("cjk", "汉字数"),
+                       ("paragraphs", "段落数"),
+                       ("short_para_ratio", "短段占比"),
+                       ("excl_per_1000", "感叹号/千字"),
+                       ("em_dash_per_1000", "破折号/千字")):
+        a, b = then.get(key), now.get(key)
+        if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+            diff = b - a
+            sign = "+" if diff > 0 else ""
+            delta = f"{sign}{round(diff, 3)}" if diff else "0"
+        else:
+            delta = "—"
+        lines.append(f"| {label} | {a} | {b} | {delta} |")
+
+    changed = [k for k in now if isinstance(now[k], (int, float))
+               and isinstance(then.get(k), (int, float))
+               and abs(now[k] - then[k]) > 1e-9]
+    if not changed:
+        lines += ["", "- 与备份相比，上述指标没有变化。"]
+    else:
+        lines += ["", f"- 有变化的指标：{'、'.join(changed)}"]
+    return lines
 
 
 def _run_qimao_check_for_package(book: Path, cfg: dict, st: dict, title: str) -> dict:
@@ -4103,6 +4232,21 @@ def _package(book: Path, st: dict) -> tuple[int, str]:
             lines.append(f"  - [{'BLOCK' if enforced else 'WARN/兼容'} · {b['id']}] {b['name']} —— {b['detail']}")
         for w in (qc_res.get("warns") or [])[:8]:
             lines.append(f"  - [WARN · {w['id']}] {w['name']} —— {w['detail']}")
+
+    # 改稿前后指标对照（2026-12-01 加）。
+    # `apply_text_edits` 会整份备份到 `_backup_before_edits/<tag>/`，此前
+    # 备份只用于回滚，没人拿它回答「这次改稿到底动了什么」。这里给出对照。
+    # **只报数值变化，不评价好坏**——没有校准集，说「变好了」是编的。
+    try:
+        lines += _before_after_section(book, cfg, st, chapters)
+    except Exception as exc:
+        lines += [
+            "",
+            "## 九之二、改稿前后对照",
+            "",
+            f"- 未能生成：{type(exc).__name__}: {exc}",
+            "  （这是工具自身的失败，不代表「没有改过稿」）",
+        ]
 
     lines += [
         "",
