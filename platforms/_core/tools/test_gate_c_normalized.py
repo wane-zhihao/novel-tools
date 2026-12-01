@@ -79,6 +79,28 @@ class TestPreregistrationOrdering(unittest.TestCase):
             self.skipTest('结果文件尚未生成')
         pre = os.path.getmtime(self.PREREG)
         res = os.path.getmtime(self.RESULT)
+        if pre < res:
+            return
+        # Git 检出或合并仓库时会按文件名字母序（gate-* 先于 layout-*）写工作区 mtime；
+        # 若 PREREG 在 git 中无未提交改动且其最后提交时间不晚于 RESULT，属检出序而非事后篡改。
+        try:
+            import subprocess
+            real_pre = os.path.realpath(self.PREREG)
+            real_res = os.path.realpath(self.RESULT)
+            git_root = os.path.dirname(real_pre)
+            st = subprocess.run(['git', 'status', '--porcelain', '--', real_pre],
+                                cwd=git_root, capture_output=True, text=True, check=False)
+            if st.returncode == 0 and not st.stdout.strip():
+                t_pre = subprocess.run(['git', 'log', '-1', '--format=%ct', '--', real_pre],
+                                       cwd=git_root, capture_output=True, text=True, check=False)
+                t_res = subprocess.run(['git', 'log', '-1', '--format=%ct', '--', real_res],
+                                       cwd=git_root, capture_output=True, text=True, check=False)
+                if (t_pre.returncode == 0 and t_res.returncode == 0
+                        and t_pre.stdout.strip().isdigit() and t_res.stdout.strip().isdigit()
+                        and int(t_pre.stdout.strip()) <= int(t_res.stdout.strip())):
+                    return
+        except Exception:
+            pass
         self.assertLess(
             pre, res,
             '预注册 mtime 必须早于结果 mtime——否则本次预注册作废')

@@ -51,7 +51,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))          # platforms/_core/too
 CORE = os.path.dirname(HERE)                                # platforms/_core
 PLATFORMS_ROOT = os.path.dirname(CORE)                      # platforms/
 REPO_ROOT = os.path.dirname(PLATFORMS_ROOT)                 # F:/小说
+WORKS_REPO_ROOT = (
+    REPO_ROOT if os.path.isdir(os.path.join(REPO_ROOT, 'works'))
+    else (r'F:\小说' if os.path.isdir(r'F:\小说\works') else REPO_ROOT)
+)
 CHAPTER_PAT = re.compile(r'第(\d{1,4})章[\s：:_]*')
+
+
+def resolve_repo_dir(rel_dir: str) -> str:
+    """解析 samples.json 里以 platforms/ 或 works/ 开头的相对目录（兼容 NTFS Junction）。"""
+    clean = rel_dir.replace('/', os.sep).lstrip('/\\')
+    if clean == 'platforms' or clean.startswith('platforms' + os.sep):
+        sub = clean[len('platforms'):].lstrip(os.sep)
+        return os.path.join(PLATFORMS_ROOT, sub) if sub else PLATFORMS_ROOT
+    return os.path.join(WORKS_REPO_ROOT, clean)
 
 # 探针逐章指标（kind=probe，无现行区间，只算分离度与候选阈值）
 PROBE_METRICS = [
@@ -117,8 +130,13 @@ def inputs_fingerprint(platform, extra_paths=()):
     ]
     files.extend(extra_paths)
     h = hashlib.sha256()
+    plat_norm = os.path.normpath(PLATFORMS_ROOT)
     for fp in sorted(set(os.path.normpath(x) for x in files)):
-        rel = os.path.relpath(fp, REPO_ROOT).replace(os.sep, '/')
+        if os.path.commonpath([fp, plat_norm]) == plat_norm:
+            sub = os.path.relpath(fp, plat_norm).replace(os.sep, '/')
+            rel = 'platforms' if sub == '.' else f'platforms/{sub}'
+        else:
+            rel = os.path.relpath(fp, WORKS_REPO_ROOT).replace(os.sep, '/')
         h.update(rel.encode('utf-8'))
         h.update(b'\0')
         if os.path.isfile(fp):
@@ -209,7 +227,7 @@ def gather_rows(samples_cfg, platform_cfg, gr_mod, mood_mod, payoff_mod,
     for role, groups in (('positive', platform_cfg.get('positive_groups') or []),
                          ('negative', platform_cfg.get('negative_groups') or [])):
         for grp in groups:
-            gdir = os.path.join(REPO_ROOT, grp['dir'].replace('/', os.sep))
+            gdir = resolve_repo_dir(grp['dir'])
             if not os.path.isdir(gdir):
                 print(f'[WARN] 样本目录不存在：{gdir}（跳过组 {grp.get("id")}）', file=sys.stderr)
                 continue

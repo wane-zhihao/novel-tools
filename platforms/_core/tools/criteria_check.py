@@ -260,7 +260,7 @@ def calibrate(platform, out_path=None):
     crits = crits_for(lib, platform)
     for role, key in (('positive', 'positive_groups'), ('negative', 'negative_groups')):
         for grp in pcfg.get(key) or []:
-            gdir = os.path.join(REPO_ROOT, grp['dir'].replace('/', os.sep))
+            gdir = disc.resolve_repo_dir(grp['dir'])
             if not os.path.isdir(gdir):
                 continue
             subs = sorted(d for d in os.listdir(gdir)

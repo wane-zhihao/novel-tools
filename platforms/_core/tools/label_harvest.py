@@ -45,7 +45,19 @@ except (UnicodeEncodeError, LookupError):
 HERE = os.path.dirname(os.path.abspath(__file__))
 CORE = os.path.dirname(HERE)
 PLATFORMS_ROOT = os.path.dirname(CORE)
-REPO_ROOT = os.path.dirname(PLATFORMS_ROOT)
+_PARENT_ROOT = os.path.dirname(PLATFORMS_ROOT)
+REPO_ROOT = (
+    _PARENT_ROOT if os.path.isdir(os.path.join(_PARENT_ROOT, 'works'))
+    else (r'F:\小说' if os.path.isdir(r'F:\小说\works') else _PARENT_ROOT)
+)
+
+
+def _resolve_repo_dir(rel_dir):
+    clean = rel_dir.replace('/', os.sep).lstrip('/\\')
+    if clean == 'platforms' or clean.startswith('platforms' + os.sep):
+        sub = clean[len('platforms'):].lstrip(os.sep)
+        return os.path.join(PLATFORMS_ROOT, sub) if sub else PLATFORMS_ROOT
+    return os.path.join(REPO_ROOT, clean)
 DATA = os.path.join(CORE, 'data')
 SNAPSHOTS = os.path.join(DATA, 'label-snapshots')
 SAMPLES = os.path.join(DATA, 'samples.json')
@@ -264,7 +276,7 @@ def verify_samples(platform):
     groups = samples['platforms'][platform]['positive_groups']
     results = []
     for grp in groups:
-        gdir = os.path.join(REPO_ROOT, grp['dir'].replace('/', os.sep))
+        gdir = _resolve_repo_dir(grp['dir'])
         for sub in sorted(os.listdir(gdir)):
             bd = os.path.join(gdir, sub)
             if not os.path.isdir(bd):
