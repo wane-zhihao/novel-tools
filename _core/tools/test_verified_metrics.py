@@ -22,6 +22,7 @@ TOOLS = Path(__file__).resolve().parent
 CORE = TOOLS.parent
 PLATFORMS = CORE.parent
 DATA = CORE / 'data'
+WORKS = (PLATFORMS.parent / 'works') if (PLATFORMS.parent / 'works').is_dir() else Path(r'F:\小说\works')
 PY = sys.executable
 ENV = {'PYTHONPATH': str(TOOLS), 'PYTHONUTF8': '1', 'PYTHONIOENCODING': 'utf-8'}
 
@@ -132,7 +133,7 @@ class VerifiedMetricsTests(unittest.TestCase):
     def test_exit_code_is_always_zero(self):
         """测量工具不是闸门：即使读数全部低于门槛，也必须 rc=0。"""
         p = subprocess.run([PY, str(TOOLS / 'verified_metrics.py'),
-                            '--book', str(PLATFORMS.parent / 'works' / '边镇小吏')],
+                            '--book', str(WORKS / '边镇小吏')],
                            capture_output=True, text=True, encoding='utf-8',
                            errors='replace', env={**__import__('os').environ, **ENV})
         self.assertEqual(p.returncode, 0, p.stderr[-800:])
@@ -140,7 +141,7 @@ class VerifiedMetricsTests(unittest.TestCase):
     def test_output_never_claims_signing(self):
         """输出里不得出现「会签约」「保证」这类断言。"""
         p = subprocess.run([PY, str(TOOLS / 'verified_metrics.py'),
-                            '--book', str(PLATFORMS.parent / 'works' / '边镇小吏')],
+                            '--book', str(WORKS / '边镇小吏')],
                            capture_output=True, text=True, encoding='utf-8',
                            errors='replace', env={**__import__('os').environ, **ENV})
         for bad in ('保证签约', '一定会签', '将会签约', '合格线'):

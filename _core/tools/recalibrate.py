@@ -39,6 +39,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CORE = os.path.dirname(HERE)
 PLATFORMS_ROOT = os.path.dirname(CORE)
 REPO = os.path.dirname(PLATFORMS_ROOT)
+WORKS_ROOT = os.path.join(REPO, 'works')
+if not os.path.isdir(WORKS_ROOT) and os.path.isdir(r'F:\小说\works'):
+    WORKS_ROOT = r'F:\小说\works'
+WORKS_BASE = os.path.dirname(WORKS_ROOT)
 DATA = os.path.join(CORE, 'data')
 PY = sys.executable
 PLATFORMS = ('qimao', 'fanqie', 'zongheng')
@@ -64,13 +68,14 @@ def sha(path):
 
 def integrity_snapshot():
     files = {}
-    wroot = os.path.join(REPO, 'works')
-    for dp, dn, fn in os.walk(wroot):
-        dn[:] = [d for d in dn if d not in ('snapshots', 'backups')]
-        for f in fn:
-            if f.endswith(('.md', '.json')):
-                p = os.path.join(dp, f)
-                files[os.path.relpath(p, REPO).replace(os.sep, '/')] = sha(p)
+    wroot = WORKS_ROOT
+    if os.path.isdir(wroot):
+        for dp, dn, fn in os.walk(wroot):
+            dn[:] = [d for d in dn if d not in ('snapshots', 'backups')]
+            for f in fn:
+                if f.endswith(('.md', '.json')):
+                    p = os.path.join(dp, f)
+                    files[os.path.relpath(p, WORKS_BASE).replace(os.sep, '/')] = sha(p)
     for pl in PLATFORMS:
         g = os.path.join(PLATFORMS_ROOT, pl, 'harness', 'gates.json')
         files[os.path.relpath(g, REPO).replace(os.sep, '/')] = sha(g)
