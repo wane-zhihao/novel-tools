@@ -100,13 +100,24 @@ def main() -> int:
         check(f"创作内容受保护：{rel.split('/', 1)[1]}",
               not rc.is_generated(rel), "返回 True（静默改稿会被漏掉）")
 
-    # ③ platforms/ 语义不变
+    # ③ platforms/ 语义不变，且 tools/*.py / templates/*.json / WB:scripts/*.py 均受保护
     check("platforms/ 源文件受保护",
           not rc.is_generated("platforms/_core/tools/recalibrate.py"),
           "被误判为生成物")
     check("platforms/ 分析产物仍是生成物",
           rc.is_generated("platforms/_core/data/density-gate-v2.json"),
           "被误判为源文件")
+    snap_now = rc.integrity_snapshot()
+    for expected_key in (
+        "platforms/_core/tools/style_drift.py",
+        "platforms/_core/tools/rejection_map.py",
+        "platforms/qimao/tools/fetch_positive.py",
+        "platforms/qimao/templates/index.json",
+        "WB:novel-workbench/scripts/inline_runner.py",
+    ):
+        check(f"integrity_snapshot 收录关键源码 {expected_key}",
+              expected_key in snap_now and not rc.is_generated(expected_key),
+              "未纳入快照或被误判为生成物")
 
     # ④ 模拟跑过流水线
     if MANIFEST.is_file():

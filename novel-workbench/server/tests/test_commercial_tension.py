@@ -436,6 +436,7 @@ def test_package_gates_sensory_probe_and_drill_evidence():
         assert drill_file.is_file(), "N19/N13 必须落盘 _pipeline/drill_evidence.json"
         drill_doc = json.loads(drill_file.read_text(encoding="utf-8"))
         assert "opening_probe" in drill_doc and "check_payoff" in drill_doc and "qimao_review_drill" in drill_doc
+        assert "style_drift_max" in drill_doc, "drill_evidence 必须收录 style_drift_max"
 
         # 3. 写入 N19 blocking=True → N21 _package 必须阻断
         (book / "_pipeline" / "endgame_findings.json").write_text(json.dumps({
@@ -447,7 +448,34 @@ def test_package_gates_sensory_probe_and_drill_evidence():
         assert pkg_rc_blk == 1, f"N19 blocking 必须阻断 _package: {pkg_out_blk}"
         assert "NOT_SUBMITTABLE" in pkg_out_blk and "blocking 1" in pkg_out_blk
 
-        # 4. 清空阻断后 → N21 _package 通过并生成开书申报单.md + 合法 .docx OOXML
+        # 4. 清空阻断但保留 style_drift_8dim 定位提示 → N21 _package 必须仍通过且体检报告落盘定位摘录
+        (book / "_pipeline" / "endgame_findings.json").write_text(json.dumps({
+            "book": unique_title,
+            "chapters_scanned": 10,
+            "items": [{
+                "source": "N19",
+                "chapter": 2,
+                "file": "正文/第002章_测试.md",
+                "metric": "style_drift_8dim",
+                "blocking": False,
+                "actual": 3.12,
+                "previous_chapter": 1,
+                "message": "第1→2章 8维文风距离跃变 3.12（判定阈值 2.80；主因：dialog_ratio(+2.10σ)）",
+                "advisory_evidence": [{
+                    "dim": "dialog_ratio",
+                    "direction": "B 高于 A",
+                    "contribution_sigma": 2.1,
+                    "chapter_a": {"para_index": 1, "value": 0.0, "excerpt": "车床冷得像冰。"},
+                    "chapter_b": {"para_index": 3, "value": 0.8, "excerpt": "“把账拿来。”"},
+                }],
+            }],
+        }, ensure_ascii=False), encoding="utf-8")
+        pkg_rc_ok, pkg_out_ok = _package(book, st)
+        assert pkg_rc_ok == 0, f"非阻断 style_drift_8dim 不得阻断 _package: {pkg_out_ok}"
+        rep_text = (book / "投稿包" / "体检报告.md").read_text(encoding="utf-8")
+        assert "车床冷得像冰。" in rep_text and "“把账拿来。”" in rep_text, "体检报告必须渲染 advisory_evidence 原文定位"
+
+        # 清空 items → 应从 drill_evidence.json 读取 style_drift_max 参照，且仍可通过
         (book / "_pipeline" / "endgame_findings.json").write_text(json.dumps({
             "book": unique_title,
             "chapters_scanned": 10,
@@ -455,6 +483,8 @@ def test_package_gates_sensory_probe_and_drill_evidence():
         }, ensure_ascii=False), encoding="utf-8")
         pkg_rc_ok, pkg_out_ok = _package(book, st)
         assert pkg_rc_ok == 0, f"洁净合格书必须通过 _package: {pkg_out_ok}"
+        rep_text2 = (book / "投稿包" / "体检报告.md").read_text(encoding="utf-8")
+        assert "8维章间文风最大漂移（参照，未超 2.80 阈值）" in rep_text2, "体检报告必须渲染 drill_evidence 的 style_drift_max 参照"
         assert (book / "投稿包" / "开书申报单.md").is_file()
         docx_files = list((book / "投稿包").glob("*.docx"))
         assert docx_files, "投稿包必须自动生成 .docx"

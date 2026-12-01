@@ -284,7 +284,8 @@ def detector_fingerprint() -> dict:
     core = _core_tools_dir(cfg)
     import hashlib as _hashlib
     for name in ("commercial_tension_probe.py", "ai_tell_probe.py", "qimao_check.py",
-                 "fact_gate.py", "craft_review.py", "prose_metrics.py"):
+                 "fact_gate.py", "craft_review.py", "prose_metrics.py",
+                 "style_drift.py", "qimao_review_drill.py", "rejection_map.py"):
         p = core / name
         if not p.is_file():
             continue
@@ -2884,6 +2885,41 @@ def _collect_drill_evidence(book: Path, cfg: dict | None = None, st: dict | None
             }
             collected = True
 
+    drift_script = core_tools / "style_drift.py"
+    if drift_script.is_file():
+        try:
+            import importlib.util as importlib_util
+            ms = importlib_util.spec_from_file_location("_wb_drill_style_drift", str(drift_script))
+            if ms and ms.loader:
+                dm = importlib_util.module_from_spec(ms)
+                ms.loader.exec_module(dm)
+                bfiles = body_files(book)
+                vecs, raw_texts = [], {}
+                for p in bfiles:
+                    raw = dm.strip_front(dm.read(str(p)))
+                    v = dm.vec(raw)
+                    if v:
+                        vecs.append((_chapter_no(p.name) or 0, p.name, v))
+                        raw_texts[p.name] = raw
+                if len(vecs) >= 2:
+                    pairs = []
+                    for (ch_a, nm_a, v_a), (ch_b, nm_b, v_b) in zip(vecs, vecs[1:]):
+                        d = dm.drift(v_a, v_b)
+                        pairs.append((d["distance"], ch_a, nm_a, ch_b, nm_b, d["per_dim"]))
+                    mx_dist, ch_a, nm_a, ch_b, nm_b, per_dim = max(pairs, key=lambda t: t[0])
+                    doc["style_drift_max"] = {
+                        "from_chapter": ch_a,
+                        "to_chapter": ch_b,
+                        "from_file": nm_a,
+                        "to_file": nm_b,
+                        "distance": round(float(mx_dist), 3),
+                        "advisory_evidence": dm.explain_pair(
+                            raw_texts.get(nm_a, ""), raw_texts.get(nm_b, ""), per_dim),
+                    }
+                    collected = True
+        except Exception:
+            pass
+
     if collected:
         _write_json(book / "_pipeline" / "drill_evidence.json", doc)
         return doc
@@ -3241,7 +3277,25 @@ def _before_after_section(book: Path, cfg: dict, st: dict,
             "em_dash_per_1000": round(1000 * dashes / max(cjk, 1), 2),
         }
 
-    now = measure(chapters)
+    # 当备份仅包含部分改动章节时（apply_text_edits 按改动范围备份），必须将当前正文裁剪到对应章节，
+    # 否则拿 1 章备份对照 10 章全文会误报章数/字数巨变。
+    before_chs = {_chapter_no(p.name) for p in before_files if _chapter_no(p.name) is not None}
+    before_names = {p.name for p in before_files}
+    if before_chs and len(before_chs) == len(before_files):
+        matched_now = [p for p in chapters if _chapter_no(p.name) in before_chs]
+    else:
+        matched_now = [p for p in chapters if p.name in before_names]
+    compare_now = matched_now if matched_now else chapters
+    is_subset = bool(matched_now) and len(matched_now) < len(chapters)
+    scope_line = (
+        f"- 对比范围：仅对比本次改稿涉及的 {len(compare_now)} 章（全书共 {len(chapters)} 章）"
+        if is_subset else
+        (f"- 对比范围：覆盖全部 {len(compare_now)} 章"
+         if matched_now else
+         f"- 对比范围：备份文件未能按章匹配当前正文，暂以备份 {len(before_files)} 章对照全书 {len(chapters)} 章")
+    )
+
+    now = measure(compare_now)
     then = measure(before_files)
 
     lines = [
@@ -3249,6 +3303,7 @@ def _before_after_section(book: Path, cfg: dict, st: dict,
         "## 九之二、改稿前后对照",
         "",
         f"- 对照基准：最近一次改稿备份 `_backup_before_edits/{latest.name}/`",
+        scope_line,
         "- **只报数值变化，不评价好坏**——没有校准样本，说「变好了」是编的。",
         "",
         "| 指标 | 改前 | 改后 | 变化 |",
@@ -3276,6 +3331,33 @@ def _before_after_section(book: Path, cfg: dict, st: dict,
     else:
         lines += ["", f"- 有变化的指标：{'、'.join(changed)}"]
     return lines
+
+
+def _format_advisory_evidence_lines(ev_list: object, limit: int = 3) -> list[str]:
+    """将 style_drift --explain / drill_evidence 里的定位证据格式化为报告子列表（只定位，不判定）。"""
+    out: list[str] = []
+    if not isinstance(ev_list, list):
+        return out
+    for ev in ev_list[:limit]:
+        if not isinstance(ev, dict):
+            continue
+        dim = ev.get("dim") or "-"
+        direction = ev.get("direction") or ""
+        sig = ev.get("contribution_sigma")
+        sig_txt = f"{sig:+.2f}σ" if isinstance(sig, (int, float)) else ""
+        head = f"{direction} {sig_txt}".strip()
+        if ev.get("note"):
+            out.append(f"  - 定位 `{dim}`（{head}）：{ev['note']}")
+            continue
+        loc_parts: list[str] = []
+        ca = ev.get("chapter_a")
+        cb = ev.get("chapter_b")
+        if isinstance(ca, dict) and ca:
+            loc_parts.append(f"前章第{ca.get('para_index')}段({ca.get('value')}): 「{ca.get('excerpt', '')}」")
+        if isinstance(cb, dict) and cb:
+            loc_parts.append(f"后章第{cb.get('para_index')}段({cb.get('value')}): 「{cb.get('excerpt', '')}」")
+        out.append(f"  - 定位 `{dim}`（{head}）：{' ｜ '.join(loc_parts) if loc_parts else '（无段落摘录）'}")
+    return out
 
 
 def _run_qimao_check_for_package(book: Path, cfg: dict, st: dict, title: str) -> dict:
@@ -4176,9 +4258,23 @@ def _package(book: Path, st: dict) -> tuple[int, str]:
                          f"{m.get('causal_per_1000')} | {ab_txt} |")
     else:
         lines.append("（闸门指标未取到）")
-    if style_advisories:
+    drill_ev = _read_json(book / "_pipeline" / "drill_evidence.json", default={}) or {}
+    sd_max = drill_ev.get("style_drift_max") if isinstance(drill_ev, dict) else None
+    has_drift_8dim = any(x.get("metric") == "style_drift_8dim" for x in style_advisories)
+    show_sd_max = (not has_drift_8dim) and isinstance(sd_max, dict) and sd_max.get("distance") is not None
+    if style_advisories or show_sd_max:
         lines += ["", "**提示项（A 级，不阻断）：**"]
-        lines += [f"- 第{x.get('chapter') or '-'}章：{x.get('message')}" for x in style_advisories]
+        for x in style_advisories:
+            lines.append(f"- 第{x.get('chapter') or '-'}章：{x.get('message')}")
+            if x.get("advisory_evidence"):
+                lines += _format_advisory_evidence_lines(x.get("advisory_evidence"), limit=3)
+        if show_sd_max:
+            lines.append(
+                f"- 8维章间文风最大漂移（参照，未超 2.80 阈值）："
+                f"第{sd_max.get('from_chapter')}→{sd_max.get('to_chapter')}章 "
+                f"距离 {sd_max.get('distance')}（只定位、不判定好坏）"
+            )
+            lines += _format_advisory_evidence_lines(sd_max.get("advisory_evidence"), limit=2)
     lines += [
         "",
         "## 六、结论",
@@ -4234,7 +4330,7 @@ def _package(book: Path, st: dict) -> tuple[int, str]:
             lines.append(f"  - [WARN · {w['id']}] {w['name']} —— {w['detail']}")
 
     # 改稿前后指标对照（2026-12-01 加）。
-    # `apply_text_edits` 会整份备份到 `_backup_before_edits/<tag>/`，此前
+    # `apply_text_edits` 会按改动涉及章节备份到 `_backup_before_edits/<tag>/`，此前
     # 备份只用于回滚，没人拿它回答「这次改稿到底动了什么」。这里给出对照。
     # **只报数值变化，不评价好坏**——没有校准集，说「变好了」是编的。
     try:

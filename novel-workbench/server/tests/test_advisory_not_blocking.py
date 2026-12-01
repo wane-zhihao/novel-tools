@@ -131,6 +131,21 @@ def main() -> int:
     check("drill 仍声明不判定",
           "不判定稿件好坏" in drill_text, "找不到「不判定稿件好坏」")
 
+    # ⑨ _format_advisory_evidence_lines 必须能渲染定位摘录，不留死数据
+    import inline_runner as ir
+    rendered = "\n".join(ir._format_advisory_evidence_lines([
+        {
+            "dim": "dialog_ratio",
+            "direction": "B 高于 A",
+            "contribution_sigma": 2.41,
+            "chapter_a": {"para_index": 2, "value": 0.0, "excerpt": "他沉默着走完长廊。"},
+            "chapter_b": {"para_index": 5, "value": 0.85, "excerpt": "“你说什么？”他问。"},
+        }
+    ]))
+    check("advisory_evidence 格式化保留维度与原文摘录",
+          "`dialog_ratio`" in rendered and "他沉默着走完长廊。" in rendered and "“你说什么？”他问。" in rendered,
+          rendered)
+
     print(f"\n{'全部通过' if not FAILS else '失败: ' + ', '.join(FAILS)}")
     if FAILS:
         print("ADVISORY_NOT_BLOCKING_FAILED")

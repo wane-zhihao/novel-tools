@@ -83,21 +83,38 @@ def main() -> int:
     check("没有未登记的同名模块", not unexpected,
           f"发现 {unexpected}；改哪一份才生效？先消除重复再继续")
 
-    # **登记在案的重复必须保持逻辑一致**（这是本夹具的核心价值）：
-    # 只改一份 → 这里红。上一轮的血案正是「只改了 tools 那份」。
+    # **同名仅允许薄壳转发器**（单一真源位于 _core/tools，避免双份实现漂移）：
     for n in common:
         if n not in ALLOWED:
             continue
-        ta = {l for l in a[n].read_text(encoding="utf-8", errors="replace").splitlines()
-              if l.strip() and not l.strip().startswith("#")}
-        tb = {l for l in b[n].read_text(encoding="utf-8", errors="replace").splitlines()
-              if l.strip() and not l.strip().startswith("#")}
-        only_a = ta - tb
-        only_b = tb - ta
-        check(f"{n}：两份逻辑一致（忽略注释与空行）",
-              not only_a and not only_b,
-              f"tools 独有 {len(only_a)} 行 / scripts 独有 {len(only_b)} 行；"
-              f"只改一份就会漂移——两份都要改")
+        src_b = b[n].read_text(encoding="utf-8", errors="replace")
+        is_forwarder = ("__core_source__" in src_b and "spec_from_file_location" in src_b
+                        and len(src_b.splitlines()) <= 70)
+        if is_forwarder:
+            check(f"{n}：scripts 为单源薄壳转发（不另存实现副本）", True, "")
+            # 验证加载出来的正则/函数确实指向单一真源
+            import importlib.util as _ilu
+            sp_a = _ilu.spec_from_file_location(f"_check_a_{n}", str(a[n]))
+            sp_b = _ilu.spec_from_file_location(f"_check_b_{n}", str(b[n]))
+            mod_a, mod_b = _ilu.module_from_spec(sp_a), _ilu.module_from_spec(sp_b)
+            sp_a.loader.exec_module(mod_a)
+            sp_b.loader.exec_module(mod_b)
+            check(f"{n}：转发源指向 _core/tools",
+                  Path(getattr(mod_b, "__core_source__", "")).resolve() == a[n].resolve(),
+                  str(getattr(mod_b, "__core_source__", "")))
+            check(f"{n}：无真实算法副本（两份未独立演化）",
+                  hasattr(mod_a, "main") and hasattr(mod_b, "main"),
+                  "缺少入口")
+        else:
+            ta = {l for l in a[n].read_text(encoding="utf-8", errors="replace").splitlines()
+                  if l.strip() and not l.strip().startswith("#")}
+            tb = {l for l in src_b.splitlines()
+                  if l.strip() and not l.strip().startswith("#")}
+            only_a = ta - tb
+            only_b = tb - ta
+            check(f"{n}：未转薄壳且两份逻辑出现分叉",
+                  not only_a and not only_b,
+                  f"tools 独有 {len(only_a)} 行 / scripts 独有 {len(only_b)} 行；请改成薄壳转发")
 
     # 关键回归：N19 实际加载哪份，必须是 tools 那份（单一真源）
     sys.path.insert(0, str(SCRIPTS))

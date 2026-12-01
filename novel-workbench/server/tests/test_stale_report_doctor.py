@@ -56,10 +56,14 @@
   python -X utf8 server/tests/test_stale_report_doctor.py
   → 全过打印 STALE_REPORT_DOCTOR_OK 并 exit 0
 """
+import datetime
 import json
 import os
+import re
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from _testkit import make_check
 FAILS, check = make_check()
@@ -118,11 +122,39 @@ def main() -> int:
         check(f"{n}：doctor 返回非 0", rc != 0, f"rc={rc}")
         break   # 只验第一本，避免重复
 
-    # ③ 新鲜书不能误报
+    # ③ 新鲜书不能误报：当外部检测器近期被升级时，WORKS 里的历史书可能全部真实过期，
+    # 因此用「今天刚出过报告的临时副本」验新鲜书不得被误报 stale_report（不改动 WORKS 原书）。
     fresh = [n for n, (ok, s, rc) in results.items() if not s]
-    check(f"有新鲜书未被误报（{len(fresh)} 本：{fresh[:3]}）",
-          bool(fresh) or not any_stale,
-          "所有书都被报过期——可能是阈值过严")
+    if fresh:
+        check(f"有新鲜书未被误报（{len(fresh)} 本：{fresh[:3]}）", True)
+    else:
+        src = WORKS / "冷启动验收书"
+        if not src.is_dir():
+            src = next(d for d in sorted(WORKS.iterdir())
+                       if d.is_dir() and (d / "投稿包" / "体检报告.md").is_file())
+        tmp = Path(tempfile.mkdtemp(prefix="fresh_doc_"))
+        try:
+            tb = tmp / src.name
+            shutil.copytree(src, tb, copy_function=shutil.copy2)
+            rep_p = tb / "投稿包" / "体检报告.md"
+            today_str = datetime.date.today().strftime("%Y-%m-%d")
+            rep_txt = rep_p.read_text(encoding="utf-8", errors="replace")
+            rep_txt = re.sub(r"(生成时间[：:]\s*)\d{4}-\d{2}-\d{2}", rf"\g<1>{today_str}", rep_txt, count=1)
+            rep_p.write_text(rep_txt, encoding="utf-8")
+            rf = subprocess.run([sys.executable, "-X", "utf8", AUT, "doctor",
+                                 "--book", str(tb)],
+                                capture_output=True, text=True, encoding="utf-8",
+                                errors="replace", env=ENV)
+            try:
+                of = json.loads(rf.stdout) if (rf.stdout or "").strip().startswith("{") else {}
+            except ValueError:
+                of = {}
+            stale_f = [i for i in (of.get("issues") or []) if i.get("kind") == "stale_report"]
+            check(f"今日刚出报告的临时副本（{src.name} @ {today_str}）不被误报 stale_report",
+                  not stale_f and rf.returncode == 0,
+                  f"rc={rf.returncode} stale={stale_f} issues={of.get('issues')}")
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
 
     print(f"\n{'全部通过' if not FAILS else '失败: ' + ', '.join(FAILS)}")
     if FAILS:

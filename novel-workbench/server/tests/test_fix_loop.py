@@ -139,6 +139,21 @@ def main() -> int:
         # 备份存在
         bk = book / "_backup_before_edits"
         check("改稿前有备份", bk.is_dir() and any(bk.iterdir()), "无备份")
+
+        # ⑤ 部分章节备份时，_before_after_section 不能拿 1 章备份去对比全书多章
+        f2 = book / "正文" / "第002章_测试二.md"
+        f3 = book / "正文" / "第003章_测试三.md"
+        f2.write_text("韩立走进车间，拍了拍机器外壳。\n", encoding="utf-8")
+        f3.write_text("炉火正旺，铁水缓缓倾入模腔。\n", encoding="utf-8")
+        scripts_dir = Path(__file__).resolve().parents[2] / "scripts"
+        if str(scripts_dir) not in sys.path:
+            sys.path.insert(0, str(scripts_dir))
+        import inline_runner as ir
+        sec_text = "\n".join(ir._before_after_section(book, ir._cfg(), {}, [f, f2, f3]))
+        check("部分备份时 _before_after_section 只对匹配章计数",
+              "| 章数 | 1 | 1 | 0 |" in sec_text, sec_text[:300])
+        check("部分备份时明确注明对比范围",
+              "仅对比本次改稿涉及的 1 章（全书共 3 章）" in sec_text, sec_text[:300])
     finally:
         shutil.rmtree(root, ignore_errors=True)
 

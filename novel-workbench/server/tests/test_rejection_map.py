@@ -111,14 +111,43 @@ def main() -> int:
               "没列出这本书")
     check("--list 印出编辑原话", "编辑原话" in out, out[:200])
 
-    # ⑥ --book 正常，且带 advisory 声明
-    r2 = run("--book", r"F:\小说\works\真龙出狱")
-    check("--book 正常退出", r2.returncode == 0, (r2.stderr or "")[-200:])
-    out2 = r2.stdout or ""
-    check("--book 带「未校准」声明", "未校准" in out2, out2[:300])
-    check("--book 带「不预测签约」声明", "不预测签约" in out2, out2[:300])
-    check("--book 说明边界（不回答改到多少分能签约）",
-          "改到多少分就能签约" in out2 or "负类样本" in out2, out2[-400:])
+    # ⑥ --book 正常，且带 advisory 声明 + 实测观察值 + --json 输出
+    out_tmp = Path(tempfile.mkdtemp(prefix="rm_json_"))
+    try:
+        out_json = out_tmp / "rm.json"
+        r2 = run("--book", r"F:\小说\works\真龙出狱", "--json", str(out_json))
+        check("--book 正常退出", r2.returncode == 0, (r2.stderr or "")[-200:])
+        out2 = r2.stdout or ""
+        check("--book 带「未校准」声明", "未校准" in out2, out2[:300])
+        check("--book 带「不预测签约」声明", "不预测签约" in out2, out2[:300])
+        check("--book 说明边界（不回答改到多少分能签约）",
+              "改到多少分就能签约" in out2 or "负类样本" in out2, out2[-400:])
+        check("--book 输出实测观察值", "实测观察值" in out2 and "[实测]" in out2, out2[-600:])
+        check("--json 写出文件", out_json.is_file(), "未写出 JSON")
+        if out_json.is_file():
+            data = json.loads(out_json.read_text(encoding="utf-8"))
+            obs_list = data.get("observed_checks") or []
+            check("--json 包含 observed_checks（>=10项）", len(obs_list) >= 10, f"实际 {len(obs_list)}")
+            by_id = {row.get("check_id"): row for row in obs_list}
+            sd = by_id.get("style_drift_8dim") or {}
+            ai = by_id.get("ai_slop") or {}
+            check("真龙出狱 style_drift_8dim 实测 collected且max_distance>3.5",
+                  sd.get("status") == "collected" and ((sd.get("observed") or {}).get("max_distance", 0) > 3.5),
+                  f"{sd}")
+            check("真龙出狱 ai_slop 实测 collected且slop>25",
+                  ai.get("status") == "collected" and ((ai.get("observed") or {}).get("slop_adverb_per_10k", 0) > 25),
+                  f"{ai}")
+
+        # 缺失工具回退：不能崩溃，也不能伪装成通过
+        import rejection_map as rm_mod
+        fb = rm_mod.run_checks_for_book(r"F:\小说\works\真龙出狱", [
+            {"check_id": "missing_chk", "tool": "definitely_missing_tool.py"}
+        ])
+        check("缺失工具如实标 unavailable 且不伪装数值",
+              len(fb) == 1 and fb[0].get("status") == "unavailable" and fb[0].get("observed") is None,
+              f"{fb}")
+    finally:
+        shutil.rmtree(out_tmp, ignore_errors=True)
 
     # ⑦ playbook 缺失必须显式失败（退出码 2），不能静默返回空
     tmp = Path(tempfile.mkdtemp(prefix="rm_missing_"))
