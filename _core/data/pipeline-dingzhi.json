@@ -1,0 +1,16 @@
+{
+ "book": "顶职",
+ "stages": [
+  {
+   "stage": "P0-机械缺陷",
+   "passed": false,
+   "characters": 17541,
+   "chapters": 9,
+   "blocks": [
+    "字数 17541 < 20000（七猫直投门槛）"
+   ],
+   "note": "完整机械检查请另跑 qimao_check.py。"
+  }
+ ],
+ "verdict": "BLOCKED_AT_P0"
+}

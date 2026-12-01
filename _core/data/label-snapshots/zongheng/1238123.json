@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1238123",
+ "url": "https://book.zongheng.com/book/1238123.html",
+ "fetched": "2026-11-09",
+ "html_sha256": "18998bf027e171fc919f2c72fbe5d1403f54180979dee58fec54d86f9e74207d",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": true,
+  "status": "已完结",
+  "author": "佛系和尚",
+  "category": "都市",
+  "title": "我和软萌女友的恋爱日常"
+ }
+}

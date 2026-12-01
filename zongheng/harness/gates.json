@@ -1,0 +1,99 @@
+{
+  "platform": "zongheng",
+  "version": "0.2.1",
+  "updated": "2026-10-26",
+  "scope_note": "纵横中文网内部文本检查提示。所有数值均为 advisory，不代表平台门槛或签约预测。",
+  "sample_limit": "本地样本以已签约文本为主，缺少配对拒稿样本；不能据此建立合格边界。",
+  "execution_mode": "metrics_only",
+  "execution_note": "runner 读取 execution_mode：跳过题材区间注入与区间比较，只输出各项实测值（状态标记 METRICS，findings 全部 observed），不会产生 fail。这是有意设计：纵横零反例，任何区间上限都会是拍脑袋。若需要参照区间，请读 harness/style-anchor.json 与 harness/genre-baselines.json 并由人工比对；不要据此声称纵横存在'闸门链'。",
+  "blocking_gates_remaining": 0,
+  "gates": [
+    {
+      "id": "ZH-PARA",
+      "name": "段落密度观察",
+      "metric": "paragraphs_per_1000",
+      "level": "advisory",
+      "note": "只输出实测值供人工比对；参照区间见 style-anchor.json，不在此处判定。"
+    },
+    {
+      "id": "ZH-SENT",
+      "name": "句长观察",
+      "metric": "sent_len_median",
+      "level": "advisory",
+      "note": "题材差异明显；不作为统一句长标准，不在此处判定。"
+    },
+    {
+      "id": "ZH-DIALOG",
+      "name": "对话占比观察",
+      "metric": "dialog_ratio",
+      "level": "advisory",
+      "note": "只作阅读提示，需按场景和叙事视角判断，不在此处判定。"
+    },
+    {
+      "id": "ZH-CAUSAL",
+      "name": "因果词观察",
+      "metric": "causal_per_1000",
+      "level": "advisory",
+      "note": "词频不等于因果清晰度；检查原文关系，不要求机械增加连接词。"
+    },
+    {
+      "id": "ZH-LENGTH",
+      "name": "可见篇幅观察",
+      "metric": "visible_chars",
+      "level": "advisory",
+      "note": "不据章节字数推断平台投稿资格；当前门槛以作品后台为准。"
+    }
+  ],
+  "fact_layer": {
+    "runner": "../_core/tools/fact_gate.py",
+    "added": "2026-11-01",
+    "why": "统计层闸门全部 advisory（且 metrics_only 平台结构上给不出阻断），若无事实层则本平台封板时一道阻断都不跑——2026-11-01 补齐，与七猫同 schema、同契约。",
+    "contract": "exit 0 = 非阻断（pass/advisory/unverified）；exit 1 = blocked；exit 2 = 配置或用法错误。unverified 与 pass 的 rc 相同——判定必须读 --json 顶层 status，不得只看退出码。",
+    "project_config": "works/<书名>/追踪/_fact-assertions.json",
+    "schema_source": "../_core/tools/fact_gate.py 文件头「配置」节（三平台唯一事实源）",
+    "gates": [
+      {
+        "id": "F1",
+        "name": "字数断言",
+        "level": "B",
+        "desc": "「X个字」与实际长度是否相符"
+      },
+      {
+        "id": "F2",
+        "name": "违禁标点",
+        "level": "B",
+        "desc": "台账 forbidden_punct 显式声明才启用"
+      },
+      {
+        "id": "F3",
+        "name": "日期链",
+        "level": "B",
+        "desc": "相对时间按章内偏移换算，与台账断言比对"
+      },
+      {
+        "id": "F4",
+        "name": "数值一致",
+        "level": "B",
+        "desc": "value 声明校验 + countdown 跨章算术"
+      },
+      {
+        "id": "F5",
+        "name": "人名连续性",
+        "level": "A",
+        "desc": "角色只出现两章且中间断开"
+      },
+      {
+        "id": "F6",
+        "name": "段落重复",
+        "level": "A",
+        "desc": "同一章内重复同一句"
+      }
+    ],
+    "selftest": "python platforms/_core/tools/fact_gate.py --selftest",
+    "still_not_scriptable": [
+      "语句本身是否通顺合理（只验证前后自洽，不证明作者意图）",
+      "对话动作归属是否正确",
+      "同一事件在不同章的表述是否等价（只做字面对比）"
+    ]
+  }
+}

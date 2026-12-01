@@ -1,0 +1,42 @@
+{
+ "version": 1,
+ "created": "2026-11-06",
+ "purpose": "qimao_review_drill.py 四个结构信号的区分度实测。用于如实标注哪些信号有区分力、哪些没有。",
+ "critical_boundary": "配对是跨平台的：正例=七猫签约语料 14 本（仅前3章），负例=纵横未签约 22 本。因此即使 AUC 显著，也只能说明**平台/作品状态差异**，不能说明「这个信号能预测七猫签约」。要得到七猫内部的区分力，需要七猫自己的未签约样本——本地没有（榜单 45/45 全签约）。",
+ "method": "per-10k-word density; AUC = P(neg > pos); permutation test 1000 iters, seed 7, unit=book",
+ "results": {
+  "protagonist_acts": {
+   "auc": 0.153,
+   "p": 0.002,
+   "pos_median": 30.4,
+   "neg_median": 12.0,
+   "reading": "签约作品里「主角主动出手」密度更高。方向符合直觉，但跨平台。",
+   "status": "DIRECTIONAL_ONLY"
+  },
+  "opponent_loses": {
+   "auc": 0.318,
+   "p": 0.019,
+   "pos_median": 1.5,
+   "neg_median": 0.0,
+   "reading": "签约作品更常出现「对手可见负面变化」。方向符合第三拍假设，但跨平台。",
+   "status": "DIRECTIONAL_ONLY"
+  },
+  "witness_present": {
+   "auc": 0.373,
+   "p": 0.208,
+   "pos_median": 7.9,
+   "neg_median": 4.5,
+   "reading": "未达显著（p=0.21），不能声称有区分力。",
+   "status": "NOT_SEPARATED"
+  },
+  "pressure": {
+   "auc": 0.381,
+   "p": 0.172,
+   "pos_median": 1.9,
+   "neg_median": 0.0,
+   "reading": "未达显著（p=0.17），不能声称有区分力。",
+   "status": "NOT_SEPARATED"
+  }
+ },
+ "conclusion": "4 个信号中 2 个方向性显著、2 个不显著，全部为跨平台配对，**没有一个可用于七猫投稿判断**。drill 工具因此只作证据抽取，不作判定。"
+}

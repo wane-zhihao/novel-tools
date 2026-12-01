@@ -1,0 +1,1054 @@
+{
+ "date": "2026-11-11",
+ "n_books": 116,
+ "n_signed": 59,
+ "n_unsigned": 57,
+ "prereg_criterion": {
+  "primary": "留一题材的签约书误伤率（越低越好）",
+  "constraint": "留一题材检出力 ≥ 0.2",
+  "tiebreak": "排除定义性误伤后的误伤率",
+  "note": "不看留一书准确率——上一轮教训：按留一书 acc 选参数选出来的是过拟合参数（acc 0.837 但题材误伤 10 本）。"
+ },
+ "loo_genre": {
+  "global_extreme": {
+   "method": "global_extreme",
+   "qlo": 0.05,
+   "qhi": 0.95,
+   "asym": "sym",
+   "signed_judged": 59,
+   "signed_flagged": 11,
+   "signed_flagged_definitional": 4,
+   "fp_rate": 0.1864,
+   "fp_rate_excl_definitional": 0.1186,
+   "unsigned_judged": 57,
+   "unsigned_flagged": 18,
+   "detection": 0.3158,
+   "per_genre": [
+    {
+     "genre": "历史",
+     "n_books": 29,
+     "n_signed": 14,
+     "n_unsigned": 15,
+     "fp": 2,
+     "detected": 3
+    },
+    {
+     "genre": "奇闻异事",
+     "n_books": 2,
+     "n_signed": 0,
+     "n_unsigned": 2,
+     "fp": 0,
+     "detected": 0
+    },
+    {
+     "genre": "武侠仙侠",
+     "n_books": 25,
+     "n_signed": 12,
+     "n_unsigned": 13,
+     "fp": 0,
+     "detected": 3
+    },
+    {
+     "genre": "游戏",
+     "n_books": 1,
+     "n_signed": 0,
+     "n_unsigned": 1,
+     "fp": 0,
+     "detected": 0
+    },
+    {
+     "genre": "玄幻奇幻",
+     "n_books": 21,
+     "n_signed": 12,
+     "n_unsigned": 9,
+     "fp": 0,
+     "detected": 0
+    },
+    {
+     "genre": "科幻",
+     "n_books": 2,
+     "n_signed": 0,
+     "n_unsigned": 2,
+     "fp": 0,
+     "detected": 1
+    },
+    {
+     "genre": "都市",
+     "n_books": 36,
+     "n_signed": 21,
+     "n_unsigned": 15,
+     "fp": 9,
+     "detected": 11
+    }
+   ]
+  },
+  "global_quantile[0.05,0.95]": {
+   "method": "global_quantile",
+   "qlo": 0.05,
+   "qhi": 0.95,
+   "asym": "sym",
+   "signed_judged": 59,
+   "signed_flagged": 16,
+   "signed_flagged_definitional": 6,
+   "fp_rate": 0.2712,
+   "fp_rate_excl_definitional": 0.1695,
+   "unsigned_judged": 57,
+   "unsigned_flagged": 34,
+   "detection": 0.5965,
+   "per_genre": [
+    {
+     "genre": "历史",
+     "n_books": 29,
+     "n_signed": 14,
+     "n_unsigned": 15,
+     "fp": 6,
+     "detected": 9
+    },
+    {
+     "genre": "奇闻异事",
+     "n_books": 2,
+     "n_signed": 0,
+     "n_unsigned": 2,
+     "fp": 0,
+     "detected": 2
+    },
+    {
+     "genre": "武侠仙侠",
+     "n_books": 25,
+     "n_signed": 12,
+     "n_unsigned": 13,
+     "fp": 0,
+     "detected": 5
+    },
+    {
+     "genre": "游戏",
+     "n_books": 1,
+     "n_signed": 0,
+     "n_unsigned": 1,
+     "fp": 0,
+     "detected": 0
+    },
+    {
+     "genre": "玄幻奇幻",
+     "n_books": 21,
+     "n_signed": 12,
+     "n_unsigned": 9,
+     "fp": 1,
+     "detected": 6
+    },
+    {
+     "genre": "科幻",
+     "n_books": 2,
+     "n_signed": 0,
+     "n_unsigned": 2,
+     "fp": 0,
+     "detected": 1
+    },
+    {
+     "genre": "都市",
+     "n_books": 36,
+     "n_signed": 21,
+     "n_unsigned": 15,
+     "fp": 9,
+     "detected": 11
+    }
+   ]
+  },
+  "global_quantile[0.0,1.0]": {
+   "method": "global_quantile",
+   "qlo": 0.0,
+   "qhi": 1.0,
+   "asym": "sym",
+   "signed_judged": 59,
+   "signed_flagged": 11,
+   "signed_flagged_definitional": 4,
+   "fp_rate": 0.1864,
+   "fp_rate_excl_definitional": 0.1186,
+   "unsigned_judged": 57,
+   "unsigned_flagged": 18,
+   "detection": 0.3158,
+   "per_genre": [
+    {
+     "genre": "历史",
+     "n_books": 29,
+     "n_signed": 14,
+     "n_unsigned": 15,
+     "fp": 2,
+     "detected": 3
+    },
+    {
+     "genre": "奇闻异事",
+     "n_books": 2,
+     "n_signed": 0,
+     "n_unsigned": 2,
+     "fp": 0,
+     "detected": 0
+    },
+    {
+     "genre": "武侠仙侠",
+     "n_books": 25,
+     "n_signed": 12,
+     "n_unsigned": 13,
+     "fp": 0,
+     "detected": 3
+    },
+    {
+     "genre": "游戏",
+     "n_books": 1,
+     "n_signed": 0,
+     "n_unsigned": 1,
+     "fp": 0,
+     "detected": 0
+    },
+    {
+     "genre": "玄幻奇幻",
+     "n_books": 21,
+     "n_signed": 12,
+     "n_unsigned": 9,
+     "fp": 0,
+     "detected": 0
+    },
+    {
+     "genre": "科幻",
+     "n_books": 2,
+     "n_signed": 0,
+     "n_unsigned": 2,
+     "fp": 0,
+     "detected": 1
+    },
+    {
+     "genre": "都市",
+     "n_books": 36,
+     "n_signed": 21,
+     "n_unsigned": 15,
+     "fp": 9,
+     "detected": 11
+    }
+   ]
+  },
+  "global_quantile[0.1,0.9]": {
+   "method": "global_quantile",
+   "qlo": 0.1,
+   "qhi": 0.9,
+   "asym": "sym",
+   "signed_judged": 59,
+   "signed_flagged": 24,
+   "signed_flagged_definitional": 11,
+   "fp_rate": 0.4068,
+   "fp_rate_excl_definitional": 0.2203,
+   "unsigned_judged": 57,
+   "unsigned_flagged": 40,
+   "detection": 0.7018,
+   "per_genre": [
+    {
+     "genre": "历史",
+     "n_books": 29,
+     "n_signed": 14,
+     "n_unsigned": 15,
+     "fp": 7,
+     "detected": 10
+    },
+    {
+     "genre": "奇闻异事",
+     "n_books": 2,
+     "n_signed": 0,
+     "n_unsigned": 2,
+     "fp": 0,
+     "detected": 2
+    },
+    {
+     "genre": "武侠仙侠",
+     "n_books": 25,
+     "n_signed": 12,
+     "n_unsigned": 13,
+     "fp": 6,
+     "detected": 9
+    },
+    {
+     "genre": "游戏",
+     "n_books": 1,
+     "n_signed": 0,
+     "n_unsigned": 1,
+     "fp": 0,
+     "detected": 0
+    },
+    {
+     "genre": "玄幻奇幻",
+     "n_books": 21,
+     "n_signed": 12,
+     "n_unsigned": 9,
+     "fp": 1,
+     "detected": 7
+    },
+    {
+     "genre": "科幻",
+     "n_books": 2,
+     "n_signed": 0,
+     "n_unsigned": 2,
+     "fp": 0,
+     "detected": 1
+    },
+    {
+     "genre": "都市",
+     "n_books": 36,
+     "n_signed": 21,
+     "n_unsigned": 15,
+     "fp": 10,
+     "detected": 11
+    }
+   ]
+  },
+  "global_quantile[0.15,0.85]": {
+   "method": "global_quantile",
+   "qlo": 0.15,
+   "qhi": 0.85,
+   "asym": "sym",
+   "signed_judged": 59,
+   "signed_flagged": 30,
+   "signed_flagged_definitional": 13,
+   "fp_rate": 0.5085,
+   "fp_rate_excl_definitional": 0.2881,
+   "unsigned_judged": 57,
+   "unsigned_flagged": 47,
+   "detection": 0.8246,
+   "per_genre": [
+    {
+     "genre": "历史",
+     "n_books": 29,
+     "n_signed": 14,
+     "n_unsigned": 15,
+     "fp": 8,
+     "detected": 12
+    },
+    {
+     "genre": "奇闻异事",
+     "n_books": 2,
+     "n_signed": 0,
+     "n_unsigned": 2,
+     "fp": 0,
+     "detected": 2
+    },
+    {
+     "genre": "武侠仙侠",
+     "n_books": 25,
+     "n_signed": 12,
+     "n_unsigned": 13,
+     "fp": 10,
+     "detected": 10
+    },
+    {
+     "genre": "游戏",
+     "n_books": 1,
+     "n_signed": 0,
+     "n_unsigned": 1,
+     "fp": 0,
+     "detected": 0
+    },
+    {
+     "genre": "玄幻奇幻",
+     "n_books": 21,
+     "n_signed": 12,
+     "n_unsigned": 9,
+     "fp": 2,
+     "detected": 9
+    },
+    {
+     "genre": "科幻",
+     "n_books": 2,
+     "n_signed": 0,
+     "n_unsigned": 2,
+     "fp": 0,
+     "detected": 2
+    },
+    {
+     "genre": "都市",
+     "n_books": 36,
+     "n_signed": 21,
+     "n_unsigned": 15,
+     "fp": 10,
+     "detected": 12
+    }
+   ]
+  },
+  "global_extreme+asym_emo": {
+   "method": "global_extreme",
+   "qlo": 0.05,
+   "qhi": 0.95,
+   "asym": "asym_emo",
+   "signed_judged": 59,
+   "signed_flagged": 5,
+   "signed_flagged_definitional": 3,
+   "fp_rate": 0.0847,
+   "fp_rate_excl_definitional": 0.0339,
+   "unsigned_judged": 57,
+   "unsigned_flagged": 18,
+   "detection": 0.3158,
+   "per_genre": [
+    {
+     "genre": "历史",
+     "n_books": 29,
+     "n_signed": 14,
+     "n_unsigned": 15,
+     "fp": 2,
+     "detected": 3
+    },
+    {
+     "genre": "奇闻异事",
+     "n_books": 2,
+     "n_signed": 0,
+     "n_unsigned": 2,
+     "fp": 0,
+     "detected": 0
+    },
+    {
+     "genre": "武侠仙侠",
+     "n_books": 25,
+     "n_signed": 12,
+     "n_unsigned": 13,
+     "fp": 0,
+     "detected": 3
+    },
+    {
+     "genre": "游戏",
+     "n_books": 1,
+     "n_signed": 0,
+     "n_unsigned": 1,
+     "fp": 0,
+     "detected": 0
+    },
+    {
+     "genre": "玄幻奇幻",
+     "n_books": 21,
+     "n_signed": 12,
+     "n_unsigned": 9,
+     "fp": 0,
+     "detected": 0
+    },
+    {
+     "genre": "科幻",
+     "n_books": 2,
+     "n_signed": 0,
+     "n_unsigned": 2,
+     "fp": 0,
+     "detected": 1
+    },
+    {
+     "genre": "都市",
+     "n_books": 36,
+     "n_signed": 21,
+     "n_unsigned": 15,
+     "fp": 3,
+     "detected": 11
+    }
+   ]
+  },
+  "global_quantile[0.05,0.95]+asym_emo": {
+   "method": "global_quantile",
+   "qlo": 0.05,
+   "qhi": 0.95,
+   "asym": "asym_emo",
+   "signed_judged": 59,
+   "signed_flagged": 10,
+   "signed_flagged_definitional": 5,
+   "fp_rate": 0.1695,
+   "fp_rate_excl_definitional": 0.0847,
+   "unsigned_judged": 57,
+   "unsigned_flagged": 34,
+   "detection": 0.5965,
+   "per_genre": [
+    {
+     "genre": "历史",
+     "n_books": 29,
+     "n_signed": 14,
+     "n_unsigned": 15,
+     "fp": 6,
+     "detected": 9
+    },
+    {
+     "genre": "奇闻异事",
+     "n_books": 2,
+     "n_signed": 0,
+     "n_unsigned": 2,
+     "fp": 0,
+     "detected": 2
+    },
+    {
+     "genre": "武侠仙侠",
+     "n_books": 25,
+     "n_signed": 12,
+     "n_unsigned": 13,
+     "fp": 0,
+     "detected": 5
+    },
+    {
+     "genre": "游戏",
+     "n_books": 1,
+     "n_signed": 0,
+     "n_unsigned": 1,
+     "fp": 0,
+     "detected": 0
+    },
+    {
+     "genre": "玄幻奇幻",
+     "n_books": 21,
+     "n_signed": 12,
+     "n_unsigned": 9,
+     "fp": 1,
+     "detected": 6
+    },
+    {
+     "genre": "科幻",
+     "n_books": 2,
+     "n_signed": 0,
+     "n_unsigned": 2,
+     "fp": 0,
+     "detected": 1
+    },
+    {
+     "genre": "都市",
+     "n_books": 36,
+     "n_signed": 21,
+     "n_unsigned": 15,
+     "fp": 3,
+     "detected": 11
+    }
+   ]
+  },
+  "global_quantile[0.1,0.9]+asym_emo": {
+   "method": "global_quantile",
+   "qlo": 0.1,
+   "qhi": 0.9,
+   "asym": "asym_emo",
+   "signed_judged": 59,
+   "signed_flagged": 18,
+   "signed_flagged_definitional": 10,
+   "fp_rate": 0.3051,
+   "fp_rate_excl_definitional": 0.1356,
+   "unsigned_judged": 57,
+   "unsigned_flagged": 40,
+   "detection": 0.7018,
+   "per_genre": [
+    {
+     "genre": "历史",
+     "n_books": 29,
+     "n_signed": 14,
+     "n_unsigned": 15,
+     "fp": 7,
+     "detected": 10
+    },
+    {
+     "genre": "奇闻异事",
+     "n_books": 2,
+     "n_signed": 0,
+     "n_unsigned": 2,
+     "fp": 0,
+     "detected": 2
+    },
+    {
+     "genre": "武侠仙侠",
+     "n_books": 25,
+     "n_signed": 12,
+     "n_unsigned": 13,
+     "fp": 6,
+     "detected": 9
+    },
+    {
+     "genre": "游戏",
+     "n_books": 1,
+     "n_signed": 0,
+     "n_unsigned": 1,
+     "fp": 0,
+     "detected": 0
+    },
+    {
+     "genre": "玄幻奇幻",
+     "n_books": 21,
+     "n_signed": 12,
+     "n_unsigned": 9,
+     "fp": 1,
+     "detected": 7
+    },
+    {
+     "genre": "科幻",
+     "n_books": 2,
+     "n_signed": 0,
+     "n_unsigned": 2,
+     "fp": 0,
+     "detected": 1
+    },
+    {
+     "genre": "都市",
+     "n_books": 36,
+     "n_signed": 21,
+     "n_unsigned": 15,
+     "fp": 4,
+     "detected": 11
+    }
+   ]
+  },
+  "global_extreme+asym_both": {
+   "method": "global_extreme",
+   "qlo": 0.05,
+   "qhi": 0.95,
+   "asym": "asym_both",
+   "signed_judged": 59,
+   "signed_flagged": 3,
+   "signed_flagged_definitional": 2,
+   "fp_rate": 0.0508,
+   "fp_rate_excl_definitional": 0.0169,
+   "unsigned_judged": 57,
+   "unsigned_flagged": 10,
+   "detection": 0.1754,
+   "per_genre": [
+    {
+     "genre": "历史",
+     "n_books": 29,
+     "n_signed": 14,
+     "n_unsigned": 15,
+     "fp": 2,
+     "detected": 1
+    },
+    {
+     "genre": "奇闻异事",
+     "n_books": 2,
+     "n_signed": 0,
+     "n_unsigned": 2,
+     "fp": 0,
+     "detected": 0
+    },
+    {
+     "genre": "武侠仙侠",
+     "n_books": 25,
+     "n_signed": 12,
+     "n_unsigned": 13,
+     "fp": 0,
+     "detected": 2
+    },
+    {
+     "genre": "游戏",
+     "n_books": 1,
+     "n_signed": 0,
+     "n_unsigned": 1,
+     "fp": 0,
+     "detected": 0
+    },
+    {
+     "genre": "玄幻奇幻",
+     "n_books": 21,
+     "n_signed": 12,
+     "n_unsigned": 9,
+     "fp": 0,
+     "detected": 0
+    },
+    {
+     "genre": "科幻",
+     "n_books": 2,
+     "n_signed": 0,
+     "n_unsigned": 2,
+     "fp": 0,
+     "detected": 0
+    },
+    {
+     "genre": "都市",
+     "n_books": 36,
+     "n_signed": 21,
+     "n_unsigned": 15,
+     "fp": 1,
+     "detected": 7
+    }
+   ]
+  },
+  "global_quantile[0.05,0.95]+asym_both": {
+   "method": "global_quantile",
+   "qlo": 0.05,
+   "qhi": 0.95,
+   "asym": "asym_both",
+   "signed_judged": 59,
+   "signed_flagged": 8,
+   "signed_flagged_definitional": 4,
+   "fp_rate": 0.1356,
+   "fp_rate_excl_definitional": 0.0678,
+   "unsigned_judged": 57,
+   "unsigned_flagged": 25,
+   "detection": 0.4386,
+   "per_genre": [
+    {
+     "genre": "历史",
+     "n_books": 29,
+     "n_signed": 14,
+     "n_unsigned": 15,
+     "fp": 6,
+     "detected": 6
+    },
+    {
+     "genre": "奇闻异事",
+     "n_books": 2,
+     "n_signed": 0,
+     "n_unsigned": 2,
+     "fp": 0,
+     "detected": 2
+    },
+    {
+     "genre": "武侠仙侠",
+     "n_books": 25,
+     "n_signed": 12,
+     "n_unsigned": 13,
+     "fp": 0,
+     "detected": 4
+    },
+    {
+     "genre": "游戏",
+     "n_books": 1,
+     "n_signed": 0,
+     "n_unsigned": 1,
+     "fp": 0,
+     "detected": 0
+    },
+    {
+     "genre": "玄幻奇幻",
+     "n_books": 21,
+     "n_signed": 12,
+     "n_unsigned": 9,
+     "fp": 1,
+     "detected": 6
+    },
+    {
+     "genre": "科幻",
+     "n_books": 2,
+     "n_signed": 0,
+     "n_unsigned": 2,
+     "fp": 0,
+     "detected": 0
+    },
+    {
+     "genre": "都市",
+     "n_books": 36,
+     "n_signed": 21,
+     "n_unsigned": 15,
+     "fp": 1,
+     "detected": 7
+    }
+   ]
+  },
+  "global_quantile[0.1,0.9]+asym_both": {
+   "method": "global_quantile",
+   "qlo": 0.1,
+   "qhi": 0.9,
+   "asym": "asym_both",
+   "signed_judged": 59,
+   "signed_flagged": 13,
+   "signed_flagged_definitional": 6,
+   "fp_rate": 0.2203,
+   "fp_rate_excl_definitional": 0.1186,
+   "unsigned_judged": 57,
+   "unsigned_flagged": 28,
+   "detection": 0.4912,
+   "per_genre": [
+    {
+     "genre": "历史",
+     "n_books": 29,
+     "n_signed": 14,
+     "n_unsigned": 15,
+     "fp": 6,
+     "detected": 6
+    },
+    {
+     "genre": "奇闻异事",
+     "n_books": 2,
+     "n_signed": 0,
+     "n_unsigned": 2,
+     "fp": 0,
+     "detected": 2
+    },
+    {
+     "genre": "武侠仙侠",
+     "n_books": 25,
+     "n_signed": 12,
+     "n_unsigned": 13,
+     "fp": 4,
+     "detected": 6
+    },
+    {
+     "genre": "游戏",
+     "n_books": 1,
+     "n_signed": 0,
+     "n_unsigned": 1,
+     "fp": 0,
+     "detected": 0
+    },
+    {
+     "genre": "玄幻奇幻",
+     "n_books": 21,
+     "n_signed": 12,
+     "n_unsigned": 9,
+     "fp": 1,
+     "detected": 7
+    },
+    {
+     "genre": "科幻",
+     "n_books": 2,
+     "n_signed": 0,
+     "n_unsigned": 2,
+     "fp": 0,
+     "detected": 0
+    },
+    {
+     "genre": "都市",
+     "n_books": 36,
+     "n_signed": 21,
+     "n_unsigned": 15,
+     "fp": 2,
+     "detected": 7
+    }
+   ]
+  },
+  "global_extreme_trimL+asym_emo": {
+   "method": "global_extreme_trimL",
+   "qlo": 0.05,
+   "qhi": 0.95,
+   "asym": "asym_emo",
+   "signed_judged": 59,
+   "signed_flagged": 6,
+   "signed_flagged_definitional": 4,
+   "fp_rate": 0.1017,
+   "fp_rate_excl_definitional": 0.0339,
+   "unsigned_judged": 57,
+   "unsigned_flagged": 28,
+   "detection": 0.4912,
+   "per_genre": [
+    {
+     "genre": "历史",
+     "n_books": 29,
+     "n_signed": 14,
+     "n_unsigned": 15,
+     "fp": 3,
+     "detected": 7
+    },
+    {
+     "genre": "奇闻异事",
+     "n_books": 2,
+     "n_signed": 0,
+     "n_unsigned": 2,
+     "fp": 0,
+     "detected": 1
+    },
+    {
+     "genre": "武侠仙侠",
+     "n_books": 25,
+     "n_signed": 12,
+     "n_unsigned": 13,
+     "fp": 0,
+     "detected": 5
+    },
+    {
+     "genre": "游戏",
+     "n_books": 1,
+     "n_signed": 0,
+     "n_unsigned": 1,
+     "fp": 0,
+     "detected": 0
+    },
+    {
+     "genre": "玄幻奇幻",
+     "n_books": 21,
+     "n_signed": 12,
+     "n_unsigned": 9,
+     "fp": 0,
+     "detected": 3
+    },
+    {
+     "genre": "科幻",
+     "n_books": 2,
+     "n_signed": 0,
+     "n_unsigned": 2,
+     "fp": 0,
+     "detected": 1
+    },
+    {
+     "genre": "都市",
+     "n_books": 36,
+     "n_signed": 21,
+     "n_unsigned": 15,
+     "fp": 3,
+     "detected": 11
+    }
+   ]
+  },
+  "global_quantile_trimL+asym_emo": {
+   "method": "global_quantile_trimL",
+   "qlo": 0.05,
+   "qhi": 0.95,
+   "asym": "asym_emo",
+   "signed_judged": 59,
+   "signed_flagged": 14,
+   "signed_flagged_definitional": 6,
+   "fp_rate": 0.2373,
+   "fp_rate_excl_definitional": 0.1356,
+   "unsigned_judged": 57,
+   "unsigned_flagged": 36,
+   "detection": 0.6316,
+   "per_genre": [
+    {
+     "genre": "历史",
+     "n_books": 29,
+     "n_signed": 14,
+     "n_unsigned": 15,
+     "fp": 6,
+     "detected": 9
+    },
+    {
+     "genre": "奇闻异事",
+     "n_books": 2,
+     "n_signed": 0,
+     "n_unsigned": 2,
+     "fp": 0,
+     "detected": 2
+    },
+    {
+     "genre": "武侠仙侠",
+     "n_books": 25,
+     "n_signed": 12,
+     "n_unsigned": 13,
+     "fp": 4,
+     "detected": 6
+    },
+    {
+     "genre": "游戏",
+     "n_books": 1,
+     "n_signed": 0,
+     "n_unsigned": 1,
+     "fp": 0,
+     "detected": 0
+    },
+    {
+     "genre": "玄幻奇幻",
+     "n_books": 21,
+     "n_signed": 12,
+     "n_unsigned": 9,
+     "fp": 1,
+     "detected": 7
+    },
+    {
+     "genre": "科幻",
+     "n_books": 2,
+     "n_signed": 0,
+     "n_unsigned": 2,
+     "fp": 0,
+     "detected": 1
+    },
+    {
+     "genre": "都市",
+     "n_books": 36,
+     "n_signed": 21,
+     "n_unsigned": 15,
+     "fp": 3,
+     "detected": 11
+    }
+   ]
+  }
+ },
+ "genre_paired": {
+  "genre_extreme": {
+   "method": "genre_extreme",
+   "qlo": 0.05,
+   "qhi": 0.95,
+   "n_skipped": 5,
+   "signed_judged": 59,
+   "signed_flagged": 15,
+   "fp_rate": 0.2542,
+   "unsigned_judged": 52,
+   "unsigned_flagged": 30,
+   "detection": 0.5769
+  },
+  "genre_quantile": {
+   "method": "genre_quantile",
+   "qlo": 0.05,
+   "qhi": 0.95,
+   "n_skipped": 5,
+   "signed_judged": 59,
+   "signed_flagged": 15,
+   "fp_rate": 0.2542,
+   "unsigned_judged": 52,
+   "unsigned_flagged": 31,
+   "detection": 0.5962
+  }
+ },
+ "chosen_by_prereg": "global_extreme+asym_emo",
+ "nested_selection": {
+  "per_held_out": [
+   {
+    "genre": "历史",
+    "picked": "global_extreme+asym_emo",
+    "held_fp_rate": 0.1429,
+    "held_detection": 0.2,
+    "held_n_signed": 14,
+    "held_n_unsigned": 15
+   },
+   {
+    "genre": "奇闻异事",
+    "picked": "global_extreme+asym_emo",
+    "held_fp_rate": null,
+    "held_detection": 0.0,
+    "held_n_signed": 0,
+    "held_n_unsigned": 2
+   },
+   {
+    "genre": "武侠仙侠",
+    "picked": "global_extreme+asym_emo",
+    "held_fp_rate": 0.0,
+    "held_detection": 0.2308,
+    "held_n_signed": 12,
+    "held_n_unsigned": 13
+   },
+   {
+    "genre": "游戏",
+    "picked": "global_extreme+asym_emo",
+    "held_fp_rate": null,
+    "held_detection": 0.0,
+    "held_n_signed": 0,
+    "held_n_unsigned": 1
+   },
+   {
+    "genre": "玄幻奇幻",
+    "picked": "global_extreme+asym_emo",
+    "held_fp_rate": 0.0,
+    "held_detection": 0.0,
+    "held_n_signed": 12,
+    "held_n_unsigned": 9
+   },
+   {
+    "genre": "科幻",
+    "picked": "global_extreme+asym_emo",
+    "held_fp_rate": null,
+    "held_detection": 0.5,
+    "held_n_signed": 0,
+    "held_n_unsigned": 2
+   },
+   {
+    "genre": "都市",
+    "picked": "global_extreme+asym_emo",
+    "held_fp_rate": 0.1429,
+    "held_detection": 0.7333,
+    "held_n_signed": 21,
+    "held_n_unsigned": 15
+   }
+  ],
+  "picked_rules": [
+   "global_extreme+asym_emo",
+   "global_extreme+asym_emo",
+   "global_extreme+asym_emo",
+   "global_extreme+asym_emo",
+   "global_extreme+asym_emo",
+   "global_extreme+asym_emo",
+   "global_extreme+asym_emo"
+  ],
+  "n_distinct_rules": 1,
+  "picked_rule_counts": {
+   "global_extreme+asym_emo": 7
+  },
+  "held_out_fp_rate": 0.0847,
+  "held_out_detection": 0.3158,
+  "note": "留一题材选规则：每次用其余题材选规则，再看留出题材上的成绩。n_distinct_rules=1 表示选规则这件事稳定；held_out_fp_rate 与全体选出规则的 fp_rate 接近 = 没过拟合。"
+ },
+ "note": "loo_genre = 留一题材（题材未知）；genre_paired = 题材配对（题材已知、书未知）。两者回答不同问题，不能互比。fp_rate_excl_definitional 排除「留一必然踢掉极值书」这类定义性误伤，只留闸门真的认错的部分。**nested_selection 是关键**：选规则本身也要被验证——留一个题材出去，用其余题材选规则，再看选出的规则在留出题材上表现如何。"
+}

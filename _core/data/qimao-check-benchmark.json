@@ -1,0 +1,40 @@
+{
+ "tool": "qimao_check_benchmark.py",
+ "version": 2,
+ "scope_note": "本基准只验证检查器对**机械可判缺陷**的检出能力与对已签约语料的误杀率，不验证也不声称对签约率的影响。签约结果是外部变量，本地无法测。",
+ "rules_tested": 4,
+ "recall": 1.0,
+ "false_positive_rules": [],
+ "signed_corpus_validity": {
+  "books_tested": 14,
+  "false_killed": [],
+  "false_kill_rate": 0.0,
+  "note": "语料只有前 3 章（约 6 千字），Q01 字数门槛必然触发，故排除 Q01 后统计。"
+ },
+ "rows": [
+  {
+   "rule": "Q01-wordcount",
+   "case": "正文字数不足",
+   "detected": true,
+   "false_positive": false
+  },
+  {
+   "rule": "Q05-format-paragraph",
+   "case": "单段超 150 字",
+   "detected": true,
+   "false_positive": false
+  },
+  {
+   "rule": "Q06-format-punctuation",
+   "case": "半角逗号密度超阈值",
+   "detected": true,
+   "false_positive": false
+  },
+  {
+   "rule": "Q06b-corner-quote",
+   "case": "用直角引号",
+   "detected": true,
+   "false_positive": false
+  }
+ ]
+}

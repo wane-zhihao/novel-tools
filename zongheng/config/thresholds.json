@@ -1,0 +1,132 @@
+{
+  "platform": "zongheng",
+  "covers": [
+    "纵横中文网"
+  ],
+  "version": "0.1.0",
+  "updated": "2026-10-26",
+  "status": "provisional",
+  "status_note": "本地样本为 42 章已签约作品，无配对拒稿稿件。全部统计仅作描述性参考；签约资格、申请次数、审核时长及稿酬条款按具体作品后台、通知与合同核验。",
+
+  "submission": {
+    "current_min_words": null,
+    "official_help_page_claims": {
+      "source": "https://oldwww.zongheng.com/help/zh100.html",
+      "source_status": "legacy help site; not verified as current rule",
+      "auto_review_threshold_words": 30000,
+      "auto_review_note": "原文：作品在站内发文保持更新满三万字（仅指正文，不包括外传、后记、前言、作品相关设定等内容），作品会自动进入后台由编辑审核，也可按照相应格式在作者后台提交签约审核。",
+      "editor_mail_after_words": 100000,
+      "editor_mail_note": "原文：如作品满10w字且没有收到后台签约回复的，可直接投稿编辑邮箱；请选择一个进行投稿，切勿一稿多投。",
+      "unpublished_submission": {
+        "revenue_share_min_words": 30000,
+        "buyout_min_words": 60000,
+        "note": "原文：未发表作品将稿件发到责任编辑的qq邮箱，分成投稿要求不少于3万字正文+大纲，买断投稿要求不少于6万字正文+大纲。"
+      },
+      "recommendation_boards": {
+        "strong_recommend_min_words": 100000,
+        "strong_recommend_retry_words": 200000,
+        "category_recommend_min_words": 60000,
+        "category_recommend_retry_words": 150000,
+        "trial_reading_min_words": 200000
+      }
+    },
+    "conflicting_claim": {
+      "source": "https://oldwww.zongheng.com/help/zh97.html",
+      "review_start_words": 20000,
+      "note": "该页写「签约审核：自作品上传2万字起，3-7个工作日内（不含周末）完成审核」，与 zh100 的「满三万字自动进入后台」不一致；两页均为旧站页面。"
+    },
+    "deprecated_local_claim": {
+      "words": 10000,
+      "note": "本地旧资料记载的 1 万字说法找不到官方来源支撑，2026-10-26 核查后作废，不再引用。"
+    },
+    "resolution": "pending_author_center_verification",
+    "resolution_note": "官方旧站帮助页指向 3 万字正文自动进审核，但旧站页面不能证明现行规则，且与另一页的 2 万字口径冲突。投前必须在目标作品作者后台确认当前字数要求与申请入口。",
+    "evaluation_chances_per_work": null,
+    "evaluation_note": "按本作品通知与后台状态核对已使用机会；通知未明示时标待确认，不宣称全站固定次数或永久失去资格。",
+    "review_days": null,
+    "review_note": "官方旧站 zh97 称 2 万字起 3-7 个工作日完成审核，属历史口径；不承诺具体时限。",
+    "submission_channels": null,
+    "channels_note": "后台签约审核与编辑邮箱投稿为官方旧站所列入口；当前入口按作者后台核验。",
+    "policy_verification": "author center, current signing page, contract and current notice"
+  },
+
+  "wordcount": {
+    "sample_description_only": {
+      "min": 1635,
+      "median": 1925,
+      "max": 3180,
+      "sample": "42 chapters from 14 signed Zongheng works; no paired rejected-work sample"
+    },
+    "truncation_prompt_below_chars": null,
+    "level": "advisory",
+    "shortfall_rule": "低于作者自己的细纲目标时提示复核完整性；不自动补字，不引用平台门槛。",
+    "attendance_note": "「全勤 3000 字」是日更总量，不是单章下限。一章 2000 字、一天两章同样满足日更 4000。",
+    "source": "internal sample; not a platform standard"
+  },
+
+  "style": {
+    "paragraphs_per_1000": [
+      26.75,
+      70.19
+    ],
+    "sent_len_median": [
+      10.0,
+      32.17
+    ],
+    "dialog_ratio": [
+      0.04,
+      0.49
+    ],
+    "causal_per_1000": [
+      0.32,
+      7.25
+    ],
+    "source": "42 sampled chapters from 14 signed Zongheng works; no paired rejected-work sample",
+    "volatility": "provisional",
+    "calibration_date": "2026-10-25",
+    "calibration_report": "../harness/calibration-report.json",
+    "interpretation": "Descriptive sample only; zero negative samples, no predictive validation. Advisory only. Causal p05=0.0 means some signed chapters contain no causal connectives."
+  },
+
+  "genre_notes": {
+    "dushi": "本地 8 本 24 章，样本相对最充分",
+    "xuanhuan": "本地 3 本 9 章，代表性弱",
+    "lishi": "本地 3 本 9 章，代表性弱",
+    "cate_name_note": "纵横分类页 cateName 为细分名（如都市异能、东方玄幻），需先归并到作品实际题材再讨论定位。"
+  },
+
+  "continuity_review": {
+    "dimensions": [
+      "人物状态",
+      "称谓",
+      "时间线",
+      "地点",
+      "能力与物品",
+      "已立设定",
+      "未兑现承诺"
+    ],
+    "level": "manual review; no automatic platform block",
+    "note": "只处理跨章事实冲突；不评文笔，不设伏笔回收率门槛。"
+  },
+
+  "opening_review_hints": {
+    "observation": "本地样本前 3 个免费章普遍能在较短篇幅内让读者看出主角处境与目标",
+    "level": "advisory",
+    "source": "observation on 42 sampled chapters; not a word-count red line",
+    "note": "不设固定字符阈值，不推断推荐量或编辑偏好。"
+  },
+
+  "text_review_signals": {
+    "check_ai_patterns": "manual review signal only; does not identify authorship or predict platform decisions",
+    "paragraph_repeat": "review exact evidence; not a standalone authorship judgment",
+    "unknown_character": "check story continuity; not a platform AI verdict",
+    "current_ai_policy": "verify in current official rules and contract"
+  },
+
+  "payment_and_benefits": {
+    "current_terms": null,
+    "verification_source": "current author center, benefits page and signed contract",
+    "historical_material_is_current": false,
+    "note": "本地旧资料记录过稿酬区间、全勤档位与活动留存要求，均受页面更新时间、作者身份、征文批次与合同版本影响。"
+  }
+}

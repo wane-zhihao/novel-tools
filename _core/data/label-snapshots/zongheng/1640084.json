@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1640084",
+ "url": "https://book.zongheng.com/book/1640084.html",
+ "fetched": "2026-11-09",
+ "html_sha256": "ed04afb725219cd8f10303649f8f4a48c73c619b991ba94141a251a0d67cfe59",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": false,
+  "status": "已完结",
+  "author": "慕容过",
+  "category": "历史",
+  "title": "藏秦"
+ }
+}

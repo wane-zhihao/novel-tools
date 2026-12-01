@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1629116",
+ "url": "https://book.zongheng.com/book/1629116.html",
+ "fetched": "2026-11-11",
+ "html_sha256": "91fc7db0f0783eff34d759534d53447705c0590e5aa65de7644c17fbcd443abf",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": true,
+  "status": "已完结",
+  "author": "赚大米子",
+  "category": "历史",
+  "title": "满门武夫大字不识，逼我成状元"
+ }
+}

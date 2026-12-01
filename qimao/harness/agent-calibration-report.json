@@ -1,0 +1,48 @@
+{
+ "tool": "agent_calibration.py",
+ "version": 1,
+ "platform": "qimao",
+ "scope_note": "agent 复核的配对校准。eligible 路径只认 provenance=platform_agent；pipeline_historical 永不分入判别力统计。账本一致性需人工确认可绝不为假。",
+ "based_on": {
+  "discrimination_inputs_fingerprint": "db69601c4e24b6f8b67077e8a1e3e1e8a563b8697aef8f09f5ae70bee3329c89",
+  "review_log_sha256": "dd3d84623d0743a925e0d06df50f546139d4b3f1bf60a968e5105c1996b3eac0"
+ },
+ "thresholds": {
+  "min_neg_books": 3,
+  "min_pos_books": 6,
+  "hit": 0.8,
+  "kill": 0.1
+ },
+ "agents": [
+  {
+   "agent": "fluency-reviewer",
+   "provenance": "platform_agent",
+   "verdict": "UNVERIFIED_INSUFFICIENT_INDEPENDENCE",
+   "reason": "需要拒稿书≥3、签约书≥6；实际 1/1（按书计独立单元）",
+   "neg_books_reviewed": 1,
+   "neg_books_flagged": 1,
+   "pos_books_reviewed": 1,
+   "pos_books_flagged_as_target": 0,
+   "reviews": 2,
+   "ledger_consistency": {
+    "status": "PENDING_HUMAN_ALIGNMENT",
+    "detail": "尚无拒稿书复核的人工确认（签约书确认不计入）"
+   }
+  },
+  {
+   "agent": "pipeline-judge(historical)",
+   "provenance": "pipeline_historical",
+   "verdict": "STRUCTURAL_REFERENCE_ONLY",
+   "reason": "provenance=pipeline_historical：非现行注册 agent 所出，不计入判别力；数字仅作结构参考",
+   "neg_books_reviewed": 1,
+   "neg_books_flagged": 0,
+   "pos_books_reviewed": 0,
+   "pos_books_flagged_as_target": 0,
+   "reviews": 5,
+   "ledger_consistency": {
+    "status": "PENDING_HUMAN_ALIGNMENT",
+    "detail": "尚无拒稿书复核的人工确认（签约书确认不计入）"
+   }
+  }
+ ]
+}

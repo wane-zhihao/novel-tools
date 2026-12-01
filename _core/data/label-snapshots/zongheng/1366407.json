@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1366407",
+ "url": "https://book.zongheng.com/book/1366407.html",
+ "fetched": "2026-11-09",
+ "html_sha256": "d922fa9632b76b6fa13ed4e52a8aaf7d9fe42ddf0981382dfad9d76ad6dcd005",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": true,
+  "status": "已完结",
+  "author": "陈锦鲤",
+  "category": "玄幻奇幻",
+  "title": "葬神墓"
+ }
+}

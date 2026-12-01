@@ -1,0 +1,95 @@
+{
+  "name": "qimao-platform",
+  "version": "0.1.0",
+  "description": "七猫中文网/奇妙小说网写作与投稿研究：场景组织、文本提示、投稿准备度复核。独立于番茄与纵横资料。",
+  "author": "Wane-",
+  "created": "2026-10-23",
+  "platform": "qimao",
+  "requires": {
+    "core": "../_core",
+    "core_version": "0.1.0",
+    "python": ">=3.10"
+  },
+  "entry": "skills/qimao-write/SKILL.md",
+  "skills": [
+    {
+      "name": "qimao-write",
+      "path": "skills/qimao-write",
+      "description": "七猫/奇妙写作与投稿准备流程 W0–W8"
+    }
+  ],
+  "agents": [
+    {
+      "name": "platform-scout",
+      "path": "agents/platform-scout.md",
+      "stage": "W0",
+      "role": "平台适配侦察"
+    },
+    {
+      "name": "scene-card-architect",
+      "path": "agents/scene-card-architect.md",
+      "stage": "W3-W4",
+      "role": "场景卡设计"
+    },
+    {
+      "name": "prose-writer",
+      "path": "agents/prose-writer.md",
+      "stage": "W5",
+      "role": "正文写手"
+    },
+    {
+      "name": "fluency-reviewer",
+      "path": "agents/fluency-reviewer.md",
+      "stage": "W7",
+      "role": "流畅度审查与定点改写"
+    },
+    {
+      "name": "submission-auditor",
+      "path": "agents/submission-auditor.md",
+      "stage": "W8",
+      "role": "投稿体检"
+    }
+  ],
+  "commands": [
+    {
+      "name": "qimao-gate",
+      "description": "运行七猫本地统计提示（advisory）",
+      "run": "python ../_core/tools/gate_runner.py --platform . 正文/第*.md"
+    },
+    {
+      "name": "qimao-probe",
+      "description": "输出各章文风指纹（描述性提示，不判断签约结果）",
+      "run": "python ../_core/tools/style_probe.py 正文/第*.md"
+    }
+  ],
+  "harness": {
+    "config": "harness/gates.json",
+    "style_anchor": "harness/style-anchor.json",
+    "doc": "harness/HARNESS.md",
+    "status": "advisory_only_stats_and_blocking_fact_layer",
+    "fact_layer": {
+      "runner": "../_core/tools/fact_gate.py",
+      "status": "blocking_F1_to_F4",
+      "contract": "exit 0=非阻断(含unverified,须读--json status) / 1=blocked / 2=配置错误",
+      "note": "统计层 gates[] 全部 advisory；事实层 F1-F4 为 B 级阻断，经 qimao-chapter-check.py 三段式执行"
+    }
+  },
+  "workflow": "workflow/WORKFLOW.md",
+  "data": {
+    "thresholds": "config/thresholds.json",
+    "corpus": "corpus/",
+    "corpus_count": 329,
+    "corpus_chars": 1022891,
+    "submissions": "投稿包/"
+  },
+  "isolation": {
+    "rule": "不得引用另一平台仓库的任何路径或阈值",
+    "verified_path_deps": 0
+  },
+  "known_gaps": [
+    "文风与信息组织指标来自有限样本，所有统计项均为 advisory",
+    "G1 结构闸门（场景卡拍数）未脚本化",
+    "G5 AI 味未接入 gate_runner",
+    "H5 伏笔回收率未实现"
+  ]
+}

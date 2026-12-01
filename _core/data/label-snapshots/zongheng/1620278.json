@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1620278",
+ "url": "https://book.zongheng.com/book/1620278.html",
+ "fetched": "2026-11-11",
+ "html_sha256": "85e0252d2eade02bc3692296acea829b730cd7a03d599b638f42ef8463862ed2",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": true,
+  "status": "已完结",
+  "author": "艾玛汤",
+  "category": "历史",
+  "title": "拳镇山河，武炼成神"
+ }
+}

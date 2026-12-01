@@ -1,0 +1,33 @@
+{
+ "tool": "criteria_check.py",
+ "version": 1,
+ "platform": "fanqie",
+ "inputs_fingerprint": "560c6581879f876e7491bd2a64863761ebf0c39b3d1c0dba3a3d908c8e37e267",
+ "necessity_bar": 0.8,
+ "criteria": [
+  {
+   "id": "C2-title-length",
+   "class": "hard_format",
+   "statement": "（番茄）书名含字符不超过 15 字，只允许指定字符集",
+   "status": "HARD_RULE",
+   "neg_books_flagged": 0,
+   "neg_books_audited": 0,
+   "source_quotes": [
+    "含字符在内最多不超过15字"
+   ]
+  },
+  {
+   "id": "C4-sentence-50",
+   "class": "external_norm",
+   "statement": "（番茄课程）一句话最好不超过 50 个字",
+   "status": "MEASURED_ONLY",
+   "reason": "编辑措辞为倾向建议（「最好」），无合规方向，只给分布",
+   "neg_books_flagged": 0,
+   "neg_books_audited": 0,
+   "source_quotes": [
+    "💡小tips：一句话，最好不超过50个字。"
+   ]
+  }
+ ],
+ "books": []
+}

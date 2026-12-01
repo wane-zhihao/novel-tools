@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "platform": "qimao",
+  "description": "七猫商业签约开书爆款模版库，内置成熟黄金三章与商业反转节拍",
+  "templates": [
+    {
+      "id": "urban_dragon_healer",
+      "name": "都市真龙神医流（七猫大热榜顶流模版）",
+      "genre": "dushi",
+      "file": "urban_dragon_healer.json"
+    },
+    {
+      "id": "niandai_regret_counterattack",
+      "name": "年代逆袭后悔流（七猫高过签模版）",
+      "genre": "niandai",
+      "file": "niandai_regret_counterattack.json"
+    },
+    {
+      "id": "urban_godly_choice",
+      "name": "都市神级选择（七猫高爆爽文模版）",
+      "genre": "dushi",
+      "file": "urban_godly_choice.json"
+    },
+    {
+      "id": "xuanhuan_supreme_invincible",
+      "name": "玄幻无敌横推流（七猫高燃热血模版）",
+      "genre": "xuanhuan",
+      "file": "xuanhuan_supreme_invincible.json"
+    },
+    {
+      "id": "nvpin_niandai_army_marriage",
+      "name": "女频年代随军娇妻逆袭流（七猫女频热榜模版）",
+      "genre": "niandai",
+      "file": "nvpin_niandai_army_marriage.json"
+    },
+    {
+      "id": "nvpin_guyan_rebirth",
+      "name": "女频古言宅斗重生清算流（七猫大热榜模版）",
+      "genre": "shuangwen",
+      "file": "nvpin_guyan_rebirth.json"
+    },
+    {
+      "id": "rules_horror_suspense",
+      "name": "规则怪谈/脑洞悬疑破局流（七猫高点击脑洞模版）",
+      "genre": "shuangwen",
+      "file": "rules_horror_suspense.json"
+    }
+  ]
+}

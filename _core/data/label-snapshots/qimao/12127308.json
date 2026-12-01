@@ -1,0 +1,18 @@
+{
+ "platform": "qimao",
+ "book_id": "12127308",
+ "url": "https://www.qimao.com/shuku/12127308/",
+ "fetched": "2026-11-08",
+ "html_sha256": "22a5edc1383bf2c4fd88be76cfa03e0a3f86182bcba68b68ccad3cd4104bcd5d",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "platform": "qimao",
+  "signed_label": true,
+  "signed_evidence_text": "签约作品",
+  "is_original_raw": "d",
+  "is_original_resolved": null,
+  "title": "七零美人空间在手，首长老公宠妻无度免费阅读-苏满,盛骁-免费小说全文-作者-一颗花花作品-七猫中文网",
+  "cross_check": "UNKNOWN",
+  "parse_note": "is_sign/status 不采信（IIFE 形参引用，未签约书亦可能为 1）"
+ }
+}

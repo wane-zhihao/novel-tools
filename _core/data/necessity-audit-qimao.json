@@ -1,0 +1,322 @@
+{
+ "tool": "necessity_audit.py",
+ "version": 1,
+ "platform": "qimao",
+ "scope_note": "正类蒸馏（必要条件审计）。只能回答「签约作品一定具备 X 吗」，不能回答「具备 X 就一定签约吗」——后者需负类，七猫不公开未签约作品（官方原文：不会对未签约作品进行上架和人工审核章节），故本地不可验证。CANDIDATE_NECESSARY 只能用于排除明显不合格，不能用于判定「接近签约稿」。",
+ "sample": {
+  "books": 14,
+  "source": "samples.json positive_groups"
+ },
+ "thresholds": {
+  "necessary": 1.0,
+  "majority": 0.9
+ },
+ "criteria": [
+  {
+   "id": "N01",
+   "name": "主角主动出手 > 0",
+   "note": "主角（自动识别）有主动动作句",
+   "satisfied": 14,
+   "total": 14,
+   "rate": 1.0,
+   "verdict": "CANDIDATE_NECESSARY"
+  },
+  {
+   "id": "N02",
+   "name": "对话占比 ≥ 10%",
+   "note": "对话不能近乎为零",
+   "satisfied": 14,
+   "total": 14,
+   "rate": 1.0,
+   "verdict": "CANDIDATE_NECESSARY"
+  },
+  {
+   "id": "N03",
+   "name": "段落中位 ≤ 30 字",
+   "note": "手机阅读分段",
+   "satisfied": 14,
+   "total": 14,
+   "rate": 1.0,
+   "verdict": "CANDIDATE_NECESSARY"
+  },
+  {
+   "id": "N04",
+   "name": "单段 ≤ 150 字",
+   "note": "编辑点名段落粘连",
+   "satisfied": 14,
+   "total": 14,
+   "rate": 1.0,
+   "verdict": "CANDIDATE_NECESSARY"
+  },
+  {
+   "id": "N05",
+   "name": "对手可见负面变化 > 0",
+   "note": "旧三拍「第三拍」",
+   "satisfied": 7,
+   "total": 14,
+   "rate": 0.5,
+   "verdict": "NOT_NECESSARY"
+  },
+  {
+   "id": "N06",
+   "name": "主角被压 > 0",
+   "note": "旧三拍「第一拍」",
+   "satisfied": 7,
+   "total": 14,
+   "rate": 0.5,
+   "verdict": "NOT_NECESSARY"
+  },
+  {
+   "id": "N07",
+   "name": "旁观者在场 > 0",
+   "note": "爽点「被看见」",
+   "satisfied": 12,
+   "total": 14,
+   "rate": 0.857,
+   "verdict": "NOT_NECESSARY"
+  },
+  {
+   "id": "N08",
+   "name": "对话占比 ≤ 50%",
+   "note": "不能纯对话",
+   "satisfied": 14,
+   "total": 14,
+   "rate": 1.0,
+   "verdict": "CANDIDATE_NECESSARY"
+  },
+  {
+   "id": "N09",
+   "name": "段落中位 ≥ 10 字",
+   "note": "不能一行一句",
+   "satisfied": 14,
+   "total": 14,
+   "rate": 1.0,
+   "verdict": "CANDIDATE_NECESSARY"
+  }
+ ],
+ "books": [
+  {
+   "book": "吞天神体",
+   "chars": 6308,
+   "chapters": 3,
+   "protagonist_acts_per_10k": 33.29,
+   "opponent_loses_per_10k": 1.59,
+   "witness_per_10k": 19.02,
+   "pressure_per_10k": 0.0,
+   "dialog_pct": 27.27,
+   "para_median": 14,
+   "para_max": 57,
+   "para_count": 345
+  },
+  {
+   "book": "桃花劫",
+   "chars": 6240,
+   "chapters": 3,
+   "protagonist_acts_per_10k": 25.64,
+   "opponent_loses_per_10k": 0.0,
+   "witness_per_10k": 0.0,
+   "pressure_per_10k": 0.0,
+   "dialog_pct": 17.1,
+   "para_median": 15,
+   "para_max": 83,
+   "para_count": 355
+  },
+  {
+   "book": "步步登阶",
+   "chars": 5656,
+   "chapters": 3,
+   "protagonist_acts_per_10k": 33.59,
+   "opponent_loses_per_10k": 1.77,
+   "witness_per_10k": 5.3,
+   "pressure_per_10k": 3.54,
+   "dialog_pct": 19.11,
+   "para_median": 14,
+   "para_max": 122,
+   "para_count": 245
+  },
+  {
+   "book": "盖世神医",
+   "chars": 5321,
+   "chapters": 3,
+   "protagonist_acts_per_10k": 58.26,
+   "opponent_loses_per_10k": 1.88,
+   "witness_per_10k": 5.64,
+   "pressure_per_10k": 0.0,
+   "dialog_pct": 37.89,
+   "para_median": 19,
+   "para_max": 74,
+   "para_count": 247
+  },
+  {
+   "book": "警报！真龙出狱！",
+   "chars": 5979,
+   "chapters": 3,
+   "protagonist_acts_per_10k": 33.45,
+   "opponent_loses_per_10k": 1.67,
+   "witness_per_10k": 8.36,
+   "pressure_per_10k": 3.35,
+   "dialog_pct": 32.61,
+   "para_median": 17,
+   "para_max": 49,
+   "para_count": 327
+  },
+  {
+   "book": "让你当个替身，你咋君临天下",
+   "chars": 5824,
+   "chapters": 3,
+   "protagonist_acts_per_10k": 24.04,
+   "opponent_loses_per_10k": 1.72,
+   "witness_per_10k": 1.72,
+   "pressure_per_10k": 5.15,
+   "dialog_pct": 32.43,
+   "para_median": 16,
+   "para_max": 66,
+   "para_count": 331
+  },
+  {
+   "book": "逍遥四公子",
+   "chars": 6237,
+   "chapters": 3,
+   "protagonist_acts_per_10k": 30.46,
+   "opponent_loses_per_10k": 1.6,
+   "witness_per_10k": 0.0,
+   "pressure_per_10k": 3.21,
+   "dialog_pct": 33.37,
+   "para_median": 18.5,
+   "para_max": 65,
+   "para_count": 298
+  },
+  {
+   "book": "鸿蒙霸体诀",
+   "chars": 8899,
+   "chapters": 3,
+   "protagonist_acts_per_10k": 17.98,
+   "opponent_loses_per_10k": 0.0,
+   "witness_per_10k": 7.87,
+   "pressure_per_10k": 0.0,
+   "dialog_pct": 26.71,
+   "para_median": 21,
+   "para_max": 83,
+   "para_count": 383
+  },
+  {
+   "book": "七零美人空间在手，首长老公宠妻无度",
+   "chars": 5352,
+   "chapters": 3,
+   "protagonist_acts_per_10k": 26.16,
+   "opponent_loses_per_10k": 0.0,
+   "witness_per_10k": 1.87,
+   "pressure_per_10k": 0.0,
+   "dialog_pct": 21.51,
+   "para_median": 24.0,
+   "para_max": 64,
+   "para_count": 220
+  },
+  {
+   "book": "七零闪婚不见面，带娃炸翻家属院",
+   "chars": 9672,
+   "chapters": 3,
+   "protagonist_acts_per_10k": 22.75,
+   "opponent_loses_per_10k": 0.0,
+   "witness_per_10k": 5.17,
+   "pressure_per_10k": 3.1,
+   "dialog_pct": 20.68,
+   "para_median": 18,
+   "para_max": 80,
+   "para_count": 459
+  },
+  {
+   "book": "七零，易孕娇妻被绝嗣京少宠哭了",
+   "chars": 6878,
+   "chapters": 3,
+   "protagonist_acts_per_10k": 40.71,
+   "opponent_loses_per_10k": 1.45,
+   "witness_per_10k": 15.99,
+   "pressure_per_10k": 4.36,
+   "dialog_pct": 18.65,
+   "para_median": 20,
+   "para_max": 55,
+   "para_count": 355
+  },
+  {
+   "book": "婚后分床睡，冷面军官他急了",
+   "chars": 5920,
+   "chapters": 3,
+   "protagonist_acts_per_10k": 30.41,
+   "opponent_loses_per_10k": 0.0,
+   "witness_per_10k": 11.82,
+   "pressure_per_10k": 0.0,
+   "dialog_pct": 24.65,
+   "para_median": 23.0,
+   "para_max": 63,
+   "para_count": 238
+  },
+  {
+   "book": "小娇媳要随军，禁欲指挥官心慌慌",
+   "chars": 5318,
+   "chapters": 3,
+   "protagonist_acts_per_10k": 18.8,
+   "opponent_loses_per_10k": 0.0,
+   "witness_per_10k": 9.4,
+   "pressure_per_10k": 1.88,
+   "dialog_pct": 10.29,
+   "para_median": 22,
+   "para_max": 82,
+   "para_count": 213
+  },
+  {
+   "book": "错嫁随军：新婚夜冷面军少沦陷了",
+   "chars": 5653,
+   "chapters": 3,
+   "protagonist_acts_per_10k": 30.07,
+   "opponent_loses_per_10k": 0.0,
+   "witness_per_10k": 8.84,
+   "pressure_per_10k": 0.0,
+   "dialog_pct": 20.27,
+   "para_median": 23,
+   "para_max": 68,
+   "para_count": 227
+  }
+ ],
+ "current_standards": {
+  "platform": "qimao",
+  "sample_chapters": 42,
+  "checks": [
+   {
+    "id": "A1",
+    "name": "情绪标点占比 ≥ 20%",
+    "note": "旧调研基准",
+    "rate": 0.976,
+    "verdict": "MAJORITY_ONLY"
+   },
+   {
+    "id": "A2",
+    "name": "章尾爆发 ≥ 8/章",
+    "note": "旧调研基准",
+    "rate": 0.357,
+    "verdict": "NOT_NECESSARY"
+   },
+   {
+    "id": "A3",
+    "name": "质问/反问 ≥ 3/章",
+    "note": "旧调研基准",
+    "rate": 0.119,
+    "verdict": "NOT_NECESSARY"
+   },
+   {
+    "id": "A4",
+    "name": "强模式命中 ≥ 1（=有第三拍）",
+    "note": "旧三拍理论",
+    "rate": 0.214,
+    "verdict": "NOT_NECESSARY"
+   },
+   {
+    "id": "A5",
+    "name": "开篇事件 ≤ 500 字",
+    "note": "编辑「第一章就要有亮点」",
+    "rate": 0.643,
+    "verdict": "NOT_NECESSARY"
+   }
+  ]
+ }
+}

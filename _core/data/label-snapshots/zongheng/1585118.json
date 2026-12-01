@@ -1,0 +1,19 @@
+{
+ "platform": "zongheng",
+ "book_id": "1585118",
+ "url": "https://book.zongheng.com/book/1585118.html",
+ "fetched": "2026-11-08",
+ "html_sha256": "b09016711df15377b7a307a12d74ea25e79b277d4cda02fc34710b8e76760ade",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "platform": "zongheng",
+  "signed_label": true,
+  "signed_evidence_text": "已签约",
+  "status": "连载中",
+  "category": "历史",
+  "author": "寒梅惊雪",
+  "title": "大唐第一谋",
+  "latest_chapter": "第214章 我的鸡，我的蛋……",
+  "cross_check": "AGREE"
+ }
+}

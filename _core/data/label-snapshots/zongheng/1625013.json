@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1625013",
+ "url": "https://book.zongheng.com/book/1625013.html",
+ "fetched": "2026-11-09",
+ "html_sha256": "9210e1d899bb0facf8b431076c3a60f20271c89a092dbf26ca33fb3b1d5cbf26",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": false,
+  "status": "已完结",
+  "author": "笨狼",
+  "category": "历史",
+  "title": "子贡救鲁"
+ }
+}

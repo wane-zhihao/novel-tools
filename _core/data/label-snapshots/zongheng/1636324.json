@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1636324",
+ "url": "https://book.zongheng.com/book/1636324.html",
+ "fetched": "2026-11-11",
+ "html_sha256": "6311c8230c2e395dd1775ac0389627d12ff652c49809ae60be57d6a731b8c21e",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": false,
+  "status": "已完结",
+  "author": "思洁",
+  "category": "玄幻奇幻",
+  "title": "异相禁区"
+ }
+}

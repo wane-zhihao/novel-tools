@@ -1,0 +1,75 @@
+﻿样本：20 签约 / 29 未签
+可用：20 / 29
+特征：69 维（原始 69，剔除缺失过多）
+
+LOBO 外推：AUC = 0.967  准确率 = 0.898（随机 = 0.500）
+置换检验：100 次，p = 0.0099（零分布中位 0.485）
+
+贡献最大的 15 维（全拟合系数，仅用于定位，不是结论）：
+  -0.718  para_len_cv
+  +0.591  avg_emotion_pct
+  -0.538  prose_para_max
+  +0.537  short_para_ratio
+  +0.533  c_distinct_names
+  -0.484  simile_per_1000
+  -0.466  bare_speech_tag_ratio
+  +0.411  number_per_1000
+  +0.388  causal_per_1000
+  -0.388  ai_default_name_per_10k
+  +0.380  avg_rhetorical_per_chap
+  -0.379  idiom_per_1000
+  +0.375  multi_actor_sent_ratio
+  -0.370  prose_max_dialog_run
+  +0.369  rhetorics
+
+留一书本特征重要性（方向稳定性只作参考，排序看效应量）：
+  -0.710  |coef|=0.710  稳定=1.00  para_len_cv
+  +0.589  |coef|=0.589  稳定=1.00  avg_emotion_pct
+  -0.532  |coef|=0.532  稳定=1.00  prose_para_max
+  +0.531  |coef|=0.531  稳定=1.00  short_para_ratio
+  +0.522  |coef|=0.522  稳定=1.00  c_distinct_names
+  -0.478  |coef|=0.478  稳定=1.00  simile_per_1000
+  -0.459  |coef|=0.459  稳定=1.00  bare_speech_tag_ratio
+  +0.404  |coef|=0.404  稳定=1.00  number_per_1000
+  +0.389  |coef|=0.389  稳定=1.00  causal_per_1000
+  -0.381  |coef|=0.381  稳定=1.00  ai_default_name_per_10k
+  +0.374  |coef|=0.374  稳定=1.00  avg_rhetorical_per_chap
+  +0.370  |coef|=0.370  稳定=1.00  multi_actor_sent_ratio
+
+反事实效应：把该维挪到「另一类典型值」时 P(签约) 的平均变化
+（这是改稿优先级的依据；仍只是定位线索，不是达标线）
+  ΔP=0.072  para_len_cv                 签约中位 0.56 / 未签中位 0.74  (lower_is_signed)
+  ΔP=0.061  avg_emotion_pct             签约中位 56.35 / 未签中位 26.80  (higher_is_signed)
+  ΔP=0.038  short_para_ratio            签约中位 0.92 / 未签中位 0.72  (higher_is_signed)
+  ΔP=0.035  c_distinct_names            签约中位 9.83 / 未签中位 10.00  (lower_is_signed)
+  ΔP=0.034  causal_per_1000             签约中位 2.25 / 未签中位 0.88  (higher_is_signed)
+  ΔP=0.034  prose_para_max              签约中位 66.50 / 未签中位 131.00  (lower_is_signed)
+  ΔP=0.033  simile_per_1000             签约中位 5.86 / 未签中位 23.48  (lower_is_signed)
+  ΔP=0.031  question_per_1000           签约中位 7.55 / 未签中位 2.90  (higher_is_signed)
+  ΔP=0.030  paragraphs_per_1000         签约中位 47.83 / 未签中位 31.63  (higher_is_signed)
+  ΔP=0.029  dialog_sent_mean            签约中位 4.50 / 未签中位 21.47  (lower_is_signed)
+  ΔP=0.024  idiom_per_1000              签约中位 105.03 / 未签中位 108.06  (lower_is_signed)
+  ΔP=0.024  avg_rhetorical_per_chap     签约中位 1.00 / 未签中位 0.30  (higher_is_signed)
+
+外部样本（真实退稿与演示稿）的 full-fit 风格打分（非 OOF，仅参考）：
+  顶职（七猫退稿）              P(签约) = 0.031
+  重回七九年（纵横退稿）           P(签约) = 0.012
+  边镇小吏（演示稿）             P(签约) = 0.968
+
+============================================================
+诚实边界：
+  * 这是 signed vs unsigned，不是 signed vs rejected。
+  * 样本 49 本 / 特征 69 维，过拟合风险高；LOBO 只是必要控制，不是充分证明。
+  * 模型分离成立 ≠ 照它改就能签约；那要真实投稿回校。
+  * 全拟合系数只用于定位方向，不能当改稿目标。
+
+=== 稳健性检查 ===
+  留出题材 历史       n=11  AUC=0.929  准确=0.909
+  留出题材 武侠仙侠     n=6   AUC=1.000  准确=0.833
+  留出题材 玄幻奇幻     n=7   AUC=1.000  准确=1.000
+  留出题材 都市       n=20  AUC=0.929  准确=0.900
+  消融（去掉这些特征后还剩多少）：
+    去掉 emotion    剩余  68 维  AUC=0.967
+    去掉 structure  剩余  65 维  AUC=0.945
+    去掉 aitell     剩余  61 维  AUC=0.924
+[written] F:\小说\platforms\_core\data\separation-model-zongheng.json

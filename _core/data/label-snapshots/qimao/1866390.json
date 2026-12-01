@@ -1,0 +1,18 @@
+{
+ "platform": "qimao",
+ "book_id": "1866390",
+ "url": "https://www.qimao.com/shuku/1866390/",
+ "fetched": "2026-11-08",
+ "html_sha256": "299333af42f8c0564c3c9940414af1d73172ae8c1b1545ad178dc7d64108ae97",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "platform": "qimao",
+  "signed_label": true,
+  "signed_evidence_text": "签约作品",
+  "is_original_raw": "b",
+  "is_original_resolved": null,
+  "title": "七零，易孕娇妻被绝嗣京少宠哭了免费阅读-秦姝,谢澜之-免费小说全文-作者-福宝贝作品-七猫中文网",
+  "cross_check": "UNKNOWN",
+  "parse_note": "is_sign/status 不采信（IIFE 形参引用，未签约书亦可能为 1）"
+ }
+}

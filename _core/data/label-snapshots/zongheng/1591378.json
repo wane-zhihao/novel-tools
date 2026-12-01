@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1591378",
+ "url": "https://book.zongheng.com/book/1591378.html",
+ "fetched": "2026-11-09",
+ "html_sha256": "4e4126b0ac03925c5db1f2e8b8864ff6de761da11243a9e192f2522aa1fa902d",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": false,
+  "status": "已完结",
+  "author": "亦凡墨香",
+  "category": "历史",
+  "title": "薛福成传"
+ }
+}

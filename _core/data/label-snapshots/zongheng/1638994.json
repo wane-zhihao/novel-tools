@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1638994",
+ "url": "https://book.zongheng.com/book/1638994.html",
+ "fetched": "2026-11-09",
+ "html_sha256": "440cb85aa7cf65adc63abb10966b012cbd2266f5c50a3d2d2dcffc65fa578f94",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": false,
+  "status": "已完结",
+  "author": "倒海江龙",
+  "category": "都市",
+  "title": "商战三十六局"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "platform": "zongheng",
+ "book_id": "1415876",
+ "url": "https://book.zongheng.com/book/1415876.html",
+ "fetched": "2026-11-08",
+ "html_sha256": "4c77ec364d820c6a5231fc451f7a29dc56246d4f339ecf941c0fe791a78a907d",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "platform": "zongheng",
+  "signed_label": true,
+  "signed_evidence_text": "已签约",
+  "status": "连载中",
+  "category": "奇闻异事",
+  "author": "罗樵森",
+  "title": "天黑请点灯",
+  "latest_chapter": "第1916章 吾于人间出阳神",
+  "cross_check": "AGREE"
+ }
+}

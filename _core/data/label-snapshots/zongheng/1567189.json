@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1567189",
+ "url": "https://book.zongheng.com/book/1567189.html",
+ "fetched": "2026-11-11",
+ "html_sha256": "baf72f31d9a4f0c9125fe7d9347acc6361788ad0e02ed4acd2e7b3bf9b260d89",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": false,
+  "status": "已完结",
+  "author": "岁月天青",
+  "category": "历史",
+  "title": "我的五朝兵涯"
+ }
+}

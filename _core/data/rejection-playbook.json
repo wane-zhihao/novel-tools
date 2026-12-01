@@ -1,0 +1,193 @@
+{
+ "version": 1,
+ "created": "2026-12-01",
+ "title": "拒稿理由 → 可执行检查项（只收真实原话）",
+ "purpose": "把已发生的真实编辑拒稿理由，逐条归纳成「涉及哪一层、可以机械检查什么」。用于让作者拿到一份带定位的检查清单，而不是「建议提升文笔」这种无法执行的话。",
+
+ "hard_rules": [
+  "**只收录真实发生过的拒稿原话。** 不推测、不补写、不把「可能会被拒的理由」写进来。当前只有 3 条七猫真实拒稿。",
+  "**原话逐字保留。** editor_reason_verbatim 必须与 submission-outcomes.json 完全一致，不允许改写或概括。",
+  "**检查项不是合格线。** 每条的 checks 只说明「这一层可以看什么」，不设阈值、不打分。工具输出必须带「未校准」声明。",
+  "**对不上就写未匹配。** 若原话无法映射到任何已知维度，checks 留空并写明原因，不硬套最近似的维度。",
+  "本文件不参与任何 blocking 判定，只作为 advisory 证据来源。"
+ ],
+
+ "outcomes": [
+  {
+   "id": "2026-10-28-qimao-dingzhi",
+   "work": "顶职",
+   "platform": "qimao",
+   "date": "2026-10-28",
+   "editor_reason_verbatim": "综合质量一般、故事的叙述较为平淡",
+   "decomposed": [
+    {
+     "phrase": "综合质量一般",
+     "layer": "不可分解",
+     "note": "这是总体评价，不对应任何单一可测维度。强行拆解会变成编造。",
+     "checks": []
+    },
+    {
+     "phrase": "故事的叙述较为平淡",
+     "layer": "叙述张力",
+     "note": "「平淡」指向冲突密度与情绪起伏，可用已有的商业张力探针与因果量化给出可核对的一半。",
+     "checks": [
+      {
+       "id": "commercial_tension",
+       "tool": "commercial_tension_probe.py",
+       "what": "商业张力指标（冲突密度、悬念钩子、情绪起伏）",
+       "locate": "按章输出，可直接看到哪几章张力偏低"
+      },
+      {
+       "id": "causal_density",
+       "tool": "clarity_org_probe.py",
+       "what": "因果连接密度与因果词集中度——叙述平淡常伴随「只叙述不推进」或单因果词刷屏",
+       "locate": "按章给出 causal_per_1000 / causal_top_word / causal_top_share（高集中时配合 causal_rotator.py 轮换）"
+      },
+      {
+       "id": "dialog_emotion",
+       "tool": "mood_probe.py",
+       "what": "对话内情绪比例（该书的实测值 0.178，低于签约书下界 0.275）",
+       "locate": "按章给出 emotion_intensity_percent（全书 avg_emotion_pct）"
+      }
+     ]
+    }
+   ],
+   "tool_verdict_at_submission": "C 组：对话内情绪比例 0.178 低于签约书下界 0.275",
+   "lesson": "工具当时确实指出了问题（情绪比例偏低），方向与编辑一致。这条是「工具说对了但没被改」的案例，不是工具失灵。"
+  },
+
+  {
+   "id": "2026-11-17-qimao-bianzhenxiaoli",
+   "work": "边镇小吏",
+   "platform": "qimao",
+   "date": "2026-11-17",
+   "editor_reason_verbatim": "文笔在风格上不够统一、不够流畅、在细节刻画上力度稍弱",
+   "decomposed": [
+    {
+     "phrase": "文笔在风格上不够统一",
+     "layer": "跨章风格一致性",
+     "note": "这是**跨章比较**的性质，不是单章统计。可用 style_drift 的 8 维向量定位到具体章对与具体段落。",
+     "checks": [
+      {
+       "id": "style_drift_8dim",
+       "tool": "style_drift.py",
+       "what": "相邻章 8 维风格向量距离",
+       "locate": "--explain 可落回具体段落与原文摘录",
+       "priority": "高——这是编辑原话里唯一有直接对应工具的一条"
+      },
+      {
+       "id": "sentence_length",
+       "tool": "style_probe.py",
+       "what": "句长分布——风格突变常表现为句长中位数跨章跳变",
+       "locate": "按章给出 sent_len_median"
+      }
+     ]
+    },
+    {
+     "phrase": "不够流畅",
+     "layer": "句式与衔接",
+     "note": "「流畅」在机械层可核对的部分是：句式重复、连接词滥用、长句占比。",
+     "checks": [
+      {
+       "id": "ai_patterns",
+       "tool": "ai_tell_probe.py",
+       "what": "AI 套话、模糊比喻、身体局部、副词癖与句长标准差",
+       "locate": "按章给出 slop_adverb_per_10k / body_part_per_10k 等密度及最高章"
+      },
+      {
+       "id": "verbatim_repeat",
+       "tool": "commercial_tension_probe.py",
+       "what": "章内近距复述与跨章套路复读",
+       "locate": "按章给出 adjacent_repeat_hits 与跨章复读命中"
+      },
+      {
+       "id": "em_dash_ellipsis",
+       "tool": "style_probe.py",
+       "what": "破折号/省略号使用密度",
+       "locate": "按章给出 punct_per_1000（——、……）"
+      }
+     ]
+    },
+    {
+     "phrase": "在细节刻画上力度稍弱",
+     "layer": "动作与感官密度",
+     "note": "「细节」可核对的一半是：纯概述段（无动作、无感官、无具体物象）的占比。",
+     "checks": [
+      {
+       "id": "action_beat",
+       "tool": "craft_probe.py",
+       "what": "动作节拍（对话之外、含身体动作动词的分句密度）",
+       "locate": "按章给出密度",
+       "note": "口径必须复用 craft_probe，不要另写一份——本项目已因口径分叉吃过亏"
+      },
+      {
+       "id": "bare_narration",
+       "tool": "clarity_org_probe.py",
+       "what": "连续纯叙述句链（action_chain_max：无对话、无因果、无心理的最长句链）",
+       "locate": "按章给出 action_chain_max 与 action_chains 原文摘录"
+      }
+     ]
+    }
+   ],
+   "tool_verdict_at_submission": "E 组：在签约书取值范围内",
+   "lesson": "**这是最重要的一条**：工具说「在取值范围内」，编辑说「风格不够统一」。两者看的不是同一件事——工具当时只有单章统计，没有跨章风格比较。本文件与 style_drift --explain 正是为补这个缺口而建。"
+  },
+
+  {
+   "id": "2026-11-27-qimao-真龙出狱",
+   "work": "真龙出狱",
+   "platform": "qimao",
+   "date": "2026-11-27",
+   "editor_reason_verbatim": "文笔有待提升",
+   "decomposed": [
+    {
+     "phrase": "文笔有待提升",
+     "layer": "不可精确分解",
+     "note": "这是最粗的一档评价，没有指明任何具体方面。**不能假装能拆成具体指标**——拆了就是编造编辑的意思。",
+     "checks": [
+      {
+       "id": "style_drift_8dim",
+       "tool": "style_drift.py",
+       "what": "先看是否存在跨章风格跃变（若有，这是最可核对的一项）",
+       "locate": "--explain 给出具体段落",
+       "note": "该书实测最大跃变 3.899（第8→9章），主因感叹号密度从 50/千字 降到 0——这是可核对的事实，不是评价"
+      },
+      {
+       "id": "ai_slop",
+       "tool": "ai_tell_probe.py",
+       "what": "AI 套话与副词密度",
+       "locate": "按章计数 slop_adverb_per_10k",
+       "note": "该书实测 slop_adverb_per_10k = 30.07，签约样本区间 1.59–3.75"
+      },
+      {
+       "id": "detail_density",
+       "tool": "craft_probe.py",
+       "what": "动作节拍密度",
+       "locate": "按章给出"
+      }
+     ]
+    }
+   ],
+   "tool_verdict_at_submission": "机械闸门全绿（BLOCK=0、fact_gate 全绿、跨章重复 0）",
+   "lesson": "**闸门全绿仍被拒**。这条直接证明：机械层通过不等于编辑认可。工具能做的是把「文笔有待提升」翻译成若干可核对的数值与段落，让人有下手处。"
+  }
+ ],
+
+ "unmatched_outcomes": [
+  {
+   "id": "2026-10-before25-zongheng-huqi79",
+   "work": "重回七九年，我先掀了家属院的假账",
+   "platform": "zongheng",
+   "reason": "纵横样本，不是七猫。本 playbook 只收七猫真实拒稿。"
+  }
+ ],
+
+ "how_tools_should_use_this": [
+  "rejection_map.py 读本文件 + submission-outcomes.json，对给定书输出「历史拒稿理由涉及哪些检查项、该书当前在这些项上的实测值」。",
+  "输出必须带 advisory 前缀与「未校准、不预测签约」声明。",
+  "**不得**因为某项数值落入某个区间就判定「会被拒」——本文件不含任何阈值。",
+  "**不得**把 decomposed 里的 note 当作编辑本人的意思转述；note 是本仓库的归纳，原话只有 editor_reason_verbatim 那一句。"
+ ],
+
+ "boundary": "本文件能让作者更快找到该看哪几章哪几段；它**不能**证明修改后就能签约——那需要真实投稿结果，而七猫不公开未签约作品，本地无法建立负类样本（见 qimao-signing-goal-root-cause.json）。"
+}

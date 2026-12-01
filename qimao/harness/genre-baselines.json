@@ -1,0 +1,128 @@
+{
+ "platform": "qimao",
+ "version": "0.2.1",
+ "updated": "2026-10-23",
+ "purpose": "按题材整理的有限七猫签约样本文本描述统计，供研究时查看；不用于判稿、平台规则或质量判断。",
+ "reason": "不同题材的采样指标有差异；当前样本与工具不足以据此认定平台偏好或给单篇作品设定合格区间。", 
+ "baselines": {
+  "shuangwen": {
+   "label": "男频爽文（都市/玄幻/武侠）",
+   "sample": "七猫榜单 8 本 × 前 3 章 = 24 章",
+   "paragraphs_per_1000": [
+    39.7,
+    63.7
+   ],
+   "sent_len_median": [
+    11,
+    19
+   ],
+   "dialog_ratio": [
+    0.14,
+    0.46
+   ],
+   "de_per_1000": [
+    9.31,
+    49.49
+   ],
+   "classical_per_1000": [
+    4.28,
+    17.99
+   ],
+   "chapter_words_median": 1858
+  },
+  "niandai": {
+   "label": "年代重生（七零/军婚/家属院）",
+   "sample": "七猫年代重生分类 6 本 × 前 3 章 = 18 章",
+   "paragraphs_per_1000": [
+    33.1,
+    54.1
+   ],
+   "sent_len_median": [
+    15,
+    27
+   ],
+   "dialog_ratio": [
+    0.05,
+    0.3
+   ],
+   "de_per_1000": [
+    21.67,
+    52.76
+   ],
+   "classical_per_1000": [
+    3.89,
+    11.36
+   ],
+   "chapter_words_median": 1881,
+   "note": "该组仅描述七猫年代重生分类样本，不用于匹配其他平台作品或推断平台结果。"
+  }
+ },
+ "union_range": {
+  "paragraphs_per_1000": [
+   33.1,
+   63.7
+  ],
+  "sent_len_median": [
+   11,
+   27
+  ],
+  "dialog_ratio": [
+   0.05,
+   0.46
+  ],
+  "note": "并集区间仅描述采样文本范围，不用于判稿或设定目标"
+ },
+ "cross_platform_comparison": {
+  "metric": "sent_len_median",
+  "finding": "年代签约样本与两章纵横驳回作品的句长统计不同；对照作品不是七猫拒稿样本",
+  "confidence": "not_evidence_of_qimao_outcomes",
+  "confidence_reason": "仅 2 章且来自不同平台；无法判断七猫的签约或拒稿差异",
+  "action": "仅保留为跨平台样本描述，不用于闸门、判稿或推断平台结果"
+ },
+ "how_to_use": [
+  "1. 仅在作者需要统计比较时查看对应题材样本",
+  "2. 报告观测值、样本范围和来源，不将区间用于判稿或改写门槛",
+  "3. 无对应题材样本时标注「无可比样本」",
+  "4. 新增样本时保留抽样方法、平台状态和测量限制"
+ ],
+ "organization_metrics": {
+  "note": "探索性描述统计，只包含七猫签约样本；七猫拒稿侧仅登记 1 本（《顶职》，2026-11-05），未达判别门槛，不能判断区分力、质量或平台结果。",
+  "shuangwen": {
+   "causal_per_1000": [
+    0.45,
+    7.16
+   ],
+   "action_density": [
+    8.71,
+    54.05
+   ],
+   "number_per_1000": [
+    0,
+    18.42
+   ],
+   "question_per_1000": [
+    2.76,
+    16.07
+   ]
+  },
+  "niandai": {
+   "causal_per_1000": [
+    1.1,
+    6.0
+   ],
+   "action_density": [
+    10.92,
+    41.14
+   ],
+   "number_per_1000": [
+    0,
+    2.44
+   ],
+   "question_per_1000": [
+    2.03,
+    11.71
+   ]
+  },
+  "_note": "这里只保留七猫样本的题材描述统计。纵横驳回作品的历史指标存放在校准报告中，不参与本文件的题材区间加载。此处的 action_density 实为 narration_action_density（剔除对话后的叙述动作词密度），2026-10-24 修正：此前误存了全篇 action_density 区间，导致 gate_runner 映射后边界错位。年代 [10.92, 41.14] / 爽文 [8.71, 54.05]，均从 42 章七猫签约样本实算。"
+ }
+}

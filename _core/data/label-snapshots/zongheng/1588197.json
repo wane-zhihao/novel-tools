@@ -1,0 +1,19 @@
+{
+ "platform": "zongheng",
+ "book_id": "1588197",
+ "url": "https://book.zongheng.com/book/1588197.html",
+ "fetched": "2026-11-08",
+ "html_sha256": "34d2c521423c19b0343b4b7b5c3fc370a8218d36565a67e9dc2f8b5e032dd761",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "platform": "zongheng",
+  "signed_label": true,
+  "signed_evidence_text": "已签约",
+  "status": "连载中",
+  "category": "都市",
+  "author": "蒜味西瓜",
+  "title": "红妆贵人",
+  "latest_chapter": "第242章 执法堂索命",
+  "cross_check": "AGREE"
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "date": "2026-11-11",
+ "n_books": 116,
+ "K_grid": [
+  1.2,
+  1.5,
+  2.0,
+  3.0
+ ],
+ "results": [
+  {
+   "K": 1.2,
+   "book": {
+    "n_dropped_total": 115,
+    "n_dropped_per_fold": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "fp_rate": 0.0678,
+    "detection": 0.4912,
+    "signed_judged": 59,
+    "unsigned_judged": 57
+   },
+   "genre": {
+    "n_dropped_total": 3,
+    "n_dropped_per_fold": [
+     1,
+     1,
+     1,
+     0
+    ],
+    "fp_rate": 0.1017,
+    "detection": 0.5,
+    "signed_judged": 59,
+    "unsigned_judged": 52
+   },
+   "overfit_passed": true,
+   "full_sample_bounds": {
+    "dlg": [
+     0.103,
+     0.5944
+    ],
+    "emo_d": [
+     0.2752,
+     0.9632
+    ],
+    "n_dropped": 1,
+    "dropped_emo_d": [
+     0.04
+    ]
+   }
+  },
+  {
+   "K": 1.5,
+   "book": {
+    "n_dropped_total": 115,
+    "n_dropped_per_fold": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "fp_rate": 0.0678,
+    "detection": 0.4912,
+    "signed_judged": 59,
+    "unsigned_judged": 57
+   },
+   "genre": {
+    "n_dropped_total": 3,
+    "n_dropped_per_fold": [
+     1,
+     1,
+     1,
+     0
+    ],
+    "fp_rate": 0.1017,
+    "detection": 0.5,
+    "signed_judged": 59,
+    "unsigned_judged": 52
+   },
+   "overfit_passed": true,
+   "full_sample_bounds": {
+    "dlg": [
+     0.103,
+     0.5944
+    ],
+    "emo_d": [
+     0.2752,
+     0.9632
+    ],
+    "n_dropped": 1,
+    "dropped_emo_d": [
+     0.04
+    ]
+   }
+  },
+  {
+   "K": 2.0,
+   "book": {
+    "n_dropped_total": 115,
+    "n_dropped_per_fold": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "fp_rate": 0.0678,
+    "detection": 0.4912,
+    "signed_judged": 59,
+    "unsigned_judged": 57
+   },
+   "genre": {
+    "n_dropped_total": 3,
+    "n_dropped_per_fold": [
+     1,
+     1,
+     1,
+     0
+    ],
+    "fp_rate": 0.1017,
+    "detection": 0.5,
+    "signed_judged": 59,
+    "unsigned_judged": 52
+   },
+   "overfit_passed": true,
+   "full_sample_bounds": {
+    "dlg": [
+     0.103,
+     0.5944
+    ],
+    "emo_d": [
+     0.2752,
+     0.9632
+    ],
+    "n_dropped": 1,
+    "dropped_emo_d": [
+     0.04
+    ]
+   }
+  },
+  {
+   "K": 3.0,
+   "book": {
+    "n_dropped_total": 115,
+    "n_dropped_per_fold": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "fp_rate": 0.0678,
+    "detection": 0.4912,
+    "signed_judged": 59,
+    "unsigned_judged": 57
+   },
+   "genre": {
+    "n_dropped_total": 3,
+    "n_dropped_per_fold": [
+     1,
+     1,
+     1,
+     0
+    ],
+    "fp_rate": 0.1017,
+    "detection": 0.5,
+    "signed_judged": 59,
+    "unsigned_judged": 52
+   },
+   "overfit_passed": true,
+   "full_sample_bounds": {
+    "dlg": [
+     0.103,
+     0.5944
+    ],
+    "emo_d": [
+     0.2752,
+     0.9632
+    ],
+    "n_dropped": 1,
+    "dropped_emo_d": [
+     0.04
+    ]
+   }
+  }
+ ],
+ "chosen_by_prereg": 1.2,
+ "prereg": {
+  "rule": "比値法剔下界孤立点：只要 min*K <= second_min 就剔掉 min，重复",
+  "selection": "在「过拟合检查通过」的 K 里选留一题材误伤率最低的",
+  "why_ratio_not_mad": "样本只有 59 本，MAD 自身受离群点影响；比值法的判据是一句人能验证的话；比值法在折内自适应（留出都市时不剔）。"
+ },
+ "finding_vs_fixed_trim": {
+  "fixed_k1": "旧实现固定剔 1 本 → 都市折剔掉的是 0.275（比值 1.05，不是孤立点）",
+  "ratio_rule": "按比值规则，都市折不剔（0.275 与 0.288 比值 1.05 < K）"
+ }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "fanqie-platform",
+  "version": "0.1.0",
+  "description": "番茄小说写作与投稿准备：题材定位、可选悬念组织、正文复核。平台资格按作品后台核验。独立于七猫仓库。",
+  "author": "Wane-",
+  "created": "2026-10-23",
+  "platform": "fanqie",
+
+  "requires": {
+    "core": "../_core",
+    "core_version": "0.1.0",
+    "python": ">=3.10"
+  },
+
+  "entry": "skills/fanqie-write/SKILL.md",
+
+  "skills": [
+    { "name": "fanqie-write", "path": "skills/fanqie-write", "description": "番茄写作与投稿全流程 W0–W8" }
+  ],
+
+  "agents": [
+    { "name": "platform-scout", "path": "agents/platform-scout.md", "stage": "W0", "role": "题材定位与首秀计划参考" },
+    { "name": "hook-designer", "path": "agents/hook-designer.md", "stage": "W3-W4", "role": "钩子与爽点设计" },
+    { "name": "prose-writer", "path": "agents/prose-writer.md", "stage": "W5", "role": "正文写手" },
+    { "name": "retention-doctor", "path": "agents/retention-doctor.md", "stage": "W7", "role": "留存诊断与定点改写" },
+    { "name": "submission-auditor", "path": "agents/submission-auditor.md", "stage": "W8", "role": "投稿与首秀前预检" }
+  ],
+
+  "commands": [
+    {
+      "name": "fanqie-gate",
+      "description": "查看番茄本地文本提示（advisory）",
+      "run": "python ../_core/tools/gate_runner.py --platform . 正文/第*.md"
+    },
+    {
+      "name": "fanqie-probe",
+      "description": "输出各章文风指纹",
+      "run": "python ../_core/tools/style_probe.py 正文/第*.md"
+    }
+  ],
+
+  "harness": {
+    "harness_version": "0.3.0",
+    "config": "harness/gates.json",
+    "style_anchor": "harness/style-anchor.json",
+    "doc": "harness/HARNESS.md",
+    "status": "uncalibrated_advisory",
+    "extra": "S7 未揭晓期待清单（项目内可选上下文槽）"
+  },
+
+  "workflow": "workflow/WORKFLOW.md",
+
+  "data": {
+    "thresholds": "config/thresholds.json",
+    "corpus": "corpus/",
+    "corpus_count": 271,
+    "corpus_chars": 1000834,
+    "submissions": "投稿包/"
+  },
+
+  "isolation": {
+    "rule": "不得引用另一平台仓库的任何路径或阈值",
+    "verified_path_deps": 0,
+    "critical_difference": "两个平台分别维护资料；本仓库的统计值为 advisory，不从跨平台样本推断平台偏好"
+  },
+
+  "known_gaps": [
+    "文风统计区间未以足量番茄签约/拒稿正文校准，均为 advisory",
+    "爽点/钩子密度未脚本化——番茄核心指标却最不可自动化",
+    "悬念接力表只有设计，未实现",
+    "完读率/追读率是发布后平台指标，文本统计不能替代或预测"
+  ]
+}

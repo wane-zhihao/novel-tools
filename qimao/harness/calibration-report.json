@@ -1,0 +1,108 @@
+{
+ "positive_count": 42,
+ "negative_count": 0,
+ "metrics": {
+  "paragraphs_per_1000": {
+   "p05": 37.9,
+   "median": 46.0,
+   "p95": 58.8,
+   "min": 33.1,
+   "max": 63.7,
+   "mean": 46.64,
+   "stdev": 7.06
+  },
+  "sent_len_median": {
+   "p05": 12.0,
+   "median": 17.0,
+   "p95": 22,
+   "min": 11.0,
+   "max": 27,
+   "mean": 16.71,
+   "stdev": 3.15
+  },
+  "dialog_ratio": {
+   "p05": 0.13,
+   "median": 0.23,
+   "p95": 0.44,
+   "min": 0.05,
+   "max": 0.46,
+   "mean": 0.25,
+   "stdev": 0.1
+  },
+  "de_per_1000": {
+   "p05": 18.35,
+   "median": 31.66,
+   "p95": 48.6,
+   "min": 9.31,
+   "max": 52.76,
+   "mean": 31.62,
+   "stdev": 9.94
+  },
+  "long_sent_ratio": {
+   "p05": 0.01,
+   "median": 0.07,
+   "p95": 0.21,
+   "min": 0.0,
+   "max": 0.3,
+   "mean": 0.08,
+   "stdev": 0.06
+  },
+  "short_para_ratio": {
+   "p05": 0.77,
+   "median": 0.91,
+   "p95": 0.99,
+   "min": 0.7,
+   "max": 0.99,
+   "mean": 0.9,
+   "stdev": 0.07
+  },
+  "c_short_chain_max": {
+   "p05": 2,
+   "median": 3.0,
+   "p95": 5,
+   "min": 1,
+   "max": 7,
+   "mean": 2.98,
+   "stdev": 1.18
+  },
+  "sent_len_cv": {
+   "p05": 0.48,
+   "median": 0.68,
+   "p95": 0.91,
+   "min": 0.39,
+   "max": 0.99,
+   "mean": 0.66,
+   "stdev": 0.13
+  },
+  "classical_per_1000": {
+   "p05": 4.28,
+   "median": 8.21,
+   "p95": 14.03,
+   "min": 3.89,
+   "max": 17.99,
+   "mean": 9.04,
+   "stdev": 3.11
+  }
+ },
+ "discrimination": null,
+ "discrimination_status": "invalid_cross_platform_inputs",
+ "discrimination_note": "No Qimao rejected-work samples are present. Historical discrimination results used two chapters from a Zongheng-rejected work, so prior positive_pass_rate, catches_negative, and verdict fields were not valid evidence of Qimao signing discrimination and are removed.",
+ "historical_descriptive_ranges_not_targets": {
+  "paragraphs_per_1000": [
+   37.9,
+   58.8
+  ],
+  "sent_len_median": [
+   12.0,
+   22
+  ],
+  "dialog_ratio": [
+   0.13,
+   0.44
+  ],
+  "de_per_1000": [
+   18.35,
+   48.6
+  ]
+ }
+}

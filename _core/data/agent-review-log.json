@@ -1,0 +1,219 @@
+{
+ "version": 1,
+ "provenance_levels": {
+  "platform_agent": "现行注册 agent 提示词所出复核；唯一可进 eligible 路径的层",
+  "pipeline_historical": "works/*/_pipeline 历史流水线 judge 产物（模型/提示词≠现行注册 agent）；仅结构参考，不得计入现行 agent 判别力"
+ },
+ "reviews": [
+  {
+   "review_id": "pipeline:顶职:judgments_C1.N15.json",
+   "agent": "pipeline-judge(historical)",
+   "platform": "qimao",
+   "book": "顶职",
+   "outcome_ref": "submission-outcomes.json#2026-10-28-qimao-dingzhi",
+   "chapters": [
+    1
+   ],
+   "provenance": "pipeline_historical",
+   "overall_verdict": "pass",
+   "flagged": false,
+   "blocking_findings": [],
+   "summary": "最可能被七猫编辑拒稿的3个理由：1）前200字冲突落在职场撵人/试用期不合格，缺少生死级或重大利益的强张力，易被判为慢热职场文；2）前段谈判拉扯与内心独白偏多，核心悬念（空单陷害、三号店崩岗60天）直到章末才亮出，钩子前置不足；3）反派高峻形象扁平、主角被构陷的动因（谁改数据、为何选中他）未给足，冲突驱动力偏弱。但按首章铁律逐条核对：前200字有明确冲突（被撵工位并指改数据）、核心困境已交代（被陷害+被迫接崩岗）、章末有钩子（空单来源、三号店未知），均达标且无需改前序章；删除测试项本章动作几乎全配因果/心理/细节判断，无≥3句纯动作链，直接pass。综合判 pass。",
+   "reason_alignment": {
+    "agent_assessed": null,
+    "human_confirmed": null
+   },
+   "source_file": "works/顶职/_pipeline/judgments_C1.N15.json"
+  },
+  {
+   "review_id": "pipeline:顶职:judgments_C3.N15.json",
+   "agent": "pipeline-judge(historical)",
+   "platform": "qimao",
+   "book": "顶职",
+   "outcome_ref": "submission-outcomes.json#2026-10-28-qimao-dingzhi",
+   "chapters": [
+    3
+   ],
+   "provenance": "pipeline_historical",
+   "overall_verdict": "pass",
+   "flagged": false,
+   "blocking_findings": [],
+   "summary": "最可能被七猫编辑拒稿的3个理由：一、第3章节奏偏慢，核心冲突靠字迹比对与台账细节推进，爽点集中在下半段，前半段拉扯略拖；二、冲突升级主要靠上级压制，主角一句「咽了回去」，缺少即时反击，爽感兑现不足；三、三章闭环只到「核签栏另有其人」，未给出可立即验证的下一钩子，追读拉力偏弱。裁决：黄金三章闭环成立——第3章有反转（马洪波改口、核签栏另有其人）、冲突由门店升至营运中心、主线可一句话说清（沈砚追查交接单上非己签字并逼近核签人背后关系），判pass。",
+   "reason_alignment": {
+    "agent_assessed": null,
+    "human_confirmed": null
+   },
+   "source_file": "works/顶职/_pipeline/judgments_C3.N15.json"
+  },
+  {
+   "review_id": "pipeline:顶职:judgments_N04.json",
+   "agent": "pipeline-judge(historical)",
+   "platform": "qimao",
+   "book": "顶职",
+   "outcome_ref": "submission-outcomes.json#2026-10-28-qimao-dingzhi",
+   "chapters": null,
+   "provenance": "pipeline_historical",
+   "overall_verdict": "pass",
+   "flagged": false,
+   "blocking_findings": [],
+   "summary": "选题已正面回应N04三项fail：素材白名单彻底剥离年代物质名词、10%创新落到开篇200/600字与三章反转的可指认位置、账本工分雷区整体删除并将数字密度压到18以内。都市/系统/脑洞全在男频收稿列表，不命中错配信号，骨架复用榜单验证过的爽文结构，风险可控，可予通过。",
+   "reason_alignment": {
+    "agent_assessed": null,
+    "human_confirmed": null
+   },
+   "source_file": "works/顶职/_pipeline/judgments_N04.json"
+  },
+  {
+   "review_id": "pipeline:顶职:judgments_N06.json",
+   "agent": "pipeline-judge(historical)",
+   "platform": "qimao",
+   "book": "顶职",
+   "outcome_ref": "submission-outcomes.json#2026-10-28-qimao-dingzhi",
+   "chapters": null,
+   "provenance": "pipeline_historical",
+   "overall_verdict": "pass",
+   "flagged": false,
+   "blocking_findings": [],
+   "summary": "五个文件齐全。角色全部采用「名字/一句话动机/核心困境/与主角关系」四项固定写法，反派有算盘、盟友有代价，无纯工具人，动机明确。世界观只有一条超自然规则（顶职契约），其余全部落到现实职场规则，并写明系统不许扩容，未过度庞杂。文风以爽文组为执行基准、年代组仅为对照标尺，短句碎段、显式因果、数字进对话，与年代基准兼容而不混用。风险主要在于题材辨识与数字密度，但均已在设定中封口，可予通过。",
+   "reason_alignment": {
+    "agent_assessed": null,
+    "human_confirmed": null
+   },
+   "source_file": "works/顶职/_pipeline/judgments_N06.json"
+  },
+  {
+   "review_id": "pipeline:顶职:judgments_N08.json",
+   "agent": "pipeline-judge(historical)",
+   "platform": "qimao",
+   "book": "顶职",
+   "outcome_ref": "submission-outcomes.json#2026-10-28-qimao-dingzhi",
+   "chapters": null,
+   "provenance": "pipeline_historical",
+   "overall_verdict": "pass",
+   "flagged": false,
+   "blocking_findings": [],
+   "summary": "经排查三个可能拒稿点均不成立：①主线一句话已说清主角要做什么（顶岗翻正清债拿权限）与谁在挡（郑维明持证据与人事建议权），核心判据通过；②悬念接力表全卷最低并行钩子 2 ＞ 1.75，揭晓与跨幕埋钩逐章对照未发现大悬念解决后 3 章内无新钩接入的空窗；③仅存跨卷悬置钩属第二卷兑现，不构成本卷硬伤。裁决 pass。",
+   "reason_alignment": {
+    "agent_assessed": null,
+    "human_confirmed": null
+   },
+   "source_file": "works/顶职/_pipeline/judgments_N08.json"
+  },
+  {
+   "review_id": "agent:qimao:fluency-reviewer:顶职:2026-11-06",
+   "agent": "fluency-reviewer",
+   "platform": "qimao",
+   "book": "顶职",
+   "outcome_ref": "submission-outcomes.json#2026-10-28-qimao-dingzhi",
+   "chapters": [
+    1,
+    2,
+    3
+   ],
+   "provenance": "platform_agent",
+   "overall_verdict": "flagged",
+   "flagged": true,
+   "blocking_findings": [
+    {
+     "criterion": "叙述内部逻辑矛盾（第1章）：问句把已发生顺序说反",
+     "quote": "为什么先动屏幕，再动箱子？",
+     "severity": "blocking"
+    },
+    {
+     "criterion": "物件连续性断链（第1章）：签过的单子从桌面凭空入内袋",
+     "quote": "沈砚把单子留在桌面正中",
+     "severity": "blocking"
+    },
+    {
+     "criterion": "核心道具状态与上一章矛盾（第2章开篇）：交接单三栏状态不一致",
+     "quote": "第二栏三行已经填死，蓝黑笔，三种笔迹",
+     "severity": "blocking"
+    },
+    {
+     "criterion": "场景衔接缺口（第2章开篇）：无地点时间与说话人归属",
+     "quote": "这单我不问你签不签，我问你什么时候到店。",
+     "severity": "blocking"
+    }
+   ],
+   "note_findings": [
+    {
+     "criterion": "细节同句复现",
+     "quote": "靠门那桌有人擦桌子，擦的一直是同一块地方",
+     "severity": "note"
+    },
+    {
+     "criterion": "章末收束装置三连重复",
+     "quote": "那张空单，是谁算着日子放进他抽屉的？",
+     "severity": "note"
+    },
+    {
+     "criterion": "核心钩子语义未落地",
+     "quote": "六十天够做什么？他一时算不出来。",
+     "severity": "note"
+    },
+    {
+     "criterion": "数值不一致：跨日后六十天未递减",
+     "quote": "三项遗留今天只动了半项",
+     "severity": "note"
+    },
+    {
+     "criterion": "第三拍兑现弱：出手成立但无实质负面变化",
+     "quote": "责任待核，四个字，没有名字",
+     "severity": "note"
+    }
+   ],
+   "summary": "三章推进全靠对纸对笔迹；四处 blocking 硬伤（顺序说反/道具断链/三栏矛盾/归属缺失）+ 五处 note；日期链与标点复看无硬伤。所有指标 UNVERIFIED，未作达标依据。",
+   "reason_alignment": {
+    "agent_assessed": "aligned",
+    "note": "三章同模板收尾、冲突只进半步、钩子不推进，与「叙述较为平淡」方向一致；开篇三处硬伤另支持「综合质量一般」。agent 依正文语义判断，未经人工确认。",
+    "human_confirmed": null
+   },
+   "source_file": "session review 2026-11-06 (agent ad105e8d6afc21e86 / ac636720cfa2cd03c)"
+  },
+  {
+   "review_id": "agent:qimao:fluency-reviewer:桃花劫:2026-11-06",
+   "agent": "fluency-reviewer",
+   "platform": "qimao",
+   "book": "桃花劫",
+   "outcome_ref": null,
+   "chapters": [
+    1,
+    2,
+    3
+   ],
+   "provenance": "platform_agent",
+   "overall_verdict": "pass",
+   "flagged": false,
+   "blocking_findings": [],
+   "note_findings": [
+    {
+     "criterion": "衔接：信息引用未展示的场合",
+     "quote": "昨夜中场休息时，田甜把贺雪找他的事说了。",
+     "severity": "note"
+    },
+    {
+     "criterion": "省略场景承载关键信息",
+     "quote": "田甜昨夜跟我说，她以后还会找我，还会拉上贺雪",
+     "severity": "note"
+    },
+    {
+     "criterion": "句法粘连需回读",
+     "quote": "而贺雪找男人，朱文秀有一种莫名的黑暗心理",
+     "severity": "note"
+    },
+    {
+     "criterion": "措辞异常轻微顿挫",
+     "quote": "肖义权先都给她吓了一跳。",
+     "severity": "note"
+    }
+   ],
+   "summary": "开篇钩子、时间推进与因果链可跟读，第3章爽点三拍完备；4 处 note 不阻碍理解，无 blocking。指标均未验证，未作达标依据。",
+   "reason_alignment": {
+    "agent_assessed": null,
+    "note": "签约书无编辑理由可对齐。",
+    "human_confirmed": null
+   },
+   "source_file": "session review 2026-11-06 (agent ad105e8d6afc21e86 / ac636720cfa2cd03c)"
+  }
+ ]
+}

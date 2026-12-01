@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1480487",
+ "url": "https://book.zongheng.com/book/1480487.html",
+ "fetched": "2026-11-08",
+ "html_sha256": "d8d79f9ae7fea24897a314a77841e7dd48d8ffc9f24c451302d14d5443c8904d",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": false,
+  "status": "已完结",
+  "author": "人间寄雪",
+  "category": "现代言情",
+  "title": "京夜难眠"
+ }
+}

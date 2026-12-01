@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-11",
+  "why": "密度闸门在留一题材口径下误伤率 27.3%（逐本留一 17.6%），根因是校准集题材失衡：签约 20 本里都市占 11。本计划按题材从纵横书库补齐「同题材签约正例」，并从**同一题材页**抓未签约负例做配对。",
+  "notes": [
+    "书库 URL 第 1 槽是作品分类 categoryId（8101…8111），第 3 槽 b 才是频道；2026-11-11 修复前 --channel 被填进第 1 槽，题材筛选从未生效。",
+    "抓取页按题材 100% 纯净（实测 c8104 → 50/50 历史）。",
+    "每个条目一个独立子进程，各自遵守 MAX_REQUESTS=200 / MIN_INTERVAL=1.5s。",
+    "skip_known 默认开：已入库的 book_id 不重复抓，保证样本独立性。",
+    "题材页里已签约占比极高（约 93%），所以正例容易凑；负例需多翻页。",
+    "留一题材检验要求每个题材**正负例都不少于 5 本**才参与统计，否则该题材被跳过——所以正负例都要补。",
+    "冒烟测试已入库 3 本武侠仙侠签约书（剑来 / 百岁修仙 / 大道仙种），计划里不重复抓（skip_known 自动跳过）。"
+  ],
+  "known_defect": "**本次计划正例扫页 1–2、负例扫页 1–4，页码来源不同。** 书库按更新时间排序，若签约书更新更频繁，它们会更靠前，于是「签约 vs 未签约」的差别里可能混进「第 1 页 vs 第 4 页」的差别。离线检验（见 data/harvest-frame-confound-2026-11-11.md）未发现该混杂的证据：旧+新同题材合并后 AUC 上升、闸门在两批上的异常组精度完全一致。但**直接检验（同页内标签与指标的关联）因纵横限流未完成**。下次扩样必须让正负例扫完全相同的 (题材, 页码) 组合。",
+  "next_time_rule": "正例与负例必须扫完全相同的 (题材, 页码) 组合。正例扫 1–4 页，则负例也扫 1–4 页。",
+  "entries": [
+    {
+      "category": "历史",
+      "pages": "1-2",
+      "limit": 10,
+      "want": "signed",
+      "out_sub": "positive_store"
+    },
+    {
+      "category": "武侠仙侠",
+      "pages": "1-2",
+      "limit": 8,
+      "want": "signed",
+      "out_sub": "positive_store"
+    },
+    {
+      "category": "玄幻奇幻",
+      "pages": "1-2",
+      "limit": 8,
+      "want": "signed",
+      "out_sub": "positive_store"
+    },
+    {
+      "category": "都市",
+      "pages": "1-2",
+      "limit": 10,
+      "want": "signed",
+      "out_sub": "positive_store"
+    },
+    {
+      "category": "历史",
+      "pages": "1-4",
+      "limit": 8,
+      "want": "unsigned",
+      "out_sub": "negative_unsigned"
+    },
+    {
+      "category": "武侠仙侠",
+      "pages": "1-4",
+      "limit": 8,
+      "want": "unsigned",
+      "out_sub": "negative_unsigned"
+    },
+    {
+      "category": "玄幻奇幻",
+      "pages": "1-3",
+      "limit": 6,
+      "want": "unsigned",
+      "out_sub": "negative_unsigned"
+    },
+    {
+      "category": "都市",
+      "pages": "1-3",
+      "limit": 6,
+      "want": "unsigned",
+      "out_sub": "negative_unsigned"
+    }
+  ]
+}

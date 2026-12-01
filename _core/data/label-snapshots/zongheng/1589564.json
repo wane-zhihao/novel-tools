@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1589564",
+ "url": "https://book.zongheng.com/book/1589564.html",
+ "fetched": "2026-11-11",
+ "html_sha256": "c76e87223cfe8945dbb8d3bc004d3371c6826352f2cfb0db4d638732e52d9c91",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": false,
+  "status": "已完结",
+  "author": "hanwei168",
+  "category": "武侠仙侠",
+  "title": "悟空尘世游"
+ }
+}

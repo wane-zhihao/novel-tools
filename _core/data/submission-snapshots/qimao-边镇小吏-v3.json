@@ -1,0 +1,120 @@
+{
+ "snapshot_id": "qimao-边镇小吏-v3",
+ "platform": "qimao",
+ "title": "边镇小吏",
+ "book_path": "F:\\小说\\_sandbox\\边镇小吏",
+ "fingerprint": {
+  "chapters": [
+   {
+    "file": "第001章_这账不对.md",
+    "sha256": "3a884ff0d826533cdf7e86197427d0bcaa30c1b157e2043d2e961f8ce0e1d446",
+    "chars": 1546
+   },
+   {
+    "file": "第002章_石头的价.md",
+    "sha256": "294b496c63405030b36c6a7030867f4f8ee59c084400b59d5b20a3c54d0cc1e1",
+    "chars": 2743
+   },
+   {
+    "file": "第003章_三百张契.md",
+    "sha256": "bbc01c4448b5c8343275786e722f59d44a19af7a0896fe3a2473ffa8c88280c5",
+    "chars": 2765
+   },
+   {
+    "file": "第004章_报实账.md",
+    "sha256": "67f88d3bc98ba0ec1fe305d8037d16b57c400556bfbc098d5fc2f7b69b9a9d65",
+    "chars": 2456
+   },
+   {
+    "file": "第005章_一盘米.md",
+    "sha256": "054853ca26c27ccee72745d43dbdf3c247c6e803e581513471902a7523522970",
+    "chars": 2692
+   },
+   {
+    "file": "第006章_粮库盘点.md",
+    "sha256": "beca3fcb7e0b43d21ac0e19e7a4fd898d8d0956888d1005b66aa223d6d6667c7",
+    "chars": 2510
+   },
+   {
+    "file": "第007章_死人手印.md",
+    "sha256": "25e42cc83547ab91ff413c07fdd1078f818d678c42262a2373a85f6a2b045a75",
+    "chars": 3010
+   },
+   {
+    "file": "第008章_少一只耳朵.md",
+    "sha256": "0728cc88599ccd0a0c81322693116bdf10e69fbe3962577baa68c2850735e2d9",
+    "chars": 3065
+   },
+   {
+    "file": "第009章_都尉回来了.md",
+    "sha256": "68c43ff22debf94dc018294d77b406c07dc69f7fda550d6eb760bac746579f6d",
+    "chars": 4038
+   }
+  ],
+  "n_chapters": 9,
+  "book_sha256": "6ef75f5b54e70230ef2c2fb234f024977c782cc9b5c69394e0ac88e0f0990b34",
+  "total_chars": 24825
+ },
+ "tool_output": {
+  "ok": true,
+  "errors": [],
+  "density_gate": {
+   "group": "E",
+   "reason": "在签约书取值范围内",
+   "density": {
+    "dlg": 0.5373,
+    "emo_d": 0.4563,
+    "paragraphs": 938,
+    "dialog_paragraphs": 504
+   },
+   "bounds": {
+    "dlg": [
+     0.103,
+     0.5944
+    ],
+    "emo_d": [
+     0.2661,
+     0.9632
+    ],
+    "n_signed": 59,
+    "trimmed_lower": true
+   },
+   "group_signing_rate": "55/84 = 65%",
+   "platform": "qimao",
+   "platform_warning": "本稿平台为 qimao，但校准集是纵横 → 组别不可移植。校准集全部来自**纵横**。七猫的签约书分布形状不同：七猫 14 本签约书 dlg 全 ≤ 0.417，而纵横签约书 dlg 到 0.594。实测同一稿子两组界给出**不同组别**（《顶职》纵横判 C、七猫界判 A；《边镇小吏》纵横判 E、七猫界判 A）。所以对非纵横稿，本组别**不可移植**。",
+   "flagged_chapters": []
+  },
+  "pipeline": {
+   "verdict": "PENDING_HUMAN_LITERARY_REVIEW",
+   "stages": [
+    {
+     "stage": "P0-机械缺陷",
+     "passed": true,
+     "skipped": null
+    },
+    {
+     "stage": "P1-节奏门槛",
+     "passed": true,
+     "skipped": null
+    },
+    {
+     "stage": "P2-归因定位",
+     "passed": null,
+     "skipped": null
+    },
+    {
+     "stage": "P3-文学检查",
+     "passed": null,
+     "skipped": false
+    }
+   ]
+  }
+ },
+ "gate_semantics": "本快照记录的是「按同框签约样本的密度区间，这本书落在范围外/范围内」。**这不是签约预测**：校准样本的语义是 signed vs unsigned（已签约 vs 已发布未签约），不是 signed vs rejected（签约 vs 被拒稿）。未签约 ≠ 被拒（可能未申请、仍在审核或停更）。E 组只表示「无法进一步定位」，不表示合格。",
+ "created_at": "2026-11-12T06:19:13",
+ "created_by": {
+  "tool": "submission_snapshot.py",
+  "tool_sha256": "a12a88f9cb162cf9"
+ },
+ "schema_version": 2
+}

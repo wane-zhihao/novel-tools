@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1357504",
+ "url": "https://book.zongheng.com/book/1357504.html",
+ "fetched": "2026-11-08",
+ "html_sha256": "b20ab5bd88e8e6ab585e44544613237c771efa88ee68aaa068d28d8c394c45f2",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": false,
+  "status": "已完结",
+  "author": "fishhh",
+  "category": "幻想言情",
+  "title": "祸仙"
+ }
+}

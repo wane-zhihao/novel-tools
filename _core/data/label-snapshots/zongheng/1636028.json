@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1636028",
+ "url": "https://book.zongheng.com/book/1636028.html",
+ "fetched": "2026-11-11",
+ "html_sha256": "407a8672f913da60a2a58a46c70f3eef1b168fcd43af1eb9d01911e32adb705b",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": false,
+  "status": "已完结",
+  "author": "Mdcant",
+  "category": "武侠仙侠",
+  "title": "我明明很弱，怎么又给怪秒了"
+ }
+}

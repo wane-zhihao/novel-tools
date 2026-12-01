@@ -1,0 +1,17 @@
+{
+ "tool": "agent_calibration.py",
+ "version": 1,
+ "platform": "fanqie",
+ "scope_note": "agent 复核的配对校准。eligible 路径只认 provenance=platform_agent；pipeline_historical 永不分入判别力统计。账本一致性需人工确认可绝不为假。",
+ "based_on": {
+  "discrimination_inputs_fingerprint": "560c6581879f876e7491bd2a64863761ebf0c39b3d1c0dba3a3d908c8e37e267",
+  "review_log_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+ },
+ "thresholds": {
+  "min_neg_books": 3,
+  "min_pos_books": 6,
+  "hit": 0.8,
+  "kill": 0.1
+ },
+ "agents": []
+}

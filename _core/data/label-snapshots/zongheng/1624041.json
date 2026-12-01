@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1624041",
+ "url": "https://book.zongheng.com/book/1624041.html",
+ "fetched": "2026-11-11",
+ "html_sha256": "710d60217747f240a42dd37bb303814ee2d6109e2fead52990c1627467ee7d87",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": false,
+  "status": "已完结",
+  "author": "小力",
+  "category": "武侠仙侠",
+  "title": "木生于野"
+ }
+}

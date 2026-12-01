@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1495353",
+ "url": "https://book.zongheng.com/book/1495353.html",
+ "fetched": "2026-11-11",
+ "html_sha256": "07577390839117e2e94f6a6bd4fa32c0175a0b2630eafed7eae3776968a19b65",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": true,
+  "status": "已完结",
+  "author": "东北大仙儿",
+  "category": "历史",
+  "title": "边塞狂徒"
+ }
+}

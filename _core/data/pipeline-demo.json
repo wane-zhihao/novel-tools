@@ -1,0 +1,258 @@
+{
+ "book": "边镇小吏",
+ "stages": [
+  {
+   "stage": "P0-机械缺陷",
+   "passed": true,
+   "characters": 20008,
+   "chapters": 9,
+   "blocks": [],
+   "note": "完整机械检查请另跑 qimao_check.py。"
+  },
+  {
+   "stage": "P1-节奏门槛",
+   "passed": true,
+   "metrics": {
+    "avg_emotion_pct": {
+     "value": 37.4,
+     "floor": 25.7,
+     "pass": true,
+     "signed_median": 56.35,
+     "gap": 0.0
+    },
+    "short_para_ratio": {
+     "value": 0.874,
+     "floor": 0.569,
+     "pass": true,
+     "signed_median": 0.921,
+     "gap": 0.0
+    },
+    "causal_per_1000": {
+     "value": 1.606,
+     "floor": 0.34,
+     "pass": true,
+     "signed_median": 2.25,
+     "gap": 0.0
+    }
+   },
+   "failed_metrics": [],
+   "provenance": {
+    "n_books": 49,
+    "signed_passing": "20/20",
+    "unsigned_passing": "10/29",
+    "loo_accuracy": 0.755
+   },
+   "note": "阈值 = 签约书在该项的最小值，语义是「签约书从不低于这条线」。过了不等于能签（必要不充分）；没过基本没戏。"
+  },
+  {
+   "stage": "P2-归因定位",
+   "passed": true,
+   "density_gate": {
+    "stage": "密度闸门",
+    "passed": false,
+    "group": "A",
+    "reason": "对话段占比 0.508 高于签约书上界 0.377",
+    "density": {
+     "dlg": 0.5085,
+     "emo_d": 0.4612,
+     "paragraphs": 938,
+     "dialog_paragraphs": 477
+    },
+    "bounds": {
+     "dlg": [
+      0.0351,
+      0.3767
+     ],
+     "emo_d": [
+      0.2292,
+      1.0
+     ],
+     "n_signed": 20
+    },
+    "group_signing_rate": "0/4 = 0%",
+    "flagged_chapters": [
+     {
+      "dlg": 0.505,
+      "emo_d": 0.4902,
+      "paragraphs": 101,
+      "dialog_paragraphs": 51,
+      "file": "第002章_石头的价.md",
+      "why": "dlg 0.505 > 0.377"
+     },
+     {
+      "dlg": 0.4896,
+      "emo_d": 0.5745,
+      "paragraphs": 96,
+      "dialog_paragraphs": 47,
+      "file": "第003章_三百张契.md",
+      "why": "dlg 0.490 > 0.377"
+     },
+     {
+      "dlg": 0.5111,
+      "emo_d": 0.413,
+      "paragraphs": 90,
+      "dialog_paragraphs": 46,
+      "file": "第004章_报实账.md",
+      "why": "dlg 0.511 > 0.377"
+     },
+     {
+      "dlg": 0.4941,
+      "emo_d": 0.4286,
+      "paragraphs": 85,
+      "dialog_paragraphs": 42,
+      "file": "第005章_一盘米.md",
+      "why": "dlg 0.494 > 0.377"
+     },
+     {
+      "dlg": 0.4318,
+      "emo_d": 0.4737,
+      "paragraphs": 88,
+      "dialog_paragraphs": 38,
+      "file": "第006章_粮库盘点.md",
+      "why": "dlg 0.432 > 0.377"
+     },
+     {
+      "dlg": 0.5603,
+      "emo_d": 0.4615,
+      "paragraphs": 116,
+      "dialog_paragraphs": 65,
+      "file": "第007章_死人手印.md",
+      "why": "dlg 0.560 > 0.377"
+     },
+     {
+      "dlg": 0.5333,
+      "emo_d": 0.4444,
+      "paragraphs": 135,
+      "dialog_paragraphs": 72,
+      "file": "第008章_少一只耳朵.md",
+      "why": "dlg 0.533 > 0.377"
+     },
+     {
+      "dlg": 0.5549,
+      "emo_d": 0.4375,
+      "paragraphs": 173,
+      "dialog_paragraphs": 96,
+      "file": "第009章_都尉回来了.md",
+      "why": "dlg 0.555 > 0.377"
+     }
+    ],
+    "chapter_densities": [
+     {
+      "dlg": 0.3704,
+      "emo_d": 0.45,
+      "paragraphs": 54,
+      "dialog_paragraphs": 20,
+      "file": "第001章_这账不对.md"
+     },
+     {
+      "dlg": 0.505,
+      "emo_d": 0.4902,
+      "paragraphs": 101,
+      "dialog_paragraphs": 51,
+      "file": "第002章_石头的价.md"
+     },
+     {
+      "dlg": 0.4896,
+      "emo_d": 0.5745,
+      "paragraphs": 96,
+      "dialog_paragraphs": 47,
+      "file": "第003章_三百张契.md"
+     },
+     {
+      "dlg": 0.5111,
+      "emo_d": 0.413,
+      "paragraphs": 90,
+      "dialog_paragraphs": 46,
+      "file": "第004章_报实账.md"
+     },
+     {
+      "dlg": 0.4941,
+      "emo_d": 0.4286,
+      "paragraphs": 85,
+      "dialog_paragraphs": 42,
+      "file": "第005章_一盘米.md"
+     },
+     {
+      "dlg": 0.4318,
+      "emo_d": 0.4737,
+      "paragraphs": 88,
+      "dialog_paragraphs": 38,
+      "file": "第006章_粮库盘点.md"
+     },
+     {
+      "dlg": 0.5603,
+      "emo_d": 0.4615,
+      "paragraphs": 116,
+      "dialog_paragraphs": 65,
+      "file": "第007章_死人手印.md"
+     },
+     {
+      "dlg": 0.5333,
+      "emo_d": 0.4444,
+      "paragraphs": 135,
+      "dialog_paragraphs": 72,
+      "file": "第008章_少一只耳朵.md"
+     },
+     {
+      "dlg": 0.5549,
+      "emo_d": 0.4375,
+      "paragraphs": 173,
+      "dialog_paragraphs": 96,
+      "file": "第009章_都尉回来了.md"
+     }
+    ],
+    "note": "A/B/C/D 是「拉低签约率」的证据：这些组在 49 本同框样本上签约率 0%–12%。E 组 59%，表示「无法进一步定位」，不表示合格。章级 dlg 单独判别力弱（AUC 0.646），只有在书级已判异常时才用来定位。"
+   },
+   "model_counterfactual": {
+    "base_p": 0.9349,
+    "noise_floor": 0.13,
+    "signal_chapters": []
+   },
+   "note": "密度闸门是可定位的那一层（书级判组 + 逐章定位）；模型反事实受噪声地板限制，只作参考。"
+  },
+  {
+   "stage": "P3-文学检查",
+   "passed": null,
+   "skipped": false,
+   "instruction": "逐条回答下面 5 个是非题；任何一条答「否」→ 按 fail 描述改。",
+   "questions": [
+    {
+     "id": "L1",
+     "name": "具体压过抽象",
+     "question": "挑一段情绪最重的地方：删掉所有形容词后，句子还剩下动作、物件或数字吗？",
+     "fail": "什么都不剩，只有「他很难受」这一类判断",
+     "why": "鲁迅写孔乙己穷，不写「十分潦倒」，写「盘着两腿，下面垫一个蒲包，用草绳在肩上挂住」。"
+    },
+    {
+     "id": "L2",
+     "name": "台词属于这个人",
+     "question": "遮住「某某说」，把这句台词挪到另一个人物名下读一遍——别扭吗？",
+     "fail": "不别扭，谁都能说",
+     "why": "「你查得越清楚，死得越快」，崔明说、刘三说、周敬之说都一样，那就是作者借了嘴。"
+    },
+    {
+     "id": "L3",
+     "name": "每句都在还前文的债",
+     "question": "挑三处你觉得写得好的细节，每处问：删掉它，后文哪一句会塌？",
+     "fail": "三处都塌不了，删了不损失",
+     "why": "孔乙己「排出九文大钱」，后文「摸出四文大钱」——钱的数目和手的姿态同时变了。"
+    },
+    {
+     "id": "L4",
+     "name": "让读者自己算",
+     "question": "情绪最高那一处，作者有没有站出来替读者命名情绪？（「他终于明白」「这一刻他懂了」）",
+     "fail": "有，而且不止一处",
+     "why": "余华写父亲看见女儿尸体，去盖住浴缸边的胸罩——不盖女儿。那个动作比一万字心理描写更狠。"
+    },
+    {
+     "id": "L5",
+     "name": "读完会改变什么",
+     "question": "读完这稿，读者会不会用新的眼光看某样东西？说出是哪样。",
+     "fail": "说不出，或者说出来的跟故事无关",
+     "why": "前四条是手艺，这条是它为什么值得写。契诃夫不解决问题，只让你看见。"
+    }
+   ]
+  }
+ ],
+ "verdict": "READY_FOR_LITERARY_REVIEW"
+}

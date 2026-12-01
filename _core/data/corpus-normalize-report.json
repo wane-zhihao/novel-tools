@@ -1,0 +1,33 @@
+{
+ "date": "2026-11-11",
+ "books": [
+  {
+   "dir": "negative_unsigned\\九劫归元",
+   "chapters": 3,
+   "ascii_quotes": 0,
+   "footer_lines": 0,
+   "dropped_chapters": [
+    "ch001.md",
+    "ch002.md",
+    "ch003.md"
+   ]
+  },
+  {
+   "dir": "negative_unsigned\\腊月桃李四月梅",
+   "chapters": 3,
+   "ascii_quotes": 0,
+   "footer_lines": 0,
+   "dropped_chapters": [
+    "ch001.md",
+    "ch002.md",
+    "ch003.md"
+   ]
+  }
+ ],
+ "totals": {
+  "ascii_quotes": 0,
+  "footer_lines": 0,
+  "short_chapters_dropped": 6,
+  "books_touched": 2
+ }
+}

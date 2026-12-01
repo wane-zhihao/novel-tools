@@ -1,0 +1,745 @@
+{
+ "n_books": 116,
+ "n_signed": 59,
+ "n_unsigned": 57,
+ "n_combos": 58,
+ "preregistration": "data/layout-normalization-preregistration-2026-11-13.md",
+ "main": [
+  {
+   "rule": "Q",
+   "metric": "comma_per_1k",
+   "group": "C",
+   "auc": 0.5129,
+   "auc_directed": 0.5129,
+   "tpr": 0.825,
+   "fpr": 0.881,
+   "fpr_upper95": 0.941,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "comma_per_sent",
+   "group": "B",
+   "auc": 0.5355,
+   "auc_directed": 0.5355,
+   "tpr": 0.807,
+   "fpr": 0.864,
+   "fpr_upper95": 0.93,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "dash_per_1k",
+   "group": "C",
+   "auc": 0.785,
+   "auc_directed": 0.785,
+   "tpr": null,
+   "fpr": null,
+   "fpr_upper95": null,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "dialog_sent_len",
+   "group": "B",
+   "auc": 0.5138,
+   "auc_directed": 0.5138,
+   "tpr": 0.807,
+   "fpr": 0.864,
+   "fpr_upper95": 0.93,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "dialog_sent_ratio",
+   "group": "B",
+   "auc": 0.3452,
+   "auc_directed": 0.6548,
+   "tpr": 0.807,
+   "fpr": 0.695,
+   "fpr_upper95": 0.797,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "dlg",
+   "group": "A",
+   "auc": 0.5629,
+   "auc_directed": 0.5629,
+   "tpr": 0.825,
+   "fpr": 0.898,
+   "fpr_upper95": 0.953,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "ellipsis_per_1k",
+   "group": "C",
+   "auc": 0.2566,
+   "auc_directed": 0.7434,
+   "tpr": 0.807,
+   "fpr": 0.441,
+   "fpr_upper95": 0.567,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "emo_d",
+   "group": "A",
+   "auc": 0.1182,
+   "auc_directed": 0.8818,
+   "tpr": 0.807,
+   "fpr": 0.186,
+   "fpr_upper95": 0.304,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "excl_per_1k",
+   "group": "B",
+   "auc": 0.1585,
+   "auc_directed": 0.8415,
+   "tpr": 0.807,
+   "fpr": 0.237,
+   "fpr_upper95": 0.36,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "excl_sent_ratio",
+   "group": "B",
+   "auc": 0.1534,
+   "auc_directed": 0.8466,
+   "tpr": 0.807,
+   "fpr": 0.203,
+   "fpr_upper95": 0.323,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "func_char_share",
+   "group": "C",
+   "auc": 0.3208,
+   "auc_directed": 0.6792,
+   "tpr": 0.807,
+   "fpr": 0.576,
+   "fpr_upper95": 0.694,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "len_cv",
+   "group": "A",
+   "auc": 0.8724,
+   "auc_directed": 0.8724,
+   "tpr": 0.807,
+   "fpr": 0.203,
+   "fpr_upper95": 0.323,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "long_dialog_sent",
+   "group": "B",
+   "auc": 0.5394,
+   "auc_directed": 0.5394,
+   "tpr": null,
+   "fpr": null,
+   "fpr_upper95": null,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "long_sent_40",
+   "group": "B",
+   "auc": 0.5436,
+   "auc_directed": 0.5436,
+   "tpr": 0.807,
+   "fpr": 0.729,
+   "fpr_upper95": 0.826,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "long_sent_60",
+   "group": "B",
+   "auc": 0.616,
+   "auc_directed": 0.616,
+   "tpr": 0.825,
+   "fpr": 0.525,
+   "fpr_upper95": 0.647,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "mean_para_len",
+   "group": "A",
+   "auc": 0.7425,
+   "auc_directed": 0.7425,
+   "tpr": 0.807,
+   "fpr": 0.322,
+   "fpr_upper95": 0.449,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "period_per_1k",
+   "group": "C",
+   "auc": 0.7267,
+   "auc_directed": 0.7267,
+   "tpr": 0.825,
+   "fpr": 0.542,
+   "fpr_upper95": 0.663,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "q_sent_ratio",
+   "group": "B",
+   "auc": 0.2373,
+   "auc_directed": 0.7627,
+   "tpr": 0.807,
+   "fpr": 0.39,
+   "fpr_upper95": 0.517,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "quest_per_1k",
+   "group": "C",
+   "auc": 0.2798,
+   "auc_directed": 0.7202,
+   "tpr": 0.807,
+   "fpr": 0.424,
+   "fpr_upper95": 0.551,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "quote_char_share",
+   "group": "C",
+   "auc": 0.3458,
+   "auc_directed": 0.6542,
+   "tpr": 0.807,
+   "fpr": 0.525,
+   "fpr_upper95": 0.647,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "sent_len_cv",
+   "group": "B",
+   "auc": 0.4428,
+   "auc_directed": 0.5572,
+   "tpr": 0.807,
+   "fpr": 0.864,
+   "fpr_upper95": 0.93,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "sent_len_mean",
+   "group": "B",
+   "auc": 0.5337,
+   "auc_directed": 0.5337,
+   "tpr": 0.825,
+   "fpr": 0.881,
+   "fpr_upper95": 0.941,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "sent_len_median",
+   "group": "B",
+   "auc": 0.5031,
+   "auc_directed": 0.5031,
+   "tpr": null,
+   "fpr": null,
+   "fpr_upper95": null,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "sent_per_1k",
+   "group": "B",
+   "auc": 0.4663,
+   "auc_directed": 0.5337,
+   "tpr": 0.807,
+   "fpr": 0.881,
+   "fpr_upper95": 0.941,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "short_ratio",
+   "group": "A",
+   "auc": 0.54,
+   "auc_directed": 0.54,
+   "tpr": 0.807,
+   "fpr": 0.814,
+   "fpr_upper95": 0.893,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "short_run",
+   "group": "A",
+   "auc": 0.4115,
+   "auc_directed": 0.5885,
+   "tpr": 0.807,
+   "fpr": 0.847,
+   "fpr_upper95": 0.918,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "short_sent_12",
+   "group": "B",
+   "auc": 0.4663,
+   "auc_directed": 0.5337,
+   "tpr": 0.807,
+   "fpr": 0.949,
+   "fpr_upper95": 0.983,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "turn_per_para",
+   "group": "A",
+   "auc": 0.5458,
+   "auc_directed": 0.5458,
+   "tpr": null,
+   "fpr": null,
+   "fpr_upper95": null,
+   "passed": false
+  },
+  {
+   "rule": "Q",
+   "metric": "very_long_ratio",
+   "group": "A",
+   "auc": 0.8684,
+   "auc_directed": 0.8684,
+   "tpr": 0.807,
+   "fpr": 0.136,
+   "fpr_upper95": 0.245,
+   "passed": true
+  },
+  {
+   "rule": "S",
+   "metric": "comma_per_1k",
+   "group": "C",
+   "auc": 0.5129,
+   "auc_directed": 0.5129,
+   "tpr": 0.825,
+   "fpr": 0.881,
+   "fpr_upper95": 0.941,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "comma_per_sent",
+   "group": "B",
+   "auc": 0.5549,
+   "auc_directed": 0.5549,
+   "tpr": 0.807,
+   "fpr": 0.847,
+   "fpr_upper95": 0.918,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "dash_per_1k",
+   "group": "C",
+   "auc": 0.785,
+   "auc_directed": 0.785,
+   "tpr": null,
+   "fpr": null,
+   "fpr_upper95": null,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "dialog_sent_len",
+   "group": "B",
+   "auc": 0.5507,
+   "auc_directed": 0.5507,
+   "tpr": 0.807,
+   "fpr": 0.831,
+   "fpr_upper95": 0.905,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "dialog_sent_ratio",
+   "group": "B",
+   "auc": 0.3423,
+   "auc_directed": 0.6577,
+   "tpr": 0.807,
+   "fpr": 0.695,
+   "fpr_upper95": 0.797,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "dlg",
+   "group": "A",
+   "auc": 0.3423,
+   "auc_directed": 0.6577,
+   "tpr": 0.807,
+   "fpr": 0.695,
+   "fpr_upper95": 0.797,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "ellipsis_per_1k",
+   "group": "C",
+   "auc": 0.2566,
+   "auc_directed": 0.7434,
+   "tpr": 0.807,
+   "fpr": 0.441,
+   "fpr_upper95": 0.567,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "emo_d",
+   "group": "A",
+   "auc": 0.5,
+   "auc_directed": 0.5,
+   "tpr": null,
+   "fpr": null,
+   "fpr_upper95": null,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "excl_per_1k",
+   "group": "B",
+   "auc": 0.1585,
+   "auc_directed": 0.8415,
+   "tpr": 0.807,
+   "fpr": 0.237,
+   "fpr_upper95": 0.36,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "excl_sent_ratio",
+   "group": "B",
+   "auc": 0.1564,
+   "auc_directed": 0.8436,
+   "tpr": 0.807,
+   "fpr": 0.203,
+   "fpr_upper95": 0.323,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "func_char_share",
+   "group": "C",
+   "auc": 0.3208,
+   "auc_directed": 0.6792,
+   "tpr": 0.807,
+   "fpr": 0.576,
+   "fpr_upper95": 0.694,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "len_cv",
+   "group": "A",
+   "auc": 0.4071,
+   "auc_directed": 0.5929,
+   "tpr": 0.807,
+   "fpr": 0.797,
+   "fpr_upper95": 0.88,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "long_dialog_sent",
+   "group": "B",
+   "auc": 0.5621,
+   "auc_directed": 0.5621,
+   "tpr": null,
+   "fpr": null,
+   "fpr_upper95": null,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "long_sent_40",
+   "group": "B",
+   "auc": 0.559,
+   "auc_directed": 0.559,
+   "tpr": 0.807,
+   "fpr": 0.695,
+   "fpr_upper95": 0.797,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "long_sent_60",
+   "group": "B",
+   "auc": 0.6224,
+   "auc_directed": 0.6224,
+   "tpr": 0.825,
+   "fpr": 0.542,
+   "fpr_upper95": 0.663,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "mean_para_len",
+   "group": "A",
+   "auc": 0.5605,
+   "auc_directed": 0.5605,
+   "tpr": 0.842,
+   "fpr": 0.847,
+   "fpr_upper95": 0.918,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "period_per_1k",
+   "group": "C",
+   "auc": 0.7267,
+   "auc_directed": 0.7267,
+   "tpr": 0.825,
+   "fpr": 0.542,
+   "fpr_upper95": 0.663,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "q_sent_ratio",
+   "group": "B",
+   "auc": 0.2539,
+   "auc_directed": 0.7461,
+   "tpr": 0.807,
+   "fpr": 0.441,
+   "fpr_upper95": 0.567,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "quest_per_1k",
+   "group": "C",
+   "auc": 0.2798,
+   "auc_directed": 0.7202,
+   "tpr": 0.807,
+   "fpr": 0.424,
+   "fpr_upper95": 0.551,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "quote_char_share",
+   "group": "C",
+   "auc": 0.3458,
+   "auc_directed": 0.6542,
+   "tpr": 0.807,
+   "fpr": 0.525,
+   "fpr_upper95": 0.647,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "sent_len_cv",
+   "group": "B",
+   "auc": 0.4071,
+   "auc_directed": 0.5929,
+   "tpr": 0.807,
+   "fpr": 0.797,
+   "fpr_upper95": 0.88,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "sent_len_mean",
+   "group": "B",
+   "auc": 0.5605,
+   "auc_directed": 0.5605,
+   "tpr": 0.842,
+   "fpr": 0.847,
+   "fpr_upper95": 0.918,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "sent_len_median",
+   "group": "B",
+   "auc": 0.5169,
+   "auc_directed": 0.5169,
+   "tpr": 0.93,
+   "fpr": 0.949,
+   "fpr_upper95": 0.983,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "sent_per_1k",
+   "group": "B",
+   "auc": 0.4395,
+   "auc_directed": 0.5605,
+   "tpr": 0.807,
+   "fpr": 0.847,
+   "fpr_upper95": 0.918,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "short_ratio",
+   "group": "A",
+   "auc": 0.4399,
+   "auc_directed": 0.5601,
+   "tpr": 0.807,
+   "fpr": 0.898,
+   "fpr_upper95": 0.953,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "short_run",
+   "group": "A",
+   "auc": 0.4927,
+   "auc_directed": 0.5073,
+   "tpr": null,
+   "fpr": null,
+   "fpr_upper95": null,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "short_sent_12",
+   "group": "B",
+   "auc": 0.4399,
+   "auc_directed": 0.5601,
+   "tpr": 0.807,
+   "fpr": 0.898,
+   "fpr_upper95": 0.953,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "turn_per_para",
+   "group": "A",
+   "auc": 0.6524,
+   "auc_directed": 0.6524,
+   "tpr": 0.807,
+   "fpr": 0.644,
+   "fpr_upper95": 0.754,
+   "passed": false
+  },
+  {
+   "rule": "S",
+   "metric": "very_long_ratio",
+   "group": "A",
+   "auc": 0.5852,
+   "auc_directed": 0.5852,
+   "tpr": null,
+   "fpr": null,
+   "fpr_upper95": null,
+   "passed": false
+  }
+ ],
+ "passed_main": [
+  {
+   "rule": "Q",
+   "metric": "very_long_ratio",
+   "group": "A",
+   "auc": 0.8684,
+   "auc_directed": 0.8684,
+   "tpr": 0.807,
+   "fpr": 0.136,
+   "fpr_upper95": 0.245,
+   "passed": true
+  }
+ ],
+ "nested": {
+  "lobo": {
+   "hit": 51,
+   "kill": 48,
+   "n": 116,
+   "accuracy": 0.8534,
+   "picks": {
+    "Q:very_long_ratio": 116
+   }
+  },
+  "logo": [
+   {
+    "genre": "历史",
+    "rule": "Q",
+    "metric": "very_long_ratio",
+    "threshold": 0.001,
+    "signed_pass": 12,
+    "signed_total": 14,
+    "unsigned_kill": 14,
+    "unsigned_total": 15
+   },
+   {
+    "genre": "武侠仙侠",
+    "rule": "Q",
+    "metric": "len_cv",
+    "threshold": 0.648,
+    "signed_pass": 10,
+    "signed_total": 12,
+    "unsigned_kill": 6,
+    "unsigned_total": 13
+   },
+   {
+    "genre": "玄幻奇幻",
+    "rule": "Q",
+    "metric": "very_long_ratio",
+    "threshold": 0.001,
+    "signed_pass": 10,
+    "signed_total": 12,
+    "unsigned_kill": 9,
+    "unsigned_total": 9
+   },
+   {
+    "genre": "都市",
+    "rule": "Q",
+    "metric": "very_long_ratio",
+    "threshold": 0.001,
+    "signed_pass": 18,
+    "signed_total": 21,
+    "unsigned_kill": 12,
+    "unsigned_total": 15
+   }
+  ]
+ },
+ "permutation": {
+  "n": 1000,
+  "observed": {
+   "key": [
+    0.245,
+    -0.807
+   ],
+   "rule": "Q",
+   "metric": "very_long_ratio",
+   "threshold": 0.001,
+   "direction": "neg_higher"
+  },
+  "observed_auc": 0.8684,
+  "null_median": 0.5792,
+  "null_p95": 0.6412,
+  "p_value": 0.0,
+  "null_pass_rate": 0.0
+ },
+ "cross_rule": [
+  {
+   "metric": "very_long_ratio",
+   "auc": 0.5852,
+   "auc_directed": 0.5852,
+   "tpr": null,
+   "fpr": null,
+   "fpr_upper95": null,
+   "passed": false
+  }
+ ],
+ "stable_bc_metrics": [],
+ "verdict": "LAYOUT_CONVENTION_ONLY",
+ "verdict_note": "主分析有 1 个过阶梯，嵌套验证外层也成立（留一书 0.8534，置换 p = 0.0），**但换另一种重排就塌掉**。按预注册 §4.4：它仍只是「某一种排版约定」的指标，不是内容指标。"
+}

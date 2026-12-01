@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1591687",
+ "url": "https://book.zongheng.com/book/1591687.html",
+ "fetched": "2026-11-11",
+ "html_sha256": "ecfe539081cfc19e9a3cc3fde8b0dc5d1f354e242562741ec486afafa5b026ed",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": true,
+  "status": "已完结",
+  "author": "都是少年",
+  "category": "都市",
+  "title": "我的极品大保安"
+ }
+}

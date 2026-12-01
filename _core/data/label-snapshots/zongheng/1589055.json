@@ -1,0 +1,19 @@
+{
+ "platform": "zongheng",
+ "book_id": "1589055",
+ "url": "https://book.zongheng.com/book/1589055.html",
+ "fetched": "2026-11-08",
+ "html_sha256": "6e4bad9ac409ec68979b432e754a79e152509bea4894e5d61ff4d9937afca757",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "platform": "zongheng",
+  "signed_label": true,
+  "signed_evidence_text": "已签约",
+  "status": "连载中",
+  "category": "都市",
+  "author": "更俗",
+  "title": "人生读档：2001",
+  "latest_chapter": "第205章 汇报",
+  "cross_check": "AGREE"
+ }
+}

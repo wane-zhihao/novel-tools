@@ -1,0 +1,144 @@
+{
+ "version": 1,
+ "updated": "2026-11-27",
+ "purpose": "闭环校准账本：每一次真实投稿结果先登记到这里，再回灌 samples.json 并重跑 discrimination.py。任何指标从 UNVERIFIED 升级为改稿目标，必须同时满足 discrimination.py 的 promotion_criteria 且经本账本的历史投稿结果回校 + 人工确认。",
+ "outcomes": [
+  {
+   "id": "2026-10-28-qimao-dingzhi",
+   "work": "顶职",
+   "platform": "qimao",
+   "date": "2026-10-28",
+   "result": "rejected",
+   "editor_reason_verbatim": "综合质量一般、故事的叙述较为平淡",
+   "reason_granularity": "粗粒度总体评价；未指明具体指标或具体章节",
+   "sample_paths": [
+    "works/顶职/正文（9 章）"
+   ],
+   "role": "七猫侧唯一真实拒稿样本（1 本）；用于 discrimination.py 反例组",
+   "notes": "编辑反馈无法与任何单项统计指标一一对应，因此即便指标分布分离，也只能支持『候选』不能支持『拒稿原因』｜2026-11-08 作者确认：该书已放弃，仅作研究样本。",
+   "status": "abandoned",
+   "usage": "仅作失败样本参与判别力校准与复盘；作者已决定不再撰写、不改稿、不重投。任何 agent 不得对其提出改稿建议或把它当作待完成作品。"
+  },
+  {
+   "id": "2026-10-before25-zongheng-huqi79",
+   "work": "重回七九年，我先掀了家属院的假账",
+   "platform": "zongheng",
+   "date": "2026-10（≤10-25，精确日期本地无记录）",
+   "result": "rejected",
+   "editor_reason_verbatim": "文笔表述的清晰度略有不足、在风格上不够统一",
+   "reason_granularity": "两条：文笔/风格层面的总体评价 + 资格性结论；未指出具体章节",
+   "sample_paths": [
+    "_调研/recovered2/重回七九年/正文（第1/2/3/12章）"
+   ],
+   "role": "纵横侧唯一真实拒稿样本（1 本，4 章）；驳回理由原文已补全",
+   "notes": "理由粒度粗（文笔/风格总体评价 + 不可再申请），无具体章节指向，因此只能做「方向一致性」回校，不能做因果级归因。",
+   "attribution_conflict": {
+    "status": "RESOLVED",
+    "resolved_as": "zongheng",
+    "deciding_evidence": [
+     {
+      "file": "_调研/recovered2/重回七九年/投稿材料/投稿邮件模板与交接清单.md:1",
+      "says": "「投稿邮件模板 · 纵横中文网年度征文」"
+     },
+     {
+      "file": "_调研/recovered2/重回七九年/投稿材料/投稿邮件模板与交接清单.md:9",
+      "says": "邮件主题「纵横中文网年度征文投稿：《重回七九年…》」"
+     },
+     {
+      "file": "_调研/recovered2/重回七九年/投稿材料/投稿邮件模板与交接清单.md:13",
+      "says": "「投稿参加纵横中文网 2026 年度征文（云衢万象）」"
+     },
+     {
+      "file": "_调研/recovered2/重回七九年/投稿材料/投稿邮件模板与交接清单.md:53",
+      "says": "「已在纵横中文网注册作者账号…创建新书时选择纵横中文网」"
+     },
+     {
+      "file": "_调研/recovered2/重回七九年/投稿材料/投稿邮件模板与交接清单.md:69",
+      "says": "「严禁一稿多投」——排除两平台各投一次"
+     }
+    ],
+    "superseded_claims": [
+     {
+      "file": "_调研/recovered/_配置备份/README.md:114",
+      "says": "「投七猫被拒」——与投稿邮件模板直接冲突，判定为事后记录错误"
+     },
+     {
+      "file": "_调研/recovered/设定/题材定位.md:16",
+      "says": "「被七猫拒后重开的新书」——同上，判定为笔误，不改动原文件（研究记录）"
+     }
+    ],
+    "note": "讨论「七猫编辑文章」的两处（驳回诊断 :5-6）是**分析依据**不是投稿平台，不构成冲突。2026-11-08 依据投稿邮件模板裁决为纵横。"
+   },
+   "editor_reason_extra": "本作品无法再次申请签约"
+  },
+  {
+   "id": "corpus-qimao-14books",
+   "work": "（七猫榜单语料 14 本 × 前 3 章）",
+   "platform": "qimao",
+   "result": "signed",
+   "date": "2026-10-23（章节 front matter 的 fetched 字段；_index.json 无 fetched_at）",
+   "editor_reason_verbatim": null,
+   "sample_paths": [
+    "platforms/qimao/corpus/positive",
+    "platforms/qimao/corpus/positive_niandai"
+   ],
+   "role": "七猫正例组",
+   "notes": "签约状态**无落盘证据**：_index.json 无 signed 字段，抓取脚本不判签约；\"已签约\"为榜单推断，未逐本复核（2026-11-08 审计）。只有开篇 3 章，中盘无代表。"
+  },
+  {
+   "id": "corpus-zongheng-14books",
+   "work": "（纵横语料 14 本 × 前 3 免费章）",
+   "platform": "zongheng",
+   "result": "signed",
+   "date": "2026-10-25（corpus/_index.json fetched_at）",
+   "editor_reason_verbatim": null,
+   "sample_paths": [
+    "platforms/zongheng/corpus/positive_dushi",
+    "platforms/zongheng/corpus/positive_lishi",
+    "platforms/zongheng/corpus/positive_xuanhuan"
+   ],
+   "role": "纵横正例组",
+   "notes": "签约标记来自详情页抓取；只有前 3 个免费章"
+  },
+  {
+   "id": "2026-11-17-qimao-bianzhenxiaoli",
+   "work": "边镇小吏",
+   "platform": "qimao",
+   "date": "2026-11-17",
+   "result": "rejected",
+   "editor_reason_verbatim": "文笔在风格上不够统一、不够流畅、在细节刻画上力度稍弱",
+   "reason_granularity": "三条并列：风格统一性 / 流畅度 / 细节刻画力度；未指出具体章节",
+   "sample_paths": [
+    "works/边镇小吏/正文（9 章）"
+   ],
+   "role": "七猫侧真实拒稿样本（2 本）；**风格/流畅度/细节力度三方向的首个数据点**",
+   "notes": "2026-11-17 真实投稿反馈。这是继《顶职》之后七猫侧第二个真实拒稿本，且是**首个明确指向风格层**（而非笼统『叙述平淡』）的拒稿理由——与纵横侧《重回七九年》的『清晰度略有不足、在风格上不够统一』方向一致。重要背景：该书机械检查 BLOCK=0、fact_gate 全绿、跨章重复 0 条、章间风格漂移中位 1.295（在七猫参考 1.298 之内）——**闸门全绿仍被拒**，这是『机器闸门 ≠ 编辑审美』的直接实证。该书工具已判定可投但实际未过，提示机械区间不能替代风格/细节层的判断。",
+   "status": "rejected",
+   "usage": "参与 discrimination.py 反例组；同时作为「风格层无机械指标覆盖」的证据，用于校准是否需要新增风格/细节层探针。"
+  },
+  {
+   "id": "2026-11-27-qimao-真龙出狱",
+   "work": "真龙出狱",
+   "platform": "qimao",
+   "date": "2026-11-27",
+   "result": "rejected",
+   "editor": "",
+   "editor_reason_verbatim": "文笔有待提升",
+   "reason_granularity": "编辑文字反馈",
+   "sample_paths": [
+    "works/真龙出狱/正文（10 章）"
+   ],
+   "role": "qimao侧真实拒稿样本（真龙出狱）",
+   "notes": "七猫真实投稿驳回：文笔有待提升。实测复盘定位 6 项根因：slop_adverb_per_10k=30.07（签约样本1.59-3.75）、反应套话29.49/万字（签约0-3.78）、第2/3/6/8章11处孤立闭合引号、第9/10章对话占比0.00、第5/7章补字数时间线倒错与复述、前期卡通战力失真。",
+   "status": "rejected",
+   "usage": "参与 discrimination.py 配对反例/正例组及目标回测。"
+  }
+ ],
+ "recalibration_protocol": [
+  "1. 每次真实投稿拿到结果（过签/退稿+理由原文）→ 追加 outcome 条目，理由逐字记录，粒度不明就写不明",
+  "2. 拒稿作品正文入库 → 更新 samples.json 对应 negative_groups（独立单元按本数增长）",
+  "3. 重跑 python platforms/_core/tools/discrimination.py --platform <p>，报告与门槛自动更新",
+  "4. 指标 verdict 达到 SAMPLES_PASSED_PENDING_LEDGER 且历史 outcomes 回校一致（该指标在同一批真实拒稿本上方向一致）→ 人工确认后方可写进改稿目标；否则永远只是定位线索",
+  "5. 已入选目标之后每次新 outcome 都回测：出现反例误杀/漏检即把指标降回 UNVERIFIED 并在报告 reason 里记录降级原因"
+ ]
+}

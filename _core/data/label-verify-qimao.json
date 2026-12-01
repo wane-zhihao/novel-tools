@@ -1,0 +1,103 @@
+{
+ "platform": "qimao",
+ "extractor_version": "2026-11-08.1",
+ "results": [
+  {
+   "book": "吞天神体",
+   "book_id": "1880008",
+   "status": "SIGNED",
+   "cross_check": "UNKNOWN",
+   "sha256": "278d0731c120"
+  },
+  {
+   "book": "桃花劫",
+   "book_id": "2028957",
+   "status": "SIGNED",
+   "cross_check": "UNKNOWN",
+   "sha256": "1c6ffb7eebab"
+  },
+  {
+   "book": "步步登阶",
+   "book_id": "1982360",
+   "status": "HTTP_404",
+   "exclusion": "EXCLUDED_404_TITLE_MISMATCH"
+  },
+  {
+   "book": "盖世神医",
+   "book_id": "195958",
+   "status": "SIGNED",
+   "cross_check": "UNKNOWN",
+   "sha256": "6e167ad9bb75"
+  },
+  {
+   "book": "警报！真龙出狱！",
+   "book_id": "1834789",
+   "status": "SIGNED",
+   "cross_check": "UNKNOWN",
+   "sha256": "600b8be34835"
+  },
+  {
+   "book": "让你当个替身，你咋君临天下",
+   "book_id": "12647139",
+   "status": "SIGNED",
+   "cross_check": "UNKNOWN",
+   "sha256": "839975370b14"
+  },
+  {
+   "book": "逍遥四公子",
+   "book_id": "1809361",
+   "status": "SIGNED",
+   "cross_check": "UNKNOWN",
+   "sha256": "1c6e7e9f9d35"
+  },
+  {
+   "book": "鸿蒙霸体诀",
+   "book_id": "1655407",
+   "status": "SIGNED",
+   "cross_check": "UNKNOWN",
+   "sha256": "8885f0d04dc7"
+  },
+  {
+   "book": "七零美人空间在手，首长老公宠妻无度",
+   "book_id": "12127308",
+   "status": "SIGNED",
+   "cross_check": "UNKNOWN",
+   "sha256": "22a5edc1383b"
+  },
+  {
+   "book": "七零闪婚不见面，带娃炸翻家属院",
+   "book_id": "2060462",
+   "status": "SIGNED",
+   "cross_check": "UNKNOWN",
+   "sha256": "6b056c342416"
+  },
+  {
+   "book": "七零，易孕娇妻被绝嗣京少宠哭了",
+   "book_id": "1866390",
+   "status": "SIGNED",
+   "cross_check": "UNKNOWN",
+   "sha256": "299333af42f8"
+  },
+  {
+   "book": "婚后分床睡，冷面军官他急了",
+   "book_id": "12856086",
+   "status": "SIGNED",
+   "cross_check": "UNKNOWN",
+   "sha256": "5f187e99a286"
+  },
+  {
+   "book": "小娇媳要随军，禁欲指挥官心慌慌",
+   "book_id": "1952077",
+   "status": "SIGNED",
+   "cross_check": "UNKNOWN",
+   "sha256": "e4a02a84de67"
+  },
+  {
+   "book": "错嫁随军：新婚夜冷面军少沦陷了",
+   "book_id": "12792057",
+   "status": "SIGNED",
+   "cross_check": "UNKNOWN",
+   "sha256": "b60f093cfff9"
+  }
+ ]
+}

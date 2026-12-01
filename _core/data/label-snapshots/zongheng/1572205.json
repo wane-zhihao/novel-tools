@@ -1,0 +1,19 @@
+{
+ "platform": "zongheng",
+ "book_id": "1572205",
+ "url": "https://book.zongheng.com/book/1572205.html",
+ "fetched": "2026-11-08",
+ "html_sha256": "a5d6db084e2e55fac960987cb60b5fe6f4bda6cd92564b08f010face26eb4c09",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "platform": "zongheng",
+  "signed_label": true,
+  "signed_evidence_text": "已签约",
+  "status": "连载中",
+  "category": "都市",
+  "author": "沧色空",
+  "title": "女子监狱出妖孽，出狱后，震惊世界",
+  "latest_chapter": "第212章 一夜灭门！",
+  "cross_check": "AGREE"
+ }
+}

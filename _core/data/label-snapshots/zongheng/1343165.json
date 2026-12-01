@@ -1,0 +1,19 @@
+{
+ "platform": "zongheng",
+ "book_id": "1343165",
+ "url": "https://book.zongheng.com/book/1343165.html",
+ "fetched": "2026-11-08",
+ "html_sha256": "ac5e61e842369ab04e63d46ff5d9f20b925c4147c1299608b0d8117c00616980",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "platform": "zongheng",
+  "signed_label": true,
+  "signed_evidence_text": "已签约",
+  "status": "连载中",
+  "category": "玄幻奇幻",
+  "author": "秋月梧桐",
+  "title": "炼神鼎",
+  "latest_chapter": "第3168章 解决麻烦！",
+  "cross_check": "AGREE"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1627240",
+ "url": "https://book.zongheng.com/book/1627240.html",
+ "fetched": "2026-11-09",
+ "html_sha256": "addb1a2047d824ca521b28881445d3e91f599e327acb17eb02bd8508bcbd38b9",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": false,
+  "status": "已完结",
+  "author": "煜孑一",
+  "category": "奇闻异事",
+  "title": "缝尸人"
+ }
+}

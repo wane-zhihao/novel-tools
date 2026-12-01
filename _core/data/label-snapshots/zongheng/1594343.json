@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1594343",
+ "url": "https://book.zongheng.com/book/1594343.html",
+ "fetched": "2026-11-11",
+ "html_sha256": "0ec9ce7c879f984e5387594a6b7fc258cd893132fce7191caec8308356d46d43",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": true,
+  "status": "已完结",
+  "author": "黄泉隼",
+  "category": "武侠仙侠",
+  "title": "大道仙种"
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "positive_count": 42,
+ "negative_count": 0,
+ "report_status": "historical_only",
+ "report_note": "本文件为早期校准产物，不可作为区分力或合格边界证据。positive_count 已更正为当前语料实数 42；下方 metrics 的 p05/p95 由当时的 45 文件集计算（含 3 个孤儿文件），与 42 章口径不同，未重算。当前权威描述区间请读 style-anchor.json 与 genre-baselines.json。",
+ "metrics": {
+  "paragraphs_per_1000": {
+   "p05": 26.4,
+   "median": 50.8,
+   "p95": 70.4,
+   "min": 23.9,
+   "max": 80.0,
+   "mean": 49.95,
+   "stdev": 12.73
+  },
+  "sent_len_median": {
+   "p05": 10,
+   "median": 16,
+   "p95": 32.5,
+   "min": 9.0,
+   "max": 35,
+   "mean": 17.28,
+   "stdev": 5.81
+  },
+  "dialog_ratio": {
+   "p05": 0.04,
+   "median": 0.22,
+   "p95": 0.49,
+   "min": 0.0,
+   "max": 0.53,
+   "mean": 0.26,
+   "stdev": 0.14
+  },
+  "de_per_1000": {
+   "p05": 17.48,
+   "median": 25.29,
+   "p95": 44.01,
+   "min": 14.71,
+   "max": 51.82,
+   "mean": 27.56,
+   "stdev": 8.32
+  },
+  "long_sent_ratio": {
+   "p05": 0.0,
+   "median": 0.04,
+   "p95": 0.33,
+   "min": 0.0,
+   "max": 0.41,
+   "mean": 0.07,
+   "stdev": 0.09
+  },
+  "short_para_ratio": {
+   "p05": 0.59,
+   "median": 0.94,
+   "p95": 1.0,
+   "min": 0.55,
+   "max": 1.0,
+   "mean": 0.89,
+   "stdev": 0.11
+  },
+  "c_short_chain_max": {
+   "p05": 1,
+   "median": 3,
+   "p95": 7,
+   "min": 0,
+   "max": 10,
+   "mean": 3.31,
+   "stdev": 1.92
+  },
+  "sent_len_cv": {
+   "p05": 0.5,
+   "median": 0.62,
+   "p95": 0.76,
+   "min": 0.48,
+   "max": 0.85,
+   "mean": 0.63,
+   "stdev": 0.08
+  },
+  "classical_per_1000": {
+   "p05": 3.12,
+   "median": 7.91,
+   "p95": 17.03,
+   "min": 2.25,
+   "max": 23.89,
+   "mean": 8.56,
+   "stdev": 4.44
+  },
+  "causal_per_1000": {
+   "p05": 0.0,
+   "median": 2.41,
+   "p95": 7.33,
+   "min": 0.0,
+   "max": 7.87,
+   "mean": 2.7,
+   "stdev": 1.95
+  },
+  "narration_action_density": {
+   "p05": 13.34,
+   "median": 30.82,
+   "p95": 46.69,
+   "min": 10.58,
+   "max": 62.28,
+   "mean": 31.14,
+   "stdev": 10.63
+  },
+  "question_per_1000": {
+   "p05": 1.41,
+   "median": 6.33,
+   "p95": 13.24,
+   "min": 0.53,
+   "max": 29.16,
+   "mean": 7.41,
+   "stdev": 4.79
+  },
+  "action_chain_max": {
+   "p05": 2,
+   "median": 3,
+   "p95": 7,
+   "min": 0,
+   "max": 7,
+   "mean": 3.22,
+   "stdev": 1.38
+  }
+ },
+ "discrimination": null,
+ "discrimination_status": "no_negative_samples",
+ "discrimination_note": "No paired rejected-work samples are present. The earlier G9 entry reported catches_negative=true and verdict=GOOD despite negative_count=0; that was a generator defect (zero negatives were treated as a pass) and is not evidence of discrimination. Current Zongheng gates are metrics_only and make no judgement.",
+ "suggested_ranges": {
+  "paragraphs_per_1000": [
+   26.4,
+   70.4
+  ],
+  "sent_len_median": [
+   10,
+   32.5
+  ],
+  "dialog_ratio": [
+   0.04,
+   0.49
+  ],
+  "de_per_1000": [
+   17.48,
+   44.01
+  ]
+ }
+}

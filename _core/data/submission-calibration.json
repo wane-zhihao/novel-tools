@@ -1,0 +1,194 @@
+{
+ "date": "2026-11-11",
+ "n_snapshots": 9,
+ "n_outcomes": 6,
+ "n_matched_pairs": 3,
+ "n_signed_outcomes": 0,
+ "n_rejected_outcomes": 3,
+ "pairs": [
+  {
+   "outcome_id": "2026-10-28-qimao-dingzhi",
+   "work": "顶职",
+   "platform": "qimao",
+   "date": "2026-10-28",
+   "result": "rejected",
+   "editor_reason_verbatim": "综合质量一般、故事的叙述较为平淡",
+   "snapshot_id": "qimao-顶职-rebuilt",
+   "snapshot_file": "qimao-顶职-rebuilt.json",
+   "match_basis": "TITLE",
+   "tool_group": "C",
+   "tool_reason": "对话内情绪比例 0.178 低于签约书下界 0.275",
+   "tool_density": {
+    "dlg": 0.5031,
+    "emo_d": 0.1782,
+    "paragraphs": 803,
+    "dialog_paragraphs": 404
+   },
+   "tool_bounds": {
+    "dlg": [
+     0.103,
+     0.5944
+    ],
+    "emo_d": [
+     0.2752,
+     0.9632
+    ],
+    "n_signed": 59,
+    "trimmed_lower": true
+   },
+   "flagged_chapters": [
+    "第001章_工位不是你的.md",
+    "第002章_账期跟我没关系.md",
+    "第003章_按流程走.md",
+    "第004章_三张纸.md",
+    "第005章_时间戳.md",
+    "第006章_对得上.md",
+    "第008章_编制.md",
+    "第009章_同一份.md"
+   ],
+   "book_sha256": "f2ccf9a10ee8d8ee0323d4057428337199a70a204614b282d0bbb6e5c6747fa2",
+   "snapshot_created_at": null,
+   "outcome_date": "2026-10-28",
+   "snapshot_created_after_outcome": null
+  },
+  {
+   "outcome_id": "2026-10-before25-zongheng-huqi79",
+   "work": "重回七九年，我先掀了家属院的假账",
+   "result": "rejected",
+   "platform": "zongheng",
+   "snapshot_id": null,
+   "snapshot_file": null,
+   "match_basis": "NONE",
+   "note": "没有对应的投稿前快照"
+  },
+  {
+   "outcome_id": "2026-11-17-qimao-bianzhenxiaoli",
+   "work": "边镇小吏",
+   "platform": "qimao",
+   "date": "2026-11-17",
+   "result": "rejected",
+   "editor_reason_verbatim": "文笔在风格上不够统一、不够流畅、在细节刻画上力度稍弱",
+   "snapshot_id": "2026-11-13-v4",
+   "snapshot_file": "2026-11-13-v4.json",
+   "match_basis": "TITLE",
+   "tool_group": "E",
+   "tool_reason": "在签约书取值范围内",
+   "tool_density": {
+    "dlg": 0.5356,
+    "emo_d": 0.4563,
+    "paragraphs": 941,
+    "dialog_paragraphs": 504
+   },
+   "tool_bounds": {
+    "dlg": [
+     0.103,
+     0.5944
+    ],
+    "emo_d": [
+     0.2661,
+     0.9632
+    ],
+    "n_signed": 59,
+    "trimmed_lower": true
+   },
+   "flagged_chapters": [],
+   "book_sha256": "abc7f6567ee7bf366d81787b9b8260cbae6cd4bdd4902a50fb79b0038c953016",
+   "snapshot_created_at": "2026-11-13",
+   "outcome_date": "2026-11-17",
+   "snapshot_created_after_outcome": false
+  },
+  {
+   "outcome_id": "2026-11-27-qimao-真龙出狱",
+   "work": "真龙出狱",
+   "platform": "qimao",
+   "date": "2026-11-27",
+   "result": "rejected",
+   "editor_reason_verbatim": "文笔有待提升",
+   "snapshot_id": "qimao-真龙出狱-2026-11-27",
+   "snapshot_file": "qimao-真龙出狱-2026-11-27.json",
+   "match_basis": "TITLE",
+   "tool_group": null,
+   "tool_reason": null,
+   "tool_density": null,
+   "tool_bounds": null,
+   "flagged_chapters": [],
+   "book_sha256": "ac22b88cce37c6260384e3c8ca8c4d0b3651462d1aa613260352d114302d6ba8",
+   "snapshot_created_at": null,
+   "outcome_date": "2026-11-27",
+   "snapshot_created_after_outcome": null
+  }
+ ],
+ "unmatched_snapshots": [
+  {
+   "snapshot_id": "qimao-边镇小吏-2026-11-14-r2",
+   "title": "边镇小吏",
+   "platform": "qimao",
+   "tool_group": "E",
+   "note": "尚无对应的真实投稿结果"
+  },
+  {
+   "snapshot_id": "qimao-边镇小吏-2026-11-14",
+   "title": "边镇小吏",
+   "platform": "qimao",
+   "tool_group": "E",
+   "note": "尚无对应的真实投稿结果"
+  },
+  {
+   "snapshot_id": "qimao-边镇小吏-2026-11-15",
+   "title": "边镇小吏",
+   "platform": "qimao",
+   "tool_group": "E",
+   "note": "尚无对应的真实投稿结果"
+  },
+  {
+   "snapshot_id": "qimao-边镇小吏-rebuilt",
+   "title": "边镇小吏",
+   "platform": "qimao",
+   "tool_group": "E",
+   "note": "尚无对应的真实投稿结果"
+  },
+  {
+   "snapshot_id": "qimao-边镇小吏-v3",
+   "title": "边镇小吏",
+   "platform": "qimao",
+   "tool_group": "E",
+   "note": "尚无对应的真实投稿结果"
+  },
+  {
+   "snapshot_id": "qimao-边镇小吏",
+   "title": "边镇小吏",
+   "platform": "qimao",
+   "tool_group": "E",
+   "note": "尚无对应的真实投稿结果"
+  }
+ ],
+ "calibration_by_group": {
+  "C": {
+   "n": 1,
+   "signed": 0,
+   "rejected": 1,
+   "other": 0,
+   "signed_rate": null,
+   "signed_rate_note": "全局无签约结果 → 无法计算签约率"
+  },
+  "E": {
+   "n": 1,
+   "signed": 0,
+   "rejected": 1,
+   "other": 0,
+   "signed_rate": null,
+   "signed_rate_note": "全局无签约结果 → 无法计算签约率"
+  }
+ },
+ "verdict": {
+  "status": "NO_POSITIVE_OUTCOMES",
+  "note": "配对成功的 3 条里，没有一条是真实**签约** → 无法算校准曲线。现在只能报告「工具在这几条拒稿上说了什么」，不能说工具有预测力。"
+ },
+ "hard_limits": [
+  "校准样本量 < 10 的组不报率，只报「样本不足」。",
+  "匹配依据写在每条配对的 match_basis 里（目前只有 TITLE，因为 outcome 那边没有记录稿件指纹）。",
+  "本工具只统计已有结果，不预测未发生的投稿。",
+  "闸门语义是 signed vs unsigned，不是 signed vs rejected。"
+ ],
+ "next_step": "投稿时必须用 `submission_snapshot.py` 留档，结果回来后用本工具对上。≥30 次投稿、混合题材与编辑后，才有资格谈「9 成」。"
+}

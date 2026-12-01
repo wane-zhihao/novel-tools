@@ -1,0 +1,91 @@
+{
+ "date": "2026-11-11",
+ "n_books": 116,
+ "n_signed": 59,
+ "n_unsigned": 57,
+ "dimensions": {
+  "dlg": {
+   "auc": 0.4963,
+   "auc_directed": 0.5037,
+   "signed_median": 0.3205,
+   "unsigned_median": 0.3247,
+   "permutation_p": 0.7736131934032984,
+   "permutation_observed_diff": 0.0075,
+   "loo": {
+    "n_judged": 116,
+    "fp_rate": 0.0,
+    "detection": 0.2105
+   },
+   "passes_placeholder": false
+  },
+  "emo_d": {
+   "auc": 0.8372,
+   "auc_directed": 0.8372,
+   "signed_median": 0.5645,
+   "unsigned_median": 0.3225,
+   "permutation_p": 0.0004997501249375312,
+   "permutation_observed_diff": 0.227,
+   "loo": {
+    "n_judged": 116,
+    "fp_rate": 0.1186,
+    "detection": 0.0877
+   },
+   "passes_placeholder": true
+  },
+  "emo_c": {
+   "auc": 0.8406,
+   "auc_directed": 0.8406,
+   "signed_median": 26.4624,
+   "unsigned_median": 10.9683,
+   "permutation_p": 0.0004997501249375312,
+   "permutation_observed_diff": 15.7516,
+   "loo": {
+    "n_judged": 116,
+    "fp_rate": 0.1186,
+    "detection": 0.0877
+   },
+   "passes_placeholder": true
+  },
+  "dlg_len": {
+   "auc": 0.2349,
+   "auc_directed": 0.7651,
+   "signed_median": 26.38,
+   "unsigned_median": 40.51,
+   "permutation_p": 0.0004997501249375312,
+   "permutation_observed_diff": 21.9106,
+   "loo": {
+    "n_judged": 116,
+    "fp_rate": 0.0678,
+    "detection": 0.1404
+   },
+   "passes_placeholder": true
+  },
+  "turn_len": {
+   "auc": 0.5348,
+   "auc_directed": 0.5348,
+   "signed_median": 17.39,
+   "unsigned_median": 17.0,
+   "permutation_p": 0.8280859570214892,
+   "permutation_observed_diff": 0.3533,
+   "loo": {
+    "n_judged": 116,
+    "fp_rate": 0.0339,
+    "detection": 0.1754
+   },
+   "passes_placeholder": false
+  }
+ },
+ "correlations": {
+  "dlg~emo_d": 0.1355,
+  "dlg~emo_c": -0.015,
+  "dlg~dlg_len": -0.1278,
+  "dlg~turn_len": -0.1426,
+  "emo_d~emo_c": 0.8196,
+  "emo_d~dlg_len": -0.295,
+  "emo_d~turn_len": 0.0891,
+  "emo_c~dlg_len": -0.3091,
+  "emo_c~turn_len": -0.1525,
+  "dlg_len~turn_len": -0.0342
+ },
+ "note": "候选维度必须同时过：置换 p<0.05、有向 AUC≥0.75、留一书检出力>0。未过者只作线索，不进闸门。维度间相关性高 → 不能当独立证据叠加。"
+}

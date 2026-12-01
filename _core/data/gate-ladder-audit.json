@@ -1,0 +1,57 @@
+{
+ "date": "2026-11-12",
+ "n_signed": 59,
+ "n_unsigned": 57,
+ "note": "把闸门依赖的两个指标当成普通探针，送进 discrimination.py **自己的** 门槛。这不是另建标准，是检查闸门有没有过项目已有的准入。",
+ "metrics": [
+  {
+   "metric": "emo_d（闸门主指标）",
+   "auc": 0.1551,
+   "auc_bar": 0.75,
+   "best_j": {
+    "threshold": 0.421,
+    "tpr": 0.807,
+    "fpr": 0.254,
+    "j": 0.553
+   },
+   "strict_point": {
+    "threshold": 0.421,
+    "tpr": 0.807,
+    "fpr": 0.254,
+    "fpr_upper95": 0.378
+   },
+   "fpr_bar": 0.25,
+   "fpr_upper_bound_mode": true,
+   "verdict_by_project_ladder": "NO_SEPARATION",
+   "why": "操作点不过门槛：FPR 95% 上界 0.378 > 0.25"
+  },
+  {
+   "metric": "dlg（闸门次指标）",
+   "auc": 0.5037,
+   "auc_bar": 0.75,
+   "best_j": {
+    "threshold": 0.418,
+    "tpr": 0.298,
+    "fpr": 0.119,
+    "j": 0.18
+   },
+   "strict_point": {
+    "threshold": 0.183,
+    "tpr": 0.807,
+    "fpr": 0.932,
+    "fpr_upper95": 0.973
+   },
+   "fpr_bar": 0.25,
+   "fpr_upper_bound_mode": true,
+   "verdict_by_project_ladder": "NO_SEPARATION",
+   "why": "操作点不过门槛：FPR 95% 上界 0.973 > 0.25"
+  }
+ ],
+ "governance_gap": {
+  "density_gate_in_discrimination": false,
+  "detail": "grep -rn \"density_gate\" discrimination.py goals_registry.py → 无结果。闸门未接入项目的判别力阶梯，也未进 goals-registry 的受管名称。",
+  "consequence": "一个未过项目自己准入阶梯的指标，被写成了「G1/G3 已达成」。goals_registry 的机器守卫拦不住这类表述——因为受管名称里没有 emo_d/dlg。"
+ },
+ "any_metric_passed": false,
+ "conclusion": "项目自己的阶梯**拒绝**闸门的全部指标"
+}

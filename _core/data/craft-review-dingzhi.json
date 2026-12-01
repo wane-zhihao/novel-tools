@@ -1,0 +1,106 @@
+{
+ "book": "顶职",
+ "findings": [
+  {
+   "criterion": "adjective-to-object",
+   "criterion_name": "形容词换物",
+   "chapter": "第001章_工位不是你的.md",
+   "line": 175,
+   "sentence": "高峻低下头去看签名，墨迹还没干透，在灯下微微发亮。",
+   "marker": "微微",
+   "kind": "decor_adv"
+  },
+  {
+   "criterion": "adjective-to-object",
+   "criterion_name": "形容词换物",
+   "chapter": "第005章_时间戳.md",
+   "line": 83,
+   "sentence": "值班员调出来，手指在屏幕上慢慢往下推，推到底又推回来一遍。",
+   "marker": "慢慢",
+   "kind": "decor_adv"
+  },
+  {
+   "criterion": "adjective-to-object",
+   "criterion_name": "形容词换物",
+   "chapter": "第007章_一栏.md",
+   "line": 145,
+   "sentence": "他慢慢打了一行字：本日履职情况见附件，然后把附件那一栏也留空。",
+   "marker": "慢慢",
+   "kind": "decor_adv"
+  }
+ ],
+ "text_corruption": [],
+ "manual_criteria": [
+  {
+   "id": "fact-before-judgment",
+   "name": "先事后评",
+   "test_question": "删掉句首评价，信息少了吗？"
+  },
+  {
+   "id": "recovery-no-thesis",
+   "name": "回收不点题",
+   "test_question": "这段除了「他很难受」还剩下什么？"
+  },
+  {
+   "id": "vehicle-has-owner",
+   "name": "喻体有主可换",
+   "test_question": "喻体在这个人的职业词表里吗？不在就删。"
+  },
+  {
+   "id": "mute-object-entry",
+   "name": "哑物入场",
+   "test_question": "能画出东西的样子，还是只画出作者态度？"
+  },
+  {
+   "id": "motivation-has-source",
+   "name": "动机有出处",
+   "test_question": "这句话谁说的？他会用这个词吗？"
+  },
+  {
+   "id": "cold-judgment-needs-fact",
+   "name": "冷判断挂事实",
+   "test_question": "这句判断的账、律、数、人命在哪？"
+  },
+  {
+   "id": "line-belongs-to-speaker",
+   "name": "台词只属于这个人",
+   "test_question": "换个人说，别扭吗？"
+  },
+  {
+   "id": "action-has-account",
+   "name": "动作有账",
+   "test_question": "这个动作在下一段被谁提起过？没有就删。"
+  },
+  {
+   "id": "threat-has-price",
+   "name": "威胁有价",
+   "test_question": "这句威胁里有没有一个数字或前文出现过的人名？"
+  },
+  {
+   "id": "turn-pays",
+   "name": "回合付账",
+   "test_question": "这两轮谁亏了？"
+  },
+  {
+   "id": "question-has-teeth",
+   "name": "问句有牙",
+   "test_question": "他答完这一句，处境变了吗？"
+  },
+  {
+   "id": "intel-has-price",
+   "name": "情报标价",
+   "test_question": "这条情报的价码句在哪？"
+  },
+  {
+   "id": "authority-has-instrument",
+   "name": "权限有凭据",
+   "test_question": "他的底气是一个名词还是一句道德？"
+  },
+  {
+   "id": "holding-back-has-cost",
+   "name": "留手有成本",
+   "test_question": "他今晚为什么不动手？"
+  }
+ ],
+ "note": "本清单是阅读辅助，不是评分。每条命中都要人判断真假；未覆盖的判据必须人工读。"
+}

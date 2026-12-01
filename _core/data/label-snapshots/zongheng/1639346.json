@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1639346",
+ "url": "https://book.zongheng.com/book/1639346.html",
+ "fetched": "2026-11-08",
+ "html_sha256": "4b5488bc20567d8832a9a49082a8cb96af800c6c2d37fdd3fe4ebbcb735adbd2",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": false,
+  "status": "已完结",
+  "author": "EOS",
+  "category": "现代言情",
+  "title": "南针三七四"
+ }
+}

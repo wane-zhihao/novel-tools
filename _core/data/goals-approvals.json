@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "owner": "human",
+  "note": "人工批准文件：只有这里出现的条目才可能 eligible。goals_registry.py 对本文件只读——脚本永不写入、永不置真。批准前应核对：判别力阶梯档位、LOBO 泛化数字、账本一致性明细。撤销批准=删除条目或置 false，下一次注册表生成即触发降级并记入 demotions。",
+  "approvals": {}
+}

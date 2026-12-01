@@ -1,0 +1,11 @@
+# Corpus, archives, build/runtime artifacts (source, tools, harnesses, templates, data JSONs are tracked)
+*/corpus/
+_core/_archive/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.tmp
+*.bak
+*.docx
+投稿包/

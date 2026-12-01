@@ -1,0 +1,61 @@
+{
+  "platform": "fanqie",
+  "covers": ["番茄小说"],
+  "version": "0.2.0",
+  "updated": "2026-10-26",
+  "status": "provisional",
+  "status_note": "2026-09 官方公告新增完本签约模式；2026-10-12 等级调整的官方原文尚未独立核验。当前资格按作者等级、作品创建时间、签约模式和后台状态判断。",
+  "submission": {
+    "mode_specific": true,
+    "current_min_words": null,
+    "legacy_serial_milestones_words": [20000, 50000, 80000],
+    "legacy_note": "2026-05-29 官方课程中的历史连载流程；不能外推到其他模式或当前所有作者。",
+    "completed_mode": {
+      "launch_notice_date": "2026-09-08",
+      "min_words": null,
+      "min_words_source": "creation page and signing management page, category specific",
+      "switch_to_serial_after_creation": false,
+      "application_opportunities": 3,
+      "resubmissions_after_first_quality_rejection": 2,
+      "source": "official 完本签约模式上线通知"
+    },
+    "author_level_adjustment_2026_10_12": {
+      "official_full_text_verified": false,
+      "status": "verify in author center",
+      "secondary_reports": "not sufficient as a current eligibility source"
+    },
+    "verify_before_submit": "author level, work creation date and status, current mode, signing page eligibility, current official notices"
+  },
+  "writing_review_hints": {
+    "topic_entry_within_chars": 300,
+    "minor_payoff_per_chars": 300,
+    "hook_per_chars": 500,
+    "concurrent_hooks_min": 1.75,
+    "level": "advisory",
+    "source_note": "local course distillation and optional operating definitions; not platform thresholds or outcome predictors"
+  },
+  "layout": {
+    "sentences_per_paragraph": [1, 2],
+    "level": "advisory",
+    "source_note": "reported course/editor advice; verify current official requirements"
+  },
+  "style": {
+    "_authority": "harness/gates.json",
+    "_note": "本节的数值必须与 gates.json 一致；如有冲突以 gates.json 为准，因为 gate_runner 只读 gates.json。2026-10-26 审计发现旧值（段落 30-50 / 句长 sent_len_p50 10-18 / 对话 0.20-0.35）与 gates.json 冲突，已对齐。",
+    "paragraphs_per_1000": [45, 70],
+    "sent_len_median": [10, 16],
+    "dialog_ratio": [0.17, 0.45],
+    "level": "advisory",
+    "source_note": "inferred, uncalibrated against clean signed/rejected fanqie texts"
+  },
+  "post_publication_metrics": {
+    "complete_read_rate": null,
+    "follow_read_ratio": null,
+    "note": "Only measure from platform analytics after release; historical creator examples are not guarantees."
+  },
+  "ai_policy": {
+    "current_rule_verified": false,
+    "verification_source": "current platform rule and contract",
+    "detector_interpretation": "text review signal only; does not identify authorship or predict signing"
+  }
+}

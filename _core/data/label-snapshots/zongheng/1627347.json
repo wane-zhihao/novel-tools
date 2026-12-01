@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1627347",
+ "url": "https://book.zongheng.com/book/1627347.html",
+ "fetched": "2026-11-09",
+ "html_sha256": "0821a592dd2f4ad267f2ac55afb4f48a7abc5cc99c7ebd2ce4e8123582e54aba",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": false,
+  "status": "已完结",
+  "author": "山哪边",
+  "category": "奇闻异事",
+  "title": "盐骨经"
+ }
+}

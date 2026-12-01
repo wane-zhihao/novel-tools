@@ -1,0 +1,294 @@
+{
+ "passA": [
+  {
+   "pass": "A",
+   "chapter": "04",
+   "hits": [
+    {
+     "cid": "vehicle-has-owner",
+     "q": "他走得慢，像脚下灌了东西"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "碗盖磕在碗沿上，磕出一下脆响"
+    },
+    {
+     "cid": "threat-has-price",
+     "q": "你知道上一个这么写的人，现在在哪儿吗"
+    }
+   ]
+  },
+  {
+   "pass": "A",
+   "chapter": "02",
+   "hits": []
+  },
+  {
+   "pass": "A",
+   "chapter": "03",
+   "hits": [
+    {
+     "cid": "vehicle-has-owner",
+     "q": "你要真想把这条链掀了"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "刀鞘碰在门框上，响了一声"
+    },
+    {
+     "cid": "threat-has-price",
+     "q": "可你查不动崔明！他上头还有人"
+    }
+   ]
+  },
+  {
+   "pass": "A",
+   "chapter": "05",
+   "hits": [
+    {
+     "cid": "vehicle-has-owner",
+     "q": "喉咙里像卡了什么东西"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "然后弯腰系鞋带，系了很久"
+    },
+    {
+     "cid": "threat-has-price",
+     "q": "那张纸按在桌面上，“按军律，斩。”"
+    }
+   ]
+  },
+  {
+   "pass": "A",
+   "chapter": "06",
+   "hits": [
+    {
+     "cid": "threat-has-price",
+     "q": "我要是想让你死，连那个伙计的话都不用传"
+    }
+   ]
+  },
+  {
+   "pass": "A",
+   "chapter": "09",
+   "hits": [
+    {
+     "cid": "action-has-account",
+     "q": "都尉把案上那盏灯往自己那边挪了挪"
+    },
+    {
+     "cid": "threat-has-price",
+     "q": "你知道污告上官是什么罪"
+    },
+    {
+     "cid": "threat-has-price",
+     "q": "你知道替一个粮商说话是什么下场"
+    }
+   ]
+  },
+  {
+   "pass": "A",
+   "chapter": "07",
+   "hits": [
+    {
+     "cid": "action-has-account",
+     "q": "沈括伸出手，在纸堆上按了一下"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "有只鸟落在檐上，爪子刮了两下瓦"
+    }
+   ]
+  },
+  {
+   "pass": "A",
+   "chapter": "08",
+   "hits": [
+    {
+     "cid": "action-has-account",
+     "q": "他摸着怀里那本巴掌大的小册"
+    },
+    {
+     "cid": "threat-has-price",
+     "q": "你查这个，查到最后，你会死"
+    },
+    {
+     "cid": "threat-has-price",
+     "q": "我今晚就把这本名册交到都尉府"
+    },
+    {
+     "cid": "threat-has-price",
+     "q": "你敢动我，周家第一个不答应"
+    }
+   ]
+  },
+  {
+   "pass": "A",
+   "chapter": "01",
+   "hits": [
+    {
+     "cid": "action-has-account",
+     "q": "从怀里摸出一样东西塞进袖子里"
+    },
+    {
+     "cid": "threat-has-price",
+     "q": "你知道你这话是什么意思吗"
+    }
+   ]
+  }
+ ],
+ "passB": [
+  {
+   "pass": "B",
+   "chapter": "01",
+   "hits": [
+    {
+     "cid": "vehicle-has-owner",
+     "q": "脑子里另有一套东西在翻涌"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "他把手往袍子上擦，擦了两下"
+    },
+    {
+     "cid": "threat-has-price",
+     "q": "你知道你这话是什么意思吗？"
+    }
+   ]
+  },
+  {
+   "pass": "B",
+   "chapter": "03",
+   "hits": [
+    {
+     "cid": "vehicle-has-owner",
+     "q": "你要真想把这条链掀了"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "刀鞘碰在门框上，响了一声"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "袋口漏出的糠在夕阳里飘"
+    },
+    {
+     "cid": "threat-has-price",
+     "q": "你往上查，查到头，未必是你想看的"
+    }
+   ]
+  },
+  {
+   "pass": "B",
+   "chapter": "04",
+   "hits": [
+    {
+     "cid": "vehicle-has-owner",
+     "q": "他走得慢，像脚下灌了东西"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "沈括把手从册页上收回来，垂在身侧"
+    },
+    {
+     "cid": "threat-has-price",
+     "q": "上一个这么写的人，现在在哪儿吗"
+    }
+   ]
+  },
+  {
+   "pass": "B",
+   "chapter": "07",
+   "hits": [
+    {
+     "cid": "action-has-account",
+     "q": "窗外有只鸟落在檐上，爪子刮了两下瓦"
+    }
+   ]
+  },
+  {
+   "pass": "B",
+   "chapter": "06",
+   "hits": [
+    {
+     "cid": "action-has-account",
+     "q": "弯着腰，等手不抖了才直起身"
+    },
+    {
+     "cid": "threat-has-price",
+     "q": "我要是想让你死，连那个伙计的话都不用传"
+    }
+   ]
+  },
+  {
+   "pass": "B",
+   "chapter": "08",
+   "hits": [
+    {
+     "cid": "action-has-account",
+     "q": "他摸着怀里那本巴掌大的小册，翻开"
+    },
+    {
+     "cid": "threat-has-price",
+     "q": "你查这个，查到最后，你会死"
+    },
+    {
+     "cid": "threat-has-price",
+     "q": "我今晚就把这本名册交到都尉府"
+    },
+    {
+     "cid": "threat-has-price",
+     "q": "你敢动我，周家第一个不答应"
+    }
+   ]
+  },
+  {
+   "pass": "B",
+   "chapter": "09",
+   "hits": [
+    {
+     "cid": "vehicle-has-owner",
+     "q": "声音不高，像从胸腔深处挤出来的"
+    },
+    {
+     "cid": "vehicle-has-owner",
+     "q": "长衫的折痕一道压一道，像刚从柜里取出来"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "一份，藏进牛的槽底下。"
+    },
+    {
+     "cid": "threat-has-price",
+     "q": "你知道污告上官是什么罪"
+    },
+    {
+     "cid": "threat-has-price",
+     "q": "你知道替一个粮商说话是什么下场"
+    }
+   ]
+  },
+  {
+   "pass": "B",
+   "chapter": "02",
+   "hits": []
+  },
+  {
+   "pass": "B",
+   "chapter": "05",
+   "hits": [
+    {
+     "cid": "vehicle-has-owner",
+     "q": "停了一下，喉咙里像卡了什么东西"
+    },
+    {
+     "cid": "action-has-account",
+     "q": "然后弯腰系鞋带，系了很久"
+    }
+   ]
+  }
+ ],
+ "total": 18,
+ "note": "v2 完整 18 条"
+}

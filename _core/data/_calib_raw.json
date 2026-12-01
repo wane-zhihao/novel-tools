@@ -1,0 +1,120 @@
+[
+ {
+  "label": "B:07",
+  "hits": []
+ },
+ {
+  "label": "A:04",
+  "hits": [
+   {
+    "cid": "vehicle-has-owner",
+    "q": "他走得慢，像脚下灌了东西"
+   },
+   {
+    "cid": "recurrence-changes-meaning",
+    "q": "周敬之从桌上摸起一块镇纸，在手里掂了掂"
+   },
+   {
+    "cid": "threat-has-price",
+    "q": "我说过，你查得越清楚，死得越快"
+   }
+  ]
+ },
+ {
+  "label": "A:01",
+  "hits": []
+ },
+ {
+  "label": "A:05",
+  "hits": []
+ },
+ {
+  "label": "B:01",
+  "hits": []
+ },
+ {
+  "label": "B:06",
+  "hits": []
+ },
+ {
+  "label": "B:02",
+  "hits": []
+ },
+ {
+  "label": "B:03",
+  "hits": [
+   {
+    "cid": "recurrence-changes-meaning",
+    "q": "周敬之把碗盖搁在桌上，盖沿朝上"
+   }
+  ]
+ },
+ {
+  "label": "A:08",
+  "hits": []
+ },
+ {
+  "label": "B:04",
+  "hits": [
+   {
+    "cid": "recurrence-changes-meaning",
+    "q": "周敬之把镇纸搁回去，“一百六十亩虚地"
+   },
+   {
+    "cid": "action-has-account",
+    "q": "周敬之把挽起的袖子放下来"
+   },
+   {
+    "cid": "threat-has-price",
+    "q": "你知道上一个这么写的人，现在在哪儿吗"
+   }
+  ]
+ },
+ {
+  "label": "B:08",
+  "hits": []
+ },
+ {
+  "label": "B:05",
+  "hits": []
+ },
+ {
+  "label": "A:06",
+  "hits": []
+ },
+ {
+  "label": "B:09",
+  "hits": [
+   {
+    "cid": "action-has-account",
+    "q": "他朝旁边一个亲随抬了抬下巴"
+   },
+   {
+    "cid": "action-has-account",
+    "q": "把其中一条放回怀里，换了一条出来"
+   }
+  ]
+ },
+ {
+  "label": "A:02",
+  "hits": []
+ },
+ {
+  "label": "A:09",
+  "hits": [
+   {
+    "cid": "threat-has-price",
+    "q": "你知道污告上官是什么罪"
+   }
+  ]
+ },
+ {
+  "label": "A:03",
+  "hits": [
+   {
+    "cid": "recurrence-changes-meaning",
+    "q": "周敬之把碗盖搁在桌上，盖沿朝上"
+   }
+  ]
+ }
+]

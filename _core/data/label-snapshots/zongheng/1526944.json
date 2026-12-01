@@ -1,0 +1,15 @@
+{
+ "platform": "zongheng",
+ "book_id": "1526944",
+ "url": "https://book.zongheng.com/book/1526944.html",
+ "fetched": "2026-11-11",
+ "html_sha256": "2f607ca32e64fc017d3a68823da554f150d21d84bf9a6542907b42ce0c158092",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "signed_label": true,
+  "status": "已完结",
+  "author": "饮马丰川",
+  "category": "武侠仙侠",
+  "title": "凡人修仙：从提纯万物开始"
+ }
+}

@@ -1,0 +1,155 @@
+{
+ "snapshot_id": "qimao-顶职-rebuilt",
+ "platform": "qimao",
+ "title": "顶职",
+ "book_path": "F:\\小说\\works\\顶职",
+ "fingerprint": {
+  "chapters": [
+   {
+    "file": "第001章_工位不是你的.md",
+    "sha256": "c87bdf625776a48ae737e144e174f083496cb5e59d27c52c90e235a286eaf61e",
+    "chars": 2376
+   },
+   {
+    "file": "第002章_账期跟我没关系.md",
+    "sha256": "16cd481b73491092df6bf0ba226451453442ef97a1a42bd2678609c4ec29135a",
+    "chars": 2286
+   },
+   {
+    "file": "第003章_按流程走.md",
+    "sha256": "86c24ceddc641426e1e3a76689d26d1e25a1866adf1d8051086ae3643c366f20",
+    "chars": 2461
+   },
+   {
+    "file": "第004章_三张纸.md",
+    "sha256": "843500203a17122d0e0e63c0adfe57ef13b9e08d6383609e1260c4b53d0750d5",
+    "chars": 2308
+   },
+   {
+    "file": "第005章_时间戳.md",
+    "sha256": "71d885973135023ebbe40423ae721ea2721461ad7c0badf9e1f03737b2d1f621",
+    "chars": 2403
+   },
+   {
+    "file": "第006章_对得上.md",
+    "sha256": "81667c667723d6f5fda3e0b257d702c6ab142a0c64d90d2288523ef27013f141",
+    "chars": 2238
+   },
+   {
+    "file": "第007章_一栏.md",
+    "sha256": "6d518df8019421cf45d7e35a51109885a83f6d2868cbd056c3c4e860cead37ae",
+    "chars": 2378
+   },
+   {
+    "file": "第008章_编制.md",
+    "sha256": "cffe2bd3d6172080460c08cd6a2a0c5e93579b4b2f58660d0d85e1d84481f508",
+    "chars": 1872
+   },
+   {
+    "file": "第009章_同一份.md",
+    "sha256": "8dcf9f19e2e556a242165b0783a614f3764044e7be839d49335f0672e3f40332",
+    "chars": 2800
+   }
+  ],
+  "n_chapters": 9,
+  "book_sha256": "f2ccf9a10ee8d8ee0323d4057428337199a70a204614b282d0bbb6e5c6747fa2",
+  "total_chars": 21122
+ },
+ "tool_output": {
+  "ok": true,
+  "errors": [],
+  "density_gate": {
+   "group": "C",
+   "reason": "对话内情绪比例 0.178 低于签约书下界 0.275",
+   "density": {
+    "dlg": 0.5031,
+    "emo_d": 0.1782,
+    "paragraphs": 803,
+    "dialog_paragraphs": 404
+   },
+   "bounds": {
+    "dlg": [
+     0.103,
+     0.5944
+    ],
+    "emo_d": [
+     0.2752,
+     0.9632
+    ],
+    "n_signed": 59,
+    "trimmed_lower": true
+   },
+   "group_signing_rate": "2/18 = 11% （样本外；样本内的 0% 是定义性的）",
+   "flagged_chapters": [
+    {
+     "file": "第001章_工位不是你的.md",
+     "dlg": 0.4062,
+     "emo_d": 0.2308,
+     "why": "emo_d 0.231 < 0.275"
+    },
+    {
+     "file": "第002章_账期跟我没关系.md",
+     "dlg": 0.4286,
+     "emo_d": 0.2222,
+     "why": "emo_d 0.222 < 0.275"
+    },
+    {
+     "file": "第003章_按流程走.md",
+     "dlg": 0.5366,
+     "emo_d": 0.1136,
+     "why": "emo_d 0.114 < 0.275"
+    },
+    {
+     "file": "第004章_三张纸.md",
+     "dlg": 0.4253,
+     "emo_d": 0.0811,
+     "why": "emo_d 0.081 < 0.275"
+    },
+    {
+     "file": "第005章_时间戳.md",
+     "dlg": 0.4615,
+     "emo_d": 0.0833,
+     "why": "emo_d 0.083 < 0.275"
+    },
+    {
+     "file": "第006章_对得上.md",
+     "dlg": 0.5652,
+     "emo_d": 0.2115,
+     "why": "emo_d 0.211 < 0.275"
+    },
+    {
+     "file": "第008章_编制.md",
+     "dlg": 0.5294,
+     "emo_d": 0.25,
+     "why": "emo_d 0.250 < 0.275"
+    },
+    {
+     "file": "第009章_同一份.md",
+     "dlg": 0.59,
+     "emo_d": 0.1186,
+     "why": "emo_d 0.119 < 0.275"
+    }
+   ]
+  },
+  "pipeline": {
+   "verdict": "BLOCKED_AT_P0",
+   "stages": [
+    {
+     "stage": "P0-机械缺陷",
+     "passed": false,
+     "skipped": null
+    }
+   ]
+  }
+ },
+ "gate_semantics": "本快照记录的是「按同框签约样本的密度区间，这本书落在范围外/范围内」。**这不是签约预测**：校准样本的语义是 signed vs unsigned（已签约 vs 已发布未签约），不是 signed vs rejected（签约 vs 被拒稿）。未签约 ≠ 被拒（可能未申请、仍在审核或停更）。E 组只表示「无法进一步定位」，不表示合格。",
+ "created_at": null,
+ "created_by": {
+  "tool": "submission_snapshot.py",
+  "tool_sha256": "465611e8757b9411"
+ },
+ "schema_version": 2,
+ "rebuilt_from_schema1": true,
+ "original_snapshot_id": "qimao-顶职",
+ "created_at_note": "这是从 schema 1 快照重建的记录；**原始创建时间不可知**，因此不能作为「投稿前留档」的证据。新的投稿会生成带真实 created_at 的 schema 2 快照。"
+}

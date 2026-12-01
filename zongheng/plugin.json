@@ -1,0 +1,73 @@
+{
+  "name": "zongheng-platform",
+  "version": "0.1.0",
+  "description": "纵横中文网写作与投稿准备：节奏与卷结构、连续性审查、材料一致性复核。平台资格按作品后台核验，统计仅 advisory。独立于番茄与七猫仓库。",
+  "author": "Wane-",
+  "created": "2026-10-26",
+  "platform": "zongheng",
+
+  "requires": {
+    "core": "../_core",
+    "core_version": "0.1.0",
+    "python": ">=3.10"
+  },
+
+  "entry": "skills/zongheng-write/SKILL.md",
+
+  "skills": [
+    { "name": "zongheng-write", "path": "skills/zongheng-write", "description": "纵横写作与投稿准备流程 W0–W8" }
+  ],
+
+  "agents": [
+    { "name": "platform-scout", "path": "agents/platform-scout.md", "stage": "W0", "role": "平台与资格侦察" },
+    { "name": "pacing-architect", "path": "agents/pacing-architect.md", "stage": "W3-W4", "role": "节奏与卷结构设计" },
+    { "name": "prose-writer", "path": "agents/prose-writer.md", "stage": "W5", "role": "正文写手" },
+    { "name": "continuity-reviewer", "path": "agents/continuity-reviewer.md", "stage": "W7", "role": "连续性与设定一致性审查" },
+    { "name": "submission-auditor", "path": "agents/submission-auditor.md", "stage": "W8", "role": "材料与正文一致性复核" }
+  ],
+
+  "commands": [
+    {
+      "name": "zongheng-metrics",
+      "description": "查看纵横本地文本实测值（metrics_only，不做判定）",
+      "run": "python ../_core/tools/gate_runner.py --platform . 正文/第*.md"
+    },
+    {
+      "name": "zongheng-probe",
+      "description": "输出各章文风指纹（描述性提示，不判断签约结果）",
+      "run": "python ../_core/tools/style_probe.py 正文/第*.md"
+    }
+  ],
+
+  "harness": {
+    "config": "harness/gates.json",
+    "style_anchor": "harness/style-anchor.json",
+    "doc": "harness/HARNESS.md",
+    "status": "advisory_only",
+    "execution_mode": "metrics_only"
+  },
+
+  "workflow": "workflow/WORKFLOW.md",
+
+  "data": {
+    "thresholds": "config/thresholds.json",
+    "corpus": "corpus/",
+    "corpus_count": 42,
+    "corpus_chars": 120599,
+    "submissions": "投稿包/"
+  },
+
+  "isolation": {
+    "rule": "不得引用另一平台仓库的任何路径或阈值",
+    "verified_path_deps": 0,
+    "critical_difference": "纵横语料全部为已签约作品、语料外仅登记 1 本 4 章拒稿稿（2026-11-05），未达判别门槛；gates 为 metrics_only，只报实测值不判定"
+  },
+
+  "known_gaps": [
+    "样本 42 章全部为已签约作品，语料外仅登记 1 本 4 章拒稿稿（2026-11-05），未达判别门槛，无法建立合格边界",
+    "gates.json 为 metrics_only：只输出实测值，不产生 PASS/WARN/BLOCK",
+    "审核时长、申请次数、稿酬全勤在本地无可用证据，须按作品后台核验",
+    "申请字数门槛本地 1 万与旧官方页 2 万/3 万冲突未解，一律待核验",
+    "玄幻/历史各 3 本（9 章），题材级描述代表性弱"
+  ]
+}

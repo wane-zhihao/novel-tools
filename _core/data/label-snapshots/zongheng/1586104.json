@@ -1,0 +1,19 @@
+{
+ "platform": "zongheng",
+ "book_id": "1586104",
+ "url": "https://book.zongheng.com/book/1586104.html",
+ "fetched": "2026-11-08",
+ "html_sha256": "0c4d8ac58deab46624bfe9f8cb1ea19c2b720af413843f9f66588274027ff315",
+ "extractor_version": "2026-11-08.1",
+ "parsed": {
+  "platform": "zongheng",
+  "signed_label": true,
+  "signed_evidence_text": "已签约",
+  "status": "连载中",
+  "category": "历史",
+  "author": "猪儿梦虫",
+  "title": "人在洪武，先喷为敬",
+  "latest_chapter": "第165章 群臣狂喜！万民拜谢！",
+  "cross_check": "AGREE"
+ }
+}
